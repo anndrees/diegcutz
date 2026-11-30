@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
+import { successContentExitTarget, successExitTarget, successSlashExit } from "@/lib/bookingSuccessExit";
 
 const GREEN = "#16a34a";
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -18,16 +19,20 @@ export function BookingSuccessAnimation({ date, time, onDone }: { date: string; 
     <motion.div
       role="status" aria-live="assertive" aria-label="Reserva confirmada"
       onClick={onDone}
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center cursor-pointer select-none"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden cursor-pointer select-none"
       style={{ background: "hsl(var(--background))" }}
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+      exit={successExitTarget(reduce)}
     >
       {/* red diagonal slash sweeping through, like the DC logo cut */}
       {!reduce && <motion.div aria-hidden className="absolute inset-y-[-20%] w-24 bg-primary/90"
         style={{ rotate: 18 }}
         initial={{ x: "-70vw" }} animate={{ x: "70vw" }}
-        transition={{ delay: snip - 0.15, duration: 0.55, ease: [0.7, 0, 0.3, 1] }} />}
+        transition={{ delay: snip - 0.15, duration: 0.55, ease: [0.7, 0, 0.3, 1] }}
+        exit={successSlashExit} />}
 
+      <motion.div className="flex flex-col items-center"
+        exit={successContentExitTarget(reduce)}>
       <div className="relative w-[220px] h-[220px] md:w-[280px] md:h-[280px]">
         {/* green ring + glow */}
         <motion.div aria-hidden className="absolute inset-0 rounded-full"
@@ -89,6 +94,7 @@ export function BookingSuccessAnimation({ date, time, onDone }: { date: string; 
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: snip + 1.05, duration: 0.5 }}>
         {new Date(`${date}T00:00:00`).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })} · {time.slice(0, 5)}
       </motion.p>
+      </motion.div>
       <motion.div aria-hidden className="absolute bottom-0 left-0 h-1" style={{ background: GREEN }}
         initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: total / 1000, ease: "linear" }} />
     </motion.div>,

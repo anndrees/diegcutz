@@ -139,3 +139,8 @@
 - [ ] Asignar rol admin a la cuenta de Diego (espera: correo de Diego)
 - [ ] Endurecer reglas de acceso (RLS `true` en 26 tablas) a dueño/admin; huecos de reserva sin exponer datos de clientes
 - [ ] Proteger send-push-notification y send-booking-email contra abuso
+
+## Feedback de reserva confirmada
+- [x] Animación a pantalla completa: tijeras que cortan, franja roja, check verde y «¡Todo listo.»
+- [x] Salida animada: check y textos se elevan, la franja roja vuelve a cruzar y la pantalla se desvanece ampliándose
+- [x] Verificado en navegador (393×852): fundido 1→0 en ~0,6 s, overlay desmontado y página de confirmación visible; 5 pruebas nuevas, 65 del proyecto pasan
