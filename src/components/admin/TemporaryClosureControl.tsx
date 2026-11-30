@@ -37,7 +37,7 @@ export function TemporaryClosureControl() {
   };
 
   return (
-    <div className={`space-y-3 rounded-md border p-4 ${active ? "border-destructive bg-destructive/5" : "border-border"}`}>
+    <div className={`min-w-0 space-y-3 rounded-md border p-4 ${active ? "border-destructive bg-destructive/5" : "border-border"}`}>
       <div>
         <Label htmlFor="closure-reason" className={`text-sm font-medium ${active ? "text-destructive" : ""}`}>
           Cierre temporal {active && "· ACTIVO"}
@@ -47,9 +47,9 @@ export function TemporaryClosureControl() {
       <Textarea id="closure-reason" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={300}
         placeholder="Motivo (p. ej. baja médica, volveremos en cuanto sea posible)" rows={3} disabled={busy} />
       {active ? (
-        <div className="flex gap-2">
-          <Button variant="outline" className="flex-1" disabled={busy} onClick={() => save(true)}>Actualizar motivo</Button>
-          <Button className="flex-1" disabled={busy} onClick={() => save(false)}>Reabrir DIEGCUTZ</Button>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <Button variant="outline" className="w-full min-w-0 whitespace-normal" disabled={busy} onClick={() => save(true)}>Actualizar motivo</Button>
+          <Button className="w-full min-w-0 whitespace-normal" disabled={busy} onClick={() => save(false)}>Reabrir DIEGCUTZ</Button>
         </div>
       ) : (
         <Button variant="destructive" className="w-full" disabled={busy || !reason.trim()} onClick={() => save(true)}>Activar cierre temporal</Button>

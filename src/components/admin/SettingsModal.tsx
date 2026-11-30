@@ -158,7 +158,7 @@ export const SettingsModal = () => {
           <Settings className="h-5 w-5" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md max-h-[85vh] overflow-y-auto">
+      <DialogContent className="w-[calc(100vw-1.5rem)] max-w-md max-h-[85vh] overflow-y-auto overflow-x-hidden">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Settings className="h-5 w-5" />
@@ -172,7 +172,7 @@ export const SettingsModal = () => {
             <div key={item.key}>
               {index > 0 && <Separator className="mb-6" />}
               <div className="flex items-center justify-between">
-                <div className="space-y-1 flex-1 mr-4">
+                <div className="space-y-1 flex-1 min-w-0 mr-4">
                   <Label 
                     htmlFor={item.key} 
                     className={`text-sm font-medium ${item.warning && settings[item.key] ? "text-destructive" : ""}`}
@@ -222,7 +222,7 @@ export const SettingsModal = () => {
             <>
               <Separator className="mb-6" />
               <div className="flex items-center justify-between">
-                <div className="space-y-1 flex-1 mr-4">
+                <div className="space-y-1 flex-1 min-w-0 mr-4">
                   <Label htmlFor="block_same_day_from_hour" className="text-sm font-medium">
                     Bloquear a partir de las
                   </Label>
