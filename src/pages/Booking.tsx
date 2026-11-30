@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { useNavigate, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { BookingSuccessAnimation } from "@/components/booking/BookingSuccessAnimation";
 import { sendBookingConfirmation } from "@/lib/pushNotifications";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -118,6 +119,7 @@ const Booking = () => {
   const [membershipFreeServices, setMembershipFreeServices] = useState(0);
   const [useMembershipService, setUseMembershipService] = useState(false);
   const [membershipName, setMembershipName] = useState("");
+  const [showSuccess, setShowSuccess] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState<{ id: string; booking_date: string; booking_time: string; services: string[] } | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [closureRejection, setClosureRejection] = useState<string | null>(null);
@@ -1014,6 +1016,7 @@ const Booking = () => {
     setCouponCode("");
     setCouponError("");
     
+    setShowSuccess(true);
     setConfirmedBooking({ id: bookingData.id, booking_date: bookingData.booking_date, booking_time: bookingData.booking_time, services: servicesData });
   };
 
@@ -1031,7 +1034,7 @@ const Booking = () => {
   </div>;
 
   if (closureRejection !== null) return <RejectedBookingScreen reason={closureRejection} />;
-  if (confirmedBooking) return <CustomerPage><BookingConfirmation booking={confirmedBooking} onHome={() => navigate("/")} /></CustomerPage>;
+  if (confirmedBooking) return <CustomerPage>{showSuccess && <BookingSuccessAnimation date={confirmedBooking.booking_date} time={confirmedBooking.booking_time} onDone={() => setShowSuccess(false)} />}<BookingConfirmation booking={confirmedBooking} onHome={() => navigate("/")} /></CustomerPage>;
 
   return (
     <CustomerPage footer={false}><div className="booking-editorial min-h-screen">
