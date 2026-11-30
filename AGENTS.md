@@ -30,3 +30,5 @@
 - Privileged edge functions use `supabase/functions/_shared/caller.ts` to derive the caller from the session token and check `user_roles`; never trust user IDs or admin flags sent by the client.
 - Temporary closure lives in app_settings key `temporary_closure`; a BEFORE INSERT trigger on bookings is the real enforcement, the UI modal/route guard are only presentation.
 - Render both closure notices through the shared body-portalled Radix ClosureSurface with full-viewport CSS overrides; this keeps focus, scroll locking and mobile safe areas above headers, navigation and booking actions without changing closure rules.
+
+- Route changes use an enter-only keyed fade, never AnimatePresence wait/exit; an interrupted exit left pages blank.

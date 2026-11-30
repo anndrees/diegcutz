@@ -1,22 +1,22 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { ReactNode } from "react";
 
-/** Restrained crossfade between customer routes. */
+/**
+ * Enter-only fade between customer routes. No exit phase: a "wait" exit could
+ * get stuck (e.g. sign-out re-renders mid-navigation) and leave a blank page.
+ */
 export const RouteTransition = ({ children }: { children: ReactNode }) => {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0, filter: "blur(8px)", y: 12 }}
-        animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-        exit={{ opacity: 0, filter: "blur(5px)", y: -8 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      key={location.pathname}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.div>
   );
 };
