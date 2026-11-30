@@ -1,0 +1,60 @@
+.admin-booking-calendar {
+  padding: 1.5rem 0;
+  border-block: 1px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+.admin-booking-calendar__heading {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: 1.5rem;
+  font: 700 .8rem var(--dc-display);
+  letter-spacing: 0;
+}
+.admin-booking-calendar__heading svg { width: 1.1rem; height: 1.1rem; color: hsl(var(--primary)); }
+.admin-booking-calendar .abc-calendar { width: min(100%, 44rem); margin: 0 auto; padding: 0; }
+.abc-months, .abc-month { width: 100%; }
+.abc-caption { display: flex; align-items: center; justify-content: center; position: relative; min-height: 3rem; margin-bottom: 1.5rem; padding-inline: 3rem; }
+.abc-caption-label { font: 900 1.8rem/1.2 var(--dc-display); text-transform: capitalize; text-align: center; letter-spacing: 0; }
+.abc-nav { display: flex; }
+.abc-nav-button { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid hsl(var(--border)); border-radius: 50%; background: hsl(var(--card)); color: hsl(var(--foreground)); transition: background .2s, color .2s; }
+.abc-nav-button:hover { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.abc-nav-previous { left: 0; }
+.abc-nav-next { right: 0; }
+.abc-table { display: block; width: 100%; border-collapse: collapse; }
+.abc-table thead, .abc-table tbody { display: block; width: 100%; }
+.abc-week, .abc-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; }
+.abc-week { margin-top: .5rem; }
+.admin-booking-calendar .abc-weekday { padding: 0 0 .4rem; text-align: center; font: 700 .7rem var(--dc-display); letter-spacing: 0; color: hsl(var(--muted-foreground)); }
+.abc-cell { position: relative; padding: 0; min-width: 0; text-align: center; }
+.abc-day {
+  position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1;
+  border: 1px solid hsl(var(--border)); border-radius: 8px;
+  background: hsl(var(--card)); color: hsl(var(--foreground));
+  font: 800 1.35rem/1 var(--dc-display); letter-spacing: 0; font-variant-numeric: tabular-nums;
+  transition: background .2s, border-color .2s, color .2s, transform .2s;
+}
+.abc-day:hover { border-color: hsl(var(--foreground)); transform: translateY(-2px); }
+.abc-day:focus-visible, .abc-nav-button:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+.abc-today { border-color: hsl(var(--primary)); }
+.abc-today::before { content: "Hoy"; position: absolute; top: -.4rem; left: 50%; transform: translateX(-50%); padding: .15rem .4rem; border-radius: 4px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font: 700 .55rem/1 var(--dc-display); }
+.abc-current::after, .abc-past::after { content: ""; position: absolute; bottom: 15%; left: 50%; transform: translateX(-50%); width: .4rem; height: .4rem; border-radius: 50%; background: hsl(var(--primary)); }
+.abc-past::after { background: hsl(var(--muted-foreground)); }
+.abc-current { border-color: hsl(var(--primary) / .45); }
+.abc-selected, .abc-selected:hover { background: hsl(var(--foreground)); color: hsl(var(--background)); border-color: hsl(var(--foreground)); }
+.abc-outside { opacity: .4; background: transparent; }
+.abc-hidden { visibility: hidden; }
+.admin-booking-calendar__legend { width: min(100%, 44rem); margin: 1.25rem auto 0; padding-top: 1rem; border-top: 1px dashed hsl(var(--border)); display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; color: hsl(var(--muted-foreground)); font-size: .7rem; font-weight: 600; }
+.admin-booking-calendar__legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.admin-booking-calendar__legend i { width: .4rem; height: .4rem; border-radius: 50%; background: hsl(var(--primary)); }
+.admin-booking-calendar__legend .abc-past-dot { background: hsl(var(--muted-foreground)); }
+@media (max-width: 640px) {
+  .abc-caption-label { font-size: 1.3rem; }
+  .abc-caption { margin-bottom: 1.25rem; }
+  .abc-week, .abc-weekdays { gap: .3rem; }
+  .abc-week { margin-top: .4rem; }
+  .abc-day { font-size: 1rem; }
+  .abc-today::before { font-size: .5rem; padding: .12rem .3rem; }
+  .abc-current::after, .abc-past::after { bottom: 10%; width: .3rem; height: .3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .abc-day, .abc-nav-button { transition: none; } .abc-day:hover { transform: none; } }

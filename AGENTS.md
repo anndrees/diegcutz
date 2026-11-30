@@ -33,3 +33,4 @@
 - Render both closure notices through the shared body-portalled Radix ClosureSurface with full-viewport CSS overrides; this keeps focus, scroll locking and mobile safe areas above headers, navigation and booking actions without changing closure rules.
 
 - Route changes use an enter-only keyed fade, never AnimatePresence wait/exit; an interrupted exit left pages blank.
+- Keep the admin booking calendar as a scoped editorial presentation of the shared Shadcn Calendar; its caller retains booking-date classification and day actions so appearance changes never alter booking rules or other date pickers.

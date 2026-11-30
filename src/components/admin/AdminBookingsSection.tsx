@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { format, isToday, isThisWeek, parseISO, addHours, isThisMonth } from "date-fns";
 import { es } from "date-fns/locale";
 import {
-  CalendarIcon, Search, Edit2, Trash2, X, RotateCcw, CheckCircle,
+  Search, Edit2, Trash2, X, RotateCcw, CheckCircle,
   Music, ExternalLink, Sparkles, Users, TrendingUp, Activity, Flame, Calendar as CalIcon,
   SlidersHorizontal, RotateCw,
 } from "lucide-react";
@@ -11,7 +11,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Calendar } from "@/components/ui/calendar";
+import { AdminBookingCalendar } from "./AdminBookingCalendar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -457,26 +457,7 @@ export const AdminBookingsSection = ({
       </div>
 
       {/* Calendario */}
-      <Card className="bg-card/60 backdrop-blur-xl border-2 border-neon-purple/30 shadow-[0_0_40px_hsl(var(--neon-purple)/0.15)] overflow-hidden">
-        <CardHeader className="border-b border-neon-purple/20 bg-gradient-to-r from-neon-purple/10 to-transparent">
-          <CardTitle className="flex items-center gap-2 text-neon-purple" style={{ textShadow: "0 0 12px hsl(var(--neon-purple) / 0.5)" }}>
-            <CalendarIcon className="h-5 w-5" />
-            Calendario de Reservas
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="flex justify-center p-4">
-          <Calendar
-            mode="single"
-            onSelect={(d) => d && onSelectDay(d)}
-            className="rounded-md pointer-events-auto"
-            modifiers={{ currentBooking: currentDates, pastBooking: pastDates }}
-            modifiersClassNames={{
-              currentBooking: "bg-neon-purple/30 text-neon-cyan font-black rounded-full ring-2 ring-neon-purple/60 shadow-[0_0_10px_hsl(var(--neon-purple)/0.6)]",
-              pastBooking: "bg-muted/40 text-muted-foreground rounded-full",
-            }}
-          />
-        </CardContent>
-      </Card>
+      <AdminBookingCalendar currentDates={currentDates} pastDates={pastDates} onSelectDay={onSelectDay} />
 
       {/* Lista */}
       <Card className="bg-card/60 backdrop-blur-xl border-2 border-neon-cyan/30 shadow-[0_0_40px_hsl(var(--neon-cyan)/0.15)] overflow-hidden">
