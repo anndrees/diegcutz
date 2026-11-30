@@ -23,7 +23,7 @@ import { createRoot } from "react-dom/client";
 import { AnimatePresence } from "framer-motion";
 import { BookingSuccessAnimation } from "''' + str(ROOT) + '''/src/components/booking/BookingSuccessAnimation";
 import { BookingConfirmation } from "''' + str(ROOT) + '''/src/components/booking/BookingConfirmation";
-function CustomerPage({children}) { return <main>{children}</main>; }
+function CustomerPage({children}) { return <main>{children}<footer style={{height:3000}}>Footer</footer></main>; }
 function App() {
   const [showSuccess, setShowSuccess] = useState(true);
   const confirmedBooking = {id:"animation-test", booking_date:"2026-12-04", booking_time:"18:30", services:["Corte"]};
@@ -50,10 +50,13 @@ if (root) createRoot(root).render(<App />);
                 await page.wait_for_timeout(2300)
                 assert float(await scissors.evaluate("e => getComputedStyle(e).opacity")) < 0.1
                 assert float(await check.evaluate("e => getComputedStyle(e).opacity")) > 0.9
+                await page.evaluate("window.scrollTo({top:1800, behavior:'instant'})")
+                assert await page.evaluate("window.scrollY") > 1000, "Start with the booking's previous low scroll position"
                 await page.wait_for_timeout(1900)
                 assert await page.get_by_role("status").count() == 0, "Celebration must finish exiting"
+                assert await page.evaluate("window.scrollY") == 0, "Confirmation must be revealed at the very top"
                 assert await page.get_by_role("heading", name="Nos vemos pronto.").is_visible()
-                print(f"PASS {viewport['width']}: scissors → check → confirmation")
+                print(f"PASS {viewport['width']}: scissors → check → confirmation at scroll 0")
                 await page.close()
             await browser.close()
 

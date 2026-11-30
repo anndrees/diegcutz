@@ -1034,7 +1034,7 @@ const Booking = () => {
   </div>;
 
   if (closureRejection !== null) return <RejectedBookingScreen reason={closureRejection} />;
-  if (confirmedBooking) return <CustomerPage>{/* Allow the scissors entrance on first mount and retain the celebration for its exit. */}<AnimatePresence>{showSuccess && <BookingSuccessAnimation key="success" date={confirmedBooking.booking_date} time={confirmedBooking.booking_time} onDone={() => setShowSuccess(false)} />}</AnimatePresence><BookingConfirmation booking={confirmedBooking} onHome={() => navigate("/")} /></CustomerPage>;
+  if (confirmedBooking) return <CustomerPage>{/* Allow the scissors entrance on first mount and retain the celebration for its exit. */}<AnimatePresence>{showSuccess && <BookingSuccessAnimation key="success" date={confirmedBooking.booking_date} time={confirmedBooking.booking_time} onDone={() => { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); setShowSuccess(false); }} />}</AnimatePresence><BookingConfirmation booking={confirmedBooking} onHome={() => navigate("/")} /></CustomerPage>;
 
   return (
     <CustomerPage footer={false}><div className="booking-editorial min-h-screen">
