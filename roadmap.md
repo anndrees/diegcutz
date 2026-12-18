@@ -151,4 +151,12 @@
 - [x] Trasladar 9 servicios internos; conservar avisos programados y envíos push en su ubicación actual.
 - [x] Comprobar páginas y navegación en móvil/escritorio, permisos, compilación y pruebas existentes.
 - [ ] Trasladar el asesor de estilo (permanece operativo en su ubicación anterior; requiere una siguiente petición).
-- [ ] Añadir la app móvil nativa (requiere la siguiente petición del usuario, tras esta actualización).
+
+## App móvil nativa (carpeta expo/)
+- [x] Crear la app con la identidad DIEGCUTZ (papel, tinta, rojo; Archivo, Instrument Serif, DM Sans), icono DC y pantalla de inicio.
+- [x] Conexión con las cuentas de la web preparada (se activa al inicio del siguiente mensaje).
+- [ ] Inicio de sesión y registro con las mismas cuentas (espera: conexión activa en el siguiente mensaje).
+- [ ] Reserva nativa (ahora «Reservar cita» abre la reserva de la web dentro de la app).
+- [ ] Mis citas, fidelización y QR, club, sorteos, perfil, chat y avisos.
+- [ ] Administración en la app.
+- [ ] Borrado de cuenta desde la app y página de privacidad (requisitos de las tiendas).

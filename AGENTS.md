@@ -39,3 +39,4 @@
 - Keep the Tailwind v3 cascade in the v4 entry (base, component rules, utilities, legacy utilities, then editorial.css) and the brand palette remap; otherwise migrated pages silently change appearance.
 - Migrated privileged actions use session-authenticated server functions and src/lib/admin-caller.server.ts for database role checks; attach the session in function middleware and retain request error/CSRF middleware, so client data never grants access.
 - Dynamically load browser-only map modules behind ClientOnly on every import path; guarding only their usage cannot prevent SSR import-time crashes.
+- The native phone app lives in expo/ and shares the web app's Supabase accounts and data; it keeps the website's single light paper/ink/red appearance and fonts via expo/lib/theme.ts, so both products read as one brand.
