@@ -11,7 +11,8 @@ function Route({race}:{race:Race}){const pts=[race.start,...race.checkpoints].ma
 export function LevelSelect({start}:{start:(race?:string)=>void}){const s=useRunStore();const sig=worldSignature(s.city);const [index,setIndex]=useState(0);const races=s.city.races;const race=races[index];
  const best=(r:Race)=>{const b=s.save.records[recordKey(s.city.id,r.id)];return b?.signature===sig?b:null;};
  const unlocked=(_i:number)=>true;
- useEffect(()=>{const k=(e:KeyboardEvent)=>{if(e.key==='ArrowDown')setIndex(i=>Math.min(races.length-1,i+1));if(e.key==='ArrowUp')setIndex(i=>Math.max(0,i-1));if(e.key==='Enter')start(races[index].id);};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k);},[races,index,start]);
+ useEffect(()=>{const k=(e:KeyboardEvent)=>{if(e.key==='ArrowDown')setIndex(i=>Math.min(races.length-1,i+1));if(e.key==='ArrowUp')setIndex(i=>Math.max(0,i-1));if(e.key==='Enter'){const r=races[index];if(r)start(r.id);};};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k);},[races,index,start]);
+ if(!race)return null;
  const golds=races.filter(r=>{const b=best(r);return b&&b.time<=r.medals[0];}).length;
  const b=best(race),medal=b?medalFor(b.time,race.medals):null;
  return <section className="pr-levels"><header className="pr-levels-head"><div><div className="pr-eyebrow">Selección de nivel</div><h2>CONTRARRELOJES</h2></div><div className="pr-levels-score"><strong>{golds}<small>/{races.length}</small></strong><span>ORO</span></div><Button variant="ghost" onClick={()=>s.setScreen('menu')}><ArrowLeft/>Volver</Button></header>

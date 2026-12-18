@@ -1,0 +1,100 @@
+{
+ "functions": [
+  {
+   "name": "auto-credit-loyalty",
+   "classification": "cron target",
+   "signal": "scheduled from supabase/migrations (pg_cron / net.http_post)",
+   "outcome": "left"
+  },
+  {
+   "name": "booking-reminders",
+   "classification": "cron target",
+   "signal": "scheduled from supabase/migrations (pg_cron / net.http_post)",
+   "outcome": "left"
+  },
+  {
+   "name": "inactive-users-reminder",
+   "classification": "cron target",
+   "signal": "scheduled from supabase/migrations (pg_cron / net.http_post)",
+   "outcome": "left"
+  },
+  {
+   "name": "rating-reminders",
+   "classification": "cron target",
+   "signal": "scheduled from supabase/migrations (pg_cron / net.http_post)",
+   "outcome": "left"
+  },
+  {
+   "name": "send-push-notification",
+   "classification": "Deno-only dependency",
+   "signal": "imports jsr:@negrel/webpush; also called by the three reminder cron functions",
+   "outcome": "left"
+  },
+  {
+   "name": "send-push-notification-all",
+   "classification": "Deno-only dependency",
+   "signal": "imports jsr:@negrel/webpush",
+   "outcome": "left"
+  },
+  {
+   "name": "recommend-service",
+   "classification": "internal-only",
+   "signal": "called from src/components/booking/StyleAdvisor.tsx; AI Gateway call needs its own port",
+   "outcome": "left"
+  },
+  {
+   "name": "delete-user",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ files",
+   "outcome": "migrated"
+  },
+  {
+   "name": "get-vapid-key",
+   "classification": "internal-only",
+   "signal": "called from src/hooks/usePushNotifications.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "golden-investigation",
+   "classification": "internal-only",
+   "signal": "called from src/features/golden-scissors/api.ts",
+   "outcome": "migrated"
+  },
+  {
+   "name": "merge-users",
+   "classification": "internal-only",
+   "signal": "called from src/components/admin/MergeUsersDialog.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "push-subscribe",
+   "classification": "internal-only",
+   "signal": "called from src/hooks/usePushNotifications.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "push-unsubscribe",
+   "classification": "internal-only",
+   "signal": "called from src/hooks/usePushNotifications.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "reset-user-password",
+   "classification": "internal-only",
+   "signal": "called from src/components/admin/PasswordResetSection.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "scan-loyalty-qr",
+   "classification": "internal-only",
+   "signal": "called from src/components/admin/QrScanner.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "send-booking-email",
+   "classification": "internal-only",
+   "signal": "called from src/pages/Booking.tsx",
+   "outcome": "migrated"
+  }
+ ]
+}

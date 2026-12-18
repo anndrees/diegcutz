@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { es } from "date-fns/locale";
@@ -150,7 +150,7 @@ const Admin = () => {
       ...booking,
       services: Array.isArray(booking.services) ? (booking.services as string[]) : [],
       profile: Array.isArray(booking.profile) ? booking.profile[0] : booking.profile
-    })));
+    })) as Booking[]);
   };
   const openDeleteConfirm = (id: string) => {
     setDeletingBookingId(id);

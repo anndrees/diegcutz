@@ -66,6 +66,7 @@ export const RatingsCarousel = () => {
       const interval = setInterval(nextSlide, 5000);
       return () => clearInterval(interval);
     }
+    return undefined;
   }, [ratings.length]);
 
   if (loading) {
@@ -81,6 +82,7 @@ export const RatingsCarousel = () => {
   }
 
   const currentRating = ratings[currentIndex];
+  if (!currentRating) return null;
 
   return (
     <section className="py-20 px-4 bg-card/50">

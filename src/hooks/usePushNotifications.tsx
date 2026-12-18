@@ -1,5 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { getVapidKey as fetchVapidKey } from "@/lib/get-vapid-key.functions";
+import { pushSubscribe } from "@/lib/push-subscribe.functions";
+import { pushUnsubscribe } from "@/lib/push-unsubscribe.functions";
 import { useAuth } from "./useAuth";
 import { useToast } from "./use-toast";
 import { getPushRegistration } from "@/lib/pushRegistration";
@@ -33,8 +36,7 @@ export const usePushNotifications = () => {
     if (vapidKeyRef.current) return vapidKeyRef.current;
 
     try {
-      const { data, error } = await supabase.functions.invoke("get-vapid-key");
-      if (error) throw error;
+      const data = await fetchVapidKey();
       vapidKeyRef.current = data.publicKey;
       return data.publicKey;
     } catch (error) {
@@ -136,14 +138,10 @@ export const usePushNotifications = () => {
       });
 
       // Save subscription to database via edge function
-      const { error } = await supabase.functions.invoke("push-subscribe", {
-        body: {
-          subscription: subscription.toJSON(),
-          userId: user.id
-        }
+      const { endpoint, keys } = subscription.toJSON();
+      await pushSubscribe({
+        data: { subscription: { endpoint: endpoint ?? "", keys: { p256dh: keys?.["p256dh"] ?? "", auth: keys?.["auth"] ?? "" } } },
       });
-
-      if (error) throw error;
 
       toast({
         title: "¡Notificaciones activadas!",
@@ -184,9 +182,7 @@ export const usePushNotifications = () => {
         await subscription.unsubscribe();
 
         // Remove subscription from database
-        await supabase.functions.invoke("push-unsubscribe", {
-          body: { userId: user.id }
-        });
+        await pushUnsubscribe();
       }
 
       toast({

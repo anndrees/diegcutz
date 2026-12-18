@@ -71,8 +71,8 @@ export const CancelBookingDialog = ({
     const timeRanges = businessHoursData.time_ranges as { start: string; end: string }[];
     
     for (const range of timeRanges) {
-      const startHour = parseInt(range.start.split(":")[0]);
-      const endHour = parseInt(range.end.split(":")[0]);
+      const startHour = parseInt(range.start.split(":")[0] ?? "");
+      const endHour = parseInt(range.end.split(":")[0] ?? "");
       
       for (let h = startHour; h < endHour; h++) {
         hours.push(`${h.toString().padStart(2, "0")}:00:00`);
@@ -201,7 +201,7 @@ export const CancelBookingDialog = ({
             {!canCancel ? (
               <div className="p-4 bg-destructive/10 border border-destructive/30 rounded-lg">
                 <div className="flex items-start gap-3">
-                  <AlertTriangle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
                   <div>
                     <p className="font-medium text-destructive">No es posible cancelar</p>
                     <p className="text-sm text-muted-foreground mt-1">
@@ -217,7 +217,7 @@ export const CancelBookingDialog = ({
             ) : (
               <div className="p-4 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
                 <div className="flex items-start gap-3">
-                  <AlertTriangle className="w-5 h-5 text-yellow-500 flex-shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-5 h-5 text-yellow-500 shrink-0 mt-0.5" />
                   <div>
                     <p className="font-medium text-yellow-500">¿Estás seguro?</p>
                     <p className="text-sm text-muted-foreground mt-1">

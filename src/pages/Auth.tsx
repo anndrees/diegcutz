@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useGoogleAuthEnabled } from "@/hooks/useGoogleAuthEnabled";
@@ -51,7 +51,7 @@ const Auth = () => {
   // Redirect if already authenticated (handles OAuth callback)
   useEffect(() => {
     if (!authLoading && user) {
-      const from = location.state?.from || "/";
+      const from = (location.state as { from?: string } | null)?.from || "/";
       navigate(from, { replace: true });
     }
   }, [user, authLoading, navigate, location.state]);
@@ -279,7 +279,7 @@ const Auth = () => {
     });
 
     // Redirect to original destination or home
-    const from = location.state?.from || "/";
+    const from = (location.state as { from?: string } | null)?.from || "/";
     navigate(from, { replace: true });
   };
 
@@ -594,7 +594,7 @@ const Auth = () => {
       setLinkPassword("");
 
       // Redirect
-      const from = location.state?.from || "/";
+      const from = (location.state as { from?: string } | null)?.from || "/";
       navigate(from, { replace: true });
     } catch (err) {
       toast({

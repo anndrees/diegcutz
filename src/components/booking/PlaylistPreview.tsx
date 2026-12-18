@@ -12,7 +12,7 @@ function detectProvider(url: string): Provider {
 
 function getYoutubeId(url: string): string | null {
   const m = url.match(/(?:youtube\.com\/(?:[^/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?/ ]{11})/i);
-  return m ? m[1] : null;
+  return m?.[1] ?? null;
 }
 
 type Meta = { title: string; thumbnail: string | null; author?: string };

@@ -30,8 +30,8 @@ function ArchitectureDetails({entities,materials}:{entities:Entity[];materials:R
    for(const n of e.gravity||[]){
     const axis=n.findIndex(v=>Math.abs(v)>.9);if(axis<0)continue;
     const tangent=axis===0?2:0,remaining=[0,1,2].find(i=>i!==axis&&i!==tangent);if(remaining===undefined)continue;
-    const p:Vec3=[0,0,0];p[axis]=n[axis]*(e.size[axis]/2+.07);const size:Vec3=[.1,.1,.1];size[tangent]=Math.max(.3,e.size[tangent]-1);size[axis]=.06;size[remaining]=.18;
-    for(const sign of [-1,1]){const pos=[...p] as Vec3;pos[remaining]=sign*Math.max(0,e.size[remaining]/2-.45);put(marks,pos,size);}
+    const p:Vec3=[0,0,0];p[axis]=n[axis]!*(e.size[axis]!/2+.07);const size:Vec3=[.1,.1,.1];size[tangent]=Math.max(.3,e.size[tangent]!-1);size[axis]=.06;size[remaining]=.18;
+    for(const sign of [-1,1]){const pos=[...p] as Vec3;pos[remaining]=sign*Math.max(0,e.size[remaining]!/2-.45);put(marks,pos,size);}
    }
   }
   return {seams,ribs,glass,marks};
@@ -42,7 +42,7 @@ function Sign({position,text,sub}:{position:Vec3;text:string;sub:string}){const 
 function Markers({city}:{city:City}){const found=useRunStore(s=>s.save.secrets);return <>
  {city.races.map((r,i)=><group key={r.id} position={r.start.position}><mesh rotation-x={-Math.PI/2} position-y={-.8}><ringGeometry args={[1.8,2.2,48]}/><meshBasicMaterial color={token('--pr-signal')} side={THREE.DoubleSide}/></mesh><mesh position-y={1.2}><boxGeometry args={[.1,4,.1]}/><meshBasicMaterial color={token('--pr-signal')}/></mesh></group>)}
  <RaceNavigation city={city}/>
- {city.secrets.filter(s=>!found.includes(`${city.id}:${s.id}`)).map((s,i)=><BarberCollectible key={s.id} position={s.position} kind={s.kind||(['pole','scissors','clipper'] as const)[i%3]}/>)}
+ {city.secrets.filter(s=>!found.includes(`${city.id}:${s.id}`)).map((s,i)=><BarberCollectible key={s.id} position={s.position} kind={s.kind||(['pole','scissors','clipper'] as const)[i%3]||'pole'}/>)}
  </>;}
 export function World({city,onSelect}:{city:City;onSelect?:(id:string)=>void}){const materials=useMemo(loadMaterials,[]);useEffect(()=>()=>{Object.values(materials).forEach(m=>{m.map?.dispose();m.normalMap?.dispose();m.roughnessMap?.dispose();m.dispose();});},[materials]);const skyline=useMemo(()=>Array.from({length:35},(_,i)=>({position:[-65+i*10,-18,-75-(i%4)*15]as Vec3,scale:[9+(i%3)*2,9+(i%5)*4,9+(i%3)*2]as Vec3})),[]);const lights=useMemo(()=>Array.from({length:15},(_,i)=>({position:[-25+i*18,0,24]as Vec3,scale:[2,2,2]as Vec3})),[]);const vents=useMemo(()=>city.entities.filter(e=>e.size[1]>5&&e.size[0]>10).map(e=>({position:[e.position[0]-e.size[0]/3,e.position[1]+e.size[1]/2,e.position[2]-e.size[2]/3]as Vec3,scale:[2,2,2]as Vec3})),[city]);return <>
  {(['concrete','dark','red','glass']as const).map(kind=><Architecture key={kind} entities={city.entities.filter(e=>e.kind===kind)} material={materials[kind]}/>)}

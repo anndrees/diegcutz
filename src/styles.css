@@ -1,0 +1,221 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme below.
+ * - Colour tokens are HSL channel triplets (--primary: 8 88% 50%), read as hsl(var(--primary)).
+ * - Cascade order is the pre-migration one: base, component classes, utilities, legacy utilities
+ *   and unlayered rules, then src/styles/editorial.css (the app-wide visual identity), linked
+ *   AFTER this file from src/routes/__root.tsx. Add new component CSS to the import list below.
+ */
+@layer theme, base;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "./styles/legacy-base.css" layer(base);
+
+/* Component stylesheets and the legacy component classes stay unlayered and come before the
+ * utilities, so specificity decides between them exactly as it did before the migration. */
+@import "./components/booking/booking-flow.css";
+@import "./components/booking/date-time-picker.css";
+@import "./pages/home.css";
+@import "./components/home/reviews.css";
+@import "./components/editorial-map.css";
+@import "./components/customer/footer-extras.css";
+@import "./components/mobile/mobile-app.css";
+@import "./components/stories/stories.css";
+@import "./components/closure/closure.css";
+@import "./components/admin/admin-booking-calendar.css";
+@import "./styles/legacy-components.css";
+@import "./styles/tailwind-utilities.css";
+@import "tw-animate-css";
+@import "./styles/legacy-utilities.css";
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-stone: hsl(var(--stone));
+  --color-surface-raised: hsl(var(--surface-raised));
+  --color-neon-purple: hsl(var(--neon-purple));
+  --color-neon-cyan: hsl(var(--neon-cyan));
+  --color-neon-pink: hsl(var(--neon-pink));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --color-ring-offset-background: hsl(var(--background));
+}
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Archivo", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  /* Palette remap: every stock Tailwind hue resolves to the brand red or the warm ink scale. */
+  --color-cyan-50: hsl(8 90% 96%);
+  --color-cyan-100: hsl(8 90% 92%);
+  --color-cyan-200: hsl(8 88% 62%);
+  --color-cyan-300: hsl(8 88% 56%);
+  --color-cyan-400: hsl(8 88% 52%);
+  --color-cyan-500: hsl(8 88% 50%);
+  --color-cyan-600: hsl(8 85% 45%);
+  --color-cyan-700: hsl(8 80% 38%);
+  --color-cyan-800: hsl(8 70% 28%);
+  --color-cyan-900: hsl(8 50% 18%);
+  --color-cyan-950: hsl(30 8% 8%);
+  --color-sky-50: hsl(8 90% 96%);
+  --color-sky-100: hsl(8 90% 92%);
+  --color-sky-200: hsl(8 88% 62%);
+  --color-sky-300: hsl(8 88% 56%);
+  --color-sky-400: hsl(8 88% 52%);
+  --color-sky-500: hsl(8 88% 50%);
+  --color-sky-600: hsl(8 85% 45%);
+  --color-sky-700: hsl(8 80% 38%);
+  --color-sky-800: hsl(8 70% 28%);
+  --color-sky-900: hsl(8 50% 18%);
+  --color-sky-950: hsl(30 8% 8%);
+  --color-teal-50: hsl(8 90% 96%);
+  --color-teal-100: hsl(8 90% 92%);
+  --color-teal-200: hsl(8 88% 62%);
+  --color-teal-300: hsl(8 88% 56%);
+  --color-teal-400: hsl(8 88% 52%);
+  --color-teal-500: hsl(8 88% 50%);
+  --color-teal-600: hsl(8 85% 45%);
+  --color-teal-700: hsl(8 80% 38%);
+  --color-teal-800: hsl(8 70% 28%);
+  --color-teal-900: hsl(8 50% 18%);
+  --color-teal-950: hsl(30 8% 8%);
+  --color-blue-50: hsl(8 90% 96%);
+  --color-blue-100: hsl(8 90% 92%);
+  --color-blue-200: hsl(8 88% 62%);
+  --color-blue-300: hsl(8 88% 56%);
+  --color-blue-400: hsl(8 88% 52%);
+  --color-blue-500: hsl(8 88% 50%);
+  --color-blue-600: hsl(8 85% 45%);
+  --color-blue-700: hsl(8 80% 38%);
+  --color-blue-800: hsl(8 70% 28%);
+  --color-blue-900: hsl(8 50% 18%);
+  --color-blue-950: hsl(30 8% 8%);
+  --color-pink-50: hsl(8 90% 96%);
+  --color-pink-100: hsl(8 90% 92%);
+  --color-pink-200: hsl(8 88% 62%);
+  --color-pink-300: hsl(8 88% 56%);
+  --color-pink-400: hsl(8 88% 52%);
+  --color-pink-500: hsl(8 88% 50%);
+  --color-pink-600: hsl(8 85% 45%);
+  --color-pink-700: hsl(8 80% 38%);
+  --color-pink-800: hsl(8 70% 28%);
+  --color-pink-900: hsl(8 50% 18%);
+  --color-pink-950: hsl(30 8% 8%);
+  --color-fuchsia-50: hsl(40 20% 95%);
+  --color-fuchsia-100: hsl(40 18% 90%);
+  --color-fuchsia-200: hsl(40 14% 80%);
+  --color-fuchsia-300: hsl(35 8% 62%);
+  --color-fuchsia-400: hsl(30 6% 45%);
+  --color-fuchsia-500: hsl(30 6% 35%);
+  --color-fuchsia-600: hsl(30 7% 26%);
+  --color-fuchsia-700: hsl(30 8% 18%);
+  --color-fuchsia-800: hsl(30 8% 12%);
+  --color-fuchsia-900: hsl(30 8% 9%);
+  --color-fuchsia-950: hsl(30 8% 6%);
+  --color-purple-50: hsl(40 20% 95%);
+  --color-purple-100: hsl(40 18% 90%);
+  --color-purple-200: hsl(40 14% 80%);
+  --color-purple-300: hsl(35 8% 62%);
+  --color-purple-400: hsl(30 6% 45%);
+  --color-purple-500: hsl(30 6% 35%);
+  --color-purple-600: hsl(30 7% 26%);
+  --color-purple-700: hsl(30 8% 18%);
+  --color-purple-800: hsl(30 8% 12%);
+  --color-purple-900: hsl(30 8% 9%);
+  --color-purple-950: hsl(30 8% 6%);
+  --color-violet-50: hsl(40 20% 95%);
+  --color-violet-100: hsl(40 18% 90%);
+  --color-violet-200: hsl(40 14% 80%);
+  --color-violet-300: hsl(35 8% 62%);
+  --color-violet-400: hsl(30 6% 45%);
+  --color-violet-500: hsl(30 6% 35%);
+  --color-violet-600: hsl(30 7% 26%);
+  --color-violet-700: hsl(30 8% 18%);
+  --color-violet-800: hsl(30 8% 12%);
+  --color-violet-900: hsl(30 8% 9%);
+  --color-violet-950: hsl(30 8% 6%);
+  --color-indigo-50: hsl(40 20% 95%);
+  --color-indigo-100: hsl(40 18% 90%);
+  --color-indigo-200: hsl(40 14% 80%);
+  --color-indigo-300: hsl(35 8% 62%);
+  --color-indigo-400: hsl(30 6% 45%);
+  --color-indigo-500: hsl(30 6% 35%);
+  --color-indigo-600: hsl(30 7% 26%);
+  --color-indigo-700: hsl(30 8% 18%);
+  --color-indigo-800: hsl(30 8% 12%);
+  --color-indigo-900: hsl(30 8% 9%);
+  --color-indigo-950: hsl(30 8% 6%);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-slide-in-from-right: slide-in-from-right 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-in-from-left: slide-in-from-left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-tab-underline: tab-underline 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-tab-fade-in: tab-fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+@keyframes shimmer { 0% { transform: translateX(0) skewX(12deg); } 100% { transform: translateX(400%) skewX(12deg); } }
+@keyframes slide-in-from-right { 0% { transform: translateX(40px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+@keyframes slide-in-from-left { 0% { transform: translateX(-40px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+@keyframes tab-underline { 0% { transform: scaleX(0); opacity: 0; transform-origin: left center; } 60% { transform: scaleX(1.05); opacity: 1; } 100% { transform: scaleX(1); opacity: 1; } }
+@keyframes tab-fade-in { 0% { opacity: 0; transform: translateY(8px) scale(0.985); filter: blur(4px); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+
+/* Centered container with 2rem gutters, capped at 1400px (the previous Tailwind config). */
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 2rem;
+  max-width: none;
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+/* Tailwind v3 defaults the pre-migration design relies on. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: hsl(var(--border));
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+

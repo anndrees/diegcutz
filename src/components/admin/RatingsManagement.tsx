@@ -96,8 +96,8 @@ export const RatingsManagement = () => {
     await supabase.from("admin_action_logs").insert({
       action_type: "DELETE_RATING",
       description: `Eliminó valoración de ${rating?.profile?.full_name || "usuario desconocido"}`,
-      target_user_id: rating?.user_id,
-      target_user_name: rating?.profile?.full_name,
+      target_user_id: rating?.user_id ?? null,
+      target_user_name: rating?.profile?.full_name ?? null,
     });
 
     toast({

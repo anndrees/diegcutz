@@ -65,7 +65,7 @@ const TestimonialToast = ({
         bg-card border border-border rounded-sm p-4
         transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]
         ${isEntering || isExiting
-          ? "translate-x-6 opacity-0 scale-95 blur-sm"
+          ? "translate-x-6 opacity-0 scale-95 blur-xs"
           : "translate-x-0 opacity-100 scale-100 blur-0"
         }
       `}
@@ -118,7 +118,7 @@ const TestimonialToast = ({
         <div className="flex items-center gap-2 pt-2 border-t border-border/30">
           <div className="w-7 h-7 border border-primary flex items-center justify-center">
             <span className="text-[11px] font-bold text-primary">
-              {(rating.profile?.full_name || "A")[0].toUpperCase()}
+              {(rating.profile?.full_name || "A").charAt(0).toUpperCase()}
             </span>
           </div>
           <span className="text-xs font-medium text-foreground/80">
@@ -173,6 +173,7 @@ export const LiveTestimonials = () => {
 
     const showTestimonial = () => {
       const rating = ratings[currentIndex % ratings.length];
+      if (!rating) return;
       const notificationId = `${rating.id}-${Date.now()}`;
       
       setNotifications(prev => {

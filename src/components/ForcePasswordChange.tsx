@@ -99,7 +99,7 @@ export const ForcePasswordChange = ({ onPasswordChanged, userId }: ForcePassword
           {/* Warning box */}
           <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4 mb-6">
             <div className="flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-yellow-500 mt-0.5 flex-shrink-0" />
+              <ShieldCheck className="w-5 h-5 text-yellow-500 mt-0.5 shrink-0" />
               <p className="text-sm text-yellow-200">
                 Estás usando una contraseña temporal. Por tu seguridad, es obligatorio que la cambies antes de poder acceder a la aplicación.
               </p>

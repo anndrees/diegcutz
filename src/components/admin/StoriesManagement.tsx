@@ -6,7 +6,6 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { STORY_FILTERS, StoryFrame, OverlayView, filterCss, type StoryItem, type StoryOverlay } from "@/components/stories/StoryFrame";
-import "@/components/stories/stories.css";
 
 const isStandalone = () =>
   typeof window !== "undefined" &&
@@ -50,7 +49,7 @@ function StoryEditor({ file, onClose, onSaved }: { file: File; onClose: () => vo
   const addSticker = (sticker: StoryOverlay["sticker"]) => {
     const text = sticker === "time" ? new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })
       : sticker === "location" ? "Monóvar" : sticker === "booking" ? "Reserva tu cita" : "Ver más";
-    const o: StoryOverlay = { id: uid(), kind: "sticker", sticker, text, color: "#141414", size: 1, x: 50, y: 70 };
+    const o: StoryOverlay = { id: uid(), kind: "sticker", ...(sticker ? { sticker } : {}), text, color: "#141414", size: 1, x: 50, y: 70 };
     setOverlays(l => [...l, o]); setActive(o.id);
     if (sticker === "booking" && !linkUrl) { setLinkUrl("/booking"); setLinkLabel("Reservar cita"); }
   };

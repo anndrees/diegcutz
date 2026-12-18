@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from "@/components/ui/button";
 import { ScanLine, CheckCircle, XCircle, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { scanLoyaltyQr } from "@/lib/scan-loyalty-qr.functions";
 import { useToast } from "@/hooks/use-toast";
 
 interface QrScannerProps {
@@ -82,16 +83,15 @@ export const QrScanner = ({ open, onOpenChange }: QrScannerProps) => {
     setProcessing(true);
 
     try {
-      const { data, error } = await supabase.functions.invoke("scan-loyalty-qr", {
-        body: { loyalty_token: token },
-      });
-
-      if (error) {
+      let data: Awaited<ReturnType<typeof scanLoyaltyQr>>;
+      try {
+        data = await scanLoyaltyQr({ data: { loyalty_token: token } });
+      } catch {
         setResult({ success: false, message: "Error al procesar el QR" });
         return;
       }
 
-      if (data?.error) {
+      if ("error" in data) {
         setResult({ success: false, message: data.error });
       } else {
         setResult({

@@ -2,7 +2,7 @@ type CalendarBooking = { date: string; time: string; services: string[]; id?: st
 const clean = (value: string) => value.replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
 const localStamp = (date: string, time: string) => `${date.replace(/-/g, "")}T${time.slice(0, 8).replace(/:/g, "").padEnd(6, "0")}`;
 const endStamp = (date: string, time: string) => {
-  const [hours, minutes] = time.split(":").map(Number);
+  const [hours = 0, minutes = 0] = time.split(":").map(Number);
   const end = new Date(`${date}T00:00:00`); end.setHours(hours + 1, minutes || 0, 0, 0);
   const yyyy = end.getFullYear(); const mm = String(end.getMonth() + 1).padStart(2, "0"); const dd = String(end.getDate()).padStart(2, "0");
   return `${yyyy}${mm}${dd}T${String(end.getHours()).padStart(2, "0")}${String(end.getMinutes()).padStart(2, "0")}00`;

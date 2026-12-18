@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 
 /** Every route change starts at the top of the page, never at the previous scroll depth. */
 export const ScrollToTop = () => {

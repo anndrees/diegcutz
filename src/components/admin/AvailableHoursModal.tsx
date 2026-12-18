@@ -107,7 +107,7 @@ export const AvailableHoursModal = ({ open, onOpenChange, date, bookedTimes }: A
           {/* === CLOSE BUTTON === */}
           <button 
             onClick={() => onOpenChange(false)}
-            className="absolute top-4 right-4 z-30 w-8 h-8 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-colors"
+            className="absolute top-4 right-4 z-30 w-8 h-8 rounded-full bg-white/10 backdrop-blur-xs flex items-center justify-center hover:bg-white/20 transition-colors"
           >
             <X className="h-4 w-4 text-white/70" />
           </button>

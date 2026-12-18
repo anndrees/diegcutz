@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { KeyRound, Copy, Check, RefreshCw, Eye, EyeOff, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { resetUserPassword } from "@/lib/reset-user-password.functions";
 import { useToast } from "@/hooks/use-toast";
 
 interface PasswordResetSectionProps {
@@ -67,9 +68,7 @@ export const PasswordResetSection = ({ profile, onUpdate }: PasswordResetSection
     }
 
     // Now update the actual auth password via edge function
-    const { error: authError } = await supabase.functions.invoke("reset-user-password", {
-      body: { userId: profile.id, newPassword },
-    });
+    const authError = await resetUserPassword({ data: { userId: profile.id, newPassword } }).then(() => null, (e: unknown) => e);
 
     setLoading(false);
 

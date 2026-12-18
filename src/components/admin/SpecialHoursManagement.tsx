@@ -109,7 +109,8 @@ export const SpecialHoursManagement = () => {
 
   const updateTimeRange = (index: number, field: "start" | "end", value: string) => {
     const updated = [...timeRanges];
-    updated[index][field] = value;
+    const range = updated[index];
+    if (range) updated[index] = { ...range, [field]: value };
     setTimeRanges(updated);
   };
 

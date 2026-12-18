@@ -98,7 +98,10 @@ export const HomepageManagement = () => {
     const target = index + direction;
     if (target < 0 || target >= settings.home_hero_slides.length) return;
     const next = [...settings.home_hero_slides];
-    [next[index], next[target]] = [next[target], next[index]];
+    const a = next[index], b = next[target];
+    if (!a || !b) return;
+    next[index] = b;
+    next[target] = a;
     void updateSlides(next);
   };
   const removeSlide = async (id: string) => updateSlides(settings.home_hero_slides.filter(slide => slide.id !== id));
@@ -180,10 +183,10 @@ export const HomepageManagement = () => {
                   </Button>
                 )}
                 <div className="absolute bottom-3 left-3 flex gap-2 items-center">
-                  <span className="px-3 py-1 rounded-full bg-background/70 backdrop-blur text-xs text-cyan-400 border border-cyan-400/30">
+                  <span className="px-3 py-1 rounded-full bg-background/70 backdrop-blur-sm text-xs text-cyan-400 border border-cyan-400/30">
                     {isCustom ? "Imagen actual personalizada" : "Imagen por defecto"}
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-background/70 backdrop-blur text-xs text-neon-pink border border-neon-pink/30">
+                  <span className="px-3 py-1 rounded-full bg-background/70 backdrop-blur-sm text-xs text-neon-pink border border-neon-pink/30">
                     {settings.home_hero_color_filter ? "Filtro neón ON" : "Sin filtro"}
                   </span>
                 </div>

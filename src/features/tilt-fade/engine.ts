@@ -53,10 +53,10 @@ export class PinballEngine {
     line(90, 555, 160, 735, 15, 'sling'); line(160, 735, 188, 790, 15, 'sling');
     line(470, 555, 400, 735, 15, 'sling'); line(400, 735, 374, 790, 15, 'sling');
     line(80, 310, 120, 400); line(485, 310, 452, 400);
-    const positions = [[215, 265], [360, 265], [285, 385]];
+    const positions: [number, number][] = [[215, 265], [360, 265], [285, 385]];
     positions.forEach(([x, y], i) => { const shift = this.level.layout % 3 * 12; this.bumpers.push(Bodies.circle(x + (i === 0 ? -shift : i === 1 ? shift : 0), y + (this.level.layout > 2 ? 30 : 0), 34, { isStatic: true, restitution: 1.3, label: 'bumper' })); });
     if (level.layout === 4 || level.layout === 5) this.bumpers.push(Bodies.circle(285, 545, 25, { isStatic: true, restitution: 1.2, label: 'bumper' }));
-    [[120, 450], [170, 478], [220, 500], [350, 500], [400, 478], [450, 450]].forEach(([x, y]) => this.targets.push(Bodies.rectangle(x, y, 31, 12, { isStatic: true, label: 'target', angle: x < 285 ? .4 : -.4, restitution: .9 })));
+    ([[120, 450], [170, 478], [220, 500], [350, 500], [400, 478], [450, 450]] as [number, number][]).forEach(([x, y]) => this.targets.push(Bodies.rectangle(x, y, 31, 12, { isStatic: true, label: 'target', angle: x < 285 ? .4 : -.4, restitution: .9 })));
     this.flippers = [Bodies.rectangle(222, 852, 128, 23, { isStatic: true, label: 'flipper', angle: this.leftAngle, chamfer: { radius: 11 } }), Bodies.rectangle(350, 852, 128, 23, { isStatic: true, label: 'flipper', angle: this.rightAngle, chamfer: { radius: 11 } })];
     Composite.add(this.engine.world, [...this.walls, ...this.bumpers, ...this.targets, ...this.flippers]);
     Events.on(this.engine, 'collisionStart', event => {
@@ -129,7 +129,7 @@ export class PinballEngine {
     this.flippers.forEach((f, i) => {
       const angle = i === 0 ? this.leftAngle : this.rightAngle, pivotX = i === 0 ? 158 : 414;
       Body.setPosition(f, { x: pivotX + Math.cos(angle) * 64, y: 835 + Math.sin(angle) * 64 }); Body.setAngle(f, angle);
-      if ((i === 0 ? left : right) && Math.abs(angle - oldAngles[i]) > .002) {
+      if ((i === 0 ? left : right) && Math.abs(angle - (oldAngles[i] ?? angle)) > .002) {
         for (const b of this.balls) { if (b.isStatic) continue; const local = Vector.rotate(Vector.sub(b.position, f.position), -angle); if (Math.abs(local.x) < 78 && Math.abs(local.y) < 36 && b.position.y < 888) { Body.setVelocity(b, { x: (i === 0 ? 1 : -1) * (3 + Math.abs(local.x) * .07), y: -15 - Math.abs(local.x) * .07 }); this.burst(b.position.x, b.position.y, this.colors.gold); } }
       }
     });
@@ -167,17 +167,17 @@ export class PinballEngine {
     for (const w of this.walls) {
       c.save(); c.shadowColor = w.label === 'sling' ? red : steel; c.shadowBlur = w.label === 'sling' ? 13 : 4;
       poly(w, ink, w.label === 'sling' ? red : steel, w.label === 'sling' ? 3 : 2); c.restore();
-      c.beginPath(); c.moveTo(w.vertices[0].x, w.vertices[0].y); c.lineTo(w.vertices[1].x, w.vertices[1].y); c.strokeStyle = paper; c.lineWidth = .7; c.stroke();
+      c.beginPath(); const v0 = w.vertices[0], v1 = w.vertices[1]; if (v0 && v1) { c.moveTo(v0.x, v0.y); c.lineTo(v1.x, v1.y); } c.strokeStyle = paper; c.lineWidth = .7; c.stroke();
     }
     this.bumpers.forEach((b, i) => {
       const lit = (this.lights.get(b.id) || 0) > this.time, r = b.circleRadius || 34;
       c.save(); c.shadowColor = lit ? gold : mint; c.shadowBlur = lit ? 35 : 12;
       const g = c.createRadialGradient(b.position.x - 10, b.position.y - 12, 1, b.position.x, b.position.y, r); g.addColorStop(0, paper); g.addColorStop(.18, steel); g.addColorStop(.36, ink); g.addColorStop(.73, ink); g.addColorStop(.8, lit ? gold : mint); g.addColorStop(.92, steel); g.addColorStop(1, ink);
       c.beginPath(); c.arc(b.position.x, b.position.y, r, 0, Math.PI * 2); c.fillStyle = g; c.fill(); c.strokeStyle = lit ? gold : mint; c.lineWidth = 2; c.stroke(); c.restore();
-      text(['DC', 'CUT', 'FADE', 'VIP'][i], b.position.x, b.position.y + 5, i === 0 ? 18 : 12, lit ? gold : paper);
+      text(['DC', 'CUT', 'FADE', 'VIP'][i] ?? '', b.position.x, b.position.y + 5, i === 0 ? 18 : 12, lit ? gold : paper);
       c.beginPath(); c.arc(b.position.x, b.position.y, r + 8 + Math.sin(this.time * 3 + i) * 2, 0, Math.PI * 2); c.strokeStyle = muted; c.lineWidth = .7; c.stroke();
     });
-    this.targets.forEach((b, i) => { const lit = (this.lights.get(b.id) || 0) > this.time; c.save(); c.shadowColor = red; c.shadowBlur = lit ? 22 : 5; poly(b, lit ? gold : red, paper, 1); c.restore(); text(['S', 'T', 'Y', 'L', 'E', '!'][i], b.position.x, b.position.y - 16, 13, paper); });
+    this.targets.forEach((b, i) => { const lit = (this.lights.get(b.id) || 0) > this.time; c.save(); c.shadowColor = red; c.shadowBlur = lit ? 22 : 5; poly(b, lit ? gold : red, paper, 1); c.restore(); text(['S', 'T', 'Y', 'L', 'E', '!'][i] ?? '', b.position.x, b.position.y - 16, 13, paper); });
     text('ACERO', 286, 450, 11, muted); text('LA FIRMA', 286, 610, 14, gold); text(`× ${this.stats.multiplier}`, 286, 641, 28, paper);
     // The barber pole bonus lamps and precision markings.
     for (let i = 0; i < 7; i++) { c.fillStyle = i % 2 ? paper : red; c.beginPath(); c.roundRect(52, 485 + i * 15, 19, 11, 3); c.fill(); c.fillStyle = i % 2 ? paper : mint; c.beginPath(); c.roundRect(492, 485 + i * 15, 19, 11, 3); c.fill(); }

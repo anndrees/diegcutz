@@ -244,7 +244,7 @@ const TvMode = () => {
 
   // Build slides
   const slides = useMemo(() => {
-    const arr: { key: string; render: () => JSX.Element }[] = [];
+    const arr: { key: string; render: () => React.JSX.Element }[] = [];
     const enabled = new Map<TvSlideKey, boolean>(
       tvSettings.slides.map((s) => [s.key, s.enabled])
     );
@@ -653,7 +653,7 @@ const SlideTitle = ({ icon: Icon, title, subtitle }: any) => (
 // ===== QUEUE =====
 const QueueSlide = ({ bookings, now }: { bookings: Booking[]; now: Date }) => {
   const upcoming = bookings.filter((b) => {
-    const [h, m] = b.booking_time.split(":").map(Number);
+    const [h = 0, m = 0] = b.booking_time.split(":").map(Number);
     const d = new Date(now);
     d.setHours(h, m + 60, 0, 0);
     return d >= now;
@@ -1211,8 +1211,8 @@ const computeNextSlot = (
       futureBookings.filter((b) => b.booking_date === dateStr).map((b) => b.booking_time.slice(0, 5))
     );
     for (const r of ranges) {
-      const [sh, sm] = r.start.split(":").map(Number);
-      const [eh, em] = r.end.split(":").map(Number);
+      const [sh = 0, sm = 0] = r.start.split(":").map(Number);
+      const [eh = 0, em = 0] = r.end.split(":").map(Number);
       const startMin = sh * 60 + sm;
       const endMin = eh * 60 + em - 60; // last hour excluded
       for (let t = startMin; t <= endMin; t += 60) {

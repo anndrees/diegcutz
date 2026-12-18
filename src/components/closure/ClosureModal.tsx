@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowRight, CalendarOff, Pause, X } from "lucide-react";
 import { useTemporaryClosure } from "@/hooks/useTemporaryClosure";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { Button } from "@/components/ui/button";
-import "./closure.css";
 
 export function ClosureModal() {
   const { active, reason, modalOpen, closeModal } = useTemporaryClosure();

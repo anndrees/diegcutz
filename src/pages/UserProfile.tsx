@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useGoogleAuthEnabled } from "@/hooks/useGoogleAuthEnabled";
@@ -225,7 +225,7 @@ export default function UserProfile() {
       ...booking,
       rating: ratingsMap.get(booking.id)
     }));
-    setBookings(bookingsWithRatings);
+    setBookings(bookingsWithRatings as Booking[]);
     setLoading(false);
   };
 
@@ -310,7 +310,7 @@ export default function UserProfile() {
       return;
     }
     setCheckingUsername(true);
-    const { data } = await supabase.rpc("username_taken", { p_username: username.toLowerCase(), p_exclude: user?.id });
+    const { data } = await supabase.rpc("username_taken", { p_username: username.toLowerCase(), ...(user?.id ? { p_exclude: user.id } : {}) });
     setUsernameAvailable(!data);
     setCheckingUsername(false);
   };

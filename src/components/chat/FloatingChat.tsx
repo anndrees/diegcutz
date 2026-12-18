@@ -171,6 +171,7 @@ export const FloatingChat = () => {
         supabase.removeChannel(typingChannel);
       };
     }
+    return undefined;
   }, [conversationId, isOpen, loadMessages]);
 
   useEffect(() => {

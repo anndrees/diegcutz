@@ -64,7 +64,8 @@ export const PendingRatingBanner = () => {
   };
 
   const handleBannerClick = () => {
-    if (pendingBookings.length === 1) handleRate(pendingBookings[0].id);
+    const only = pendingBookings.length === 1 ? pendingBookings[0] : undefined;
+    if (only) handleRate(only.id);
     else setShowSelector(true);
   };
 
@@ -84,6 +85,7 @@ export const PendingRatingBanner = () => {
 
   const count = pendingBookings.length;
   const latest = pendingBookings[0];
+  if (!latest) return null;
 
   return (
     <>

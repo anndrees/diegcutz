@@ -5,7 +5,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { useIsMobile } from "@/hooks/use-mobile";
-import "./reviews.css";
 
 type Rating = {
   id: string;
@@ -29,10 +28,12 @@ const reorder = (items: Rating[]) => {
   const out: Rating[] = [];
   const key = (r: Rating) => r.profile?.username || r.id;
   while (rest.length) {
-    const last = out.length ? key(out[out.length - 1]) : null;
+    const tail = out[out.length - 1];
+    const last = tail ? key(tail) : null;
     let i = rest.findIndex(r => key(r) !== last);
     if (i === -1) i = 0;
-    out.push(rest.splice(i, 1)[0]);
+    const [picked] = rest.splice(i, 1);
+    if (picked) out.push(picked);
   }
   return out;
 };
@@ -85,6 +86,7 @@ export const ReviewsShowcase = () => {
   if (!ratings.length) return null;
 
   const current = ratings[index];
+  if (!current) return null;
   const avg = ratings.reduce((a, r) => a + r.rating, 0) / ratings.length;
   const words = (current.comment || "Cinco estrellas sin necesidad de palabras.").split(" ");
   const upcoming = Array.from({ length: Math.min(4, ratings.length - 1) }, (_, k) => (index + k + 1) % ratings.length);
@@ -158,11 +160,11 @@ export const ReviewsShowcase = () => {
         {!isMobile && (
           <aside className="rv-side">
             <span className="dc-label">A continuación</span>
-            {upcoming.map((k, n) => (
-              <motion.button layout key={ratings[k].id + k} className="rv-next" onClick={() => { setDir(1); setIndex(k); }} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1 - n * 0.18, x: 0 }} transition={{ delay: n * 0.06 }}>
-                <span className="rv-avatar rv-avatar--sm">{(ratings[k].profile?.username || "CL").slice(0, 2).toUpperCase()}</span>
-                <span><strong>@{ratings[k].profile?.username || "cliente"}</strong><small>{ratings[k].comment || "Sin comentario"}</small></span>
-                <Stars value={ratings[k].rating} size={11} />
+            {upcoming.flatMap((k) => { const r = ratings[k]; return r ? [{ k, r }] : []; }).map(({ k, r }, n) => (
+              <motion.button layout key={r.id + k} className="rv-next" onClick={() => { setDir(1); setIndex(k); }} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1 - n * 0.18, x: 0 }} transition={{ delay: n * 0.06 }}>
+                <span className="rv-avatar rv-avatar--sm">{(r.profile?.username || "CL").slice(0, 2).toUpperCase()}</span>
+                <span><strong>@{r.profile?.username || "cliente"}</strong><small>{r.comment || "Sin comentario"}</small></span>
+                <Stars value={r.rating} size={11} />
               </motion.button>
             ))}
             <div className="rv-controls">

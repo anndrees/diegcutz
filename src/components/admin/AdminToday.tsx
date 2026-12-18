@@ -17,7 +17,7 @@ type Booking = {
 interface AdminTodayProps {
   bookings: Booking[];
   loading: boolean;
-  onOpenQr?: () => void;
+  onOpenQr?: (() => void) | undefined;
   onGoBookings: () => void;
 }
 
@@ -40,7 +40,7 @@ export const AdminToday = ({ bookings, loading, onOpenQr, onGoBookings }: AdminT
     const revenue = today.reduce((sum, b) => sum + (b.total_price || 0), 0);
     const nowMinutes = now.getHours() * 60 + now.getMinutes();
     const next = today.find((b) => {
-      const [h, m] = b.booking_time.split(":").map(Number);
+      const [h = 0, m = 0] = b.booking_time.split(":").map(Number);
       return h * 60 + m >= nowMinutes;
     });
     const week = active.filter((b) => {
@@ -53,7 +53,7 @@ export const AdminToday = ({ bookings, loading, onOpenQr, onGoBookings }: AdminT
 
   const nextCountdown = useMemo(() => {
     if (!nextBooking) return null;
-    const [h, m] = nextBooking.booking_time.split(":").map(Number);
+    const [h = 0, m = 0] = nextBooking.booking_time.split(":").map(Number);
     const diff = h * 60 + m - (now.getHours() * 60 + now.getMinutes());
     if (diff <= 0) return "ahora";
     if (diff < 60) return `en ${diff} min`;

@@ -1,15 +1,15 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { BookingCoupon } from "@/components/booking/BookingCoupon";
-import "@/components/booking/booking-flow.css";
 import { Button } from "@/components/ui/button";
 import { DatePickerEditorial, TimePickerEditorial } from "@/components/booking/DateTimePicker";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
+import { sendBookingEmail } from "@/lib/send-booking-email.functions";
 import { useToast } from "@/hooks/use-toast";
 import { BookingSuccessAnimation } from "@/components/booking/BookingSuccessAnimation";
 import { sendBookingConfirmation } from "@/lib/pushNotifications";
@@ -55,7 +55,7 @@ type Pack = {
   id: string;
   name: string;
   price: number;
-  description?: string;
+  description?: string | undefined;
   included_service_ids?: string[];
   custom_extras?: CustomExtra[];
   coming_soon?: boolean;
@@ -65,7 +65,7 @@ type Service = {
   id: string;
   name: string;
   price: number;
-  description?: string;
+  description?: string | undefined;
   coming_soon?: boolean;
 };
 
@@ -693,7 +693,7 @@ const Booking = () => {
     
     const { data, error } = await supabase.rpc('validate_coupon', {
       p_code: couponCode.trim(),
-      p_user_id: user?.id || null,
+      ...(user?.id ? { p_user_id: user.id } : {}),
       p_total: subtotal
     });
     
@@ -943,7 +943,7 @@ const Booking = () => {
       setLoading(false);
       if (isClosureError(error)) {
         const m = /Motivo: ([\s\S]*)$/.exec(error.message || "");
-        setClosureRejection(m ? m[1] : "");
+        setClosureRejection(m?.[1] ?? "");
         return;
       }
       // The database guards the slot, so a duplicate means someone confirmed it first.
@@ -965,8 +965,8 @@ const Booking = () => {
 
     // Send email notification
     try {
-      await supabase.functions.invoke('send-booking-email', {
-        body: {
+      await sendBookingEmail({
+        data: {
           clientName: profile.full_name,
           clientContact: profile.contact_value,
           bookingDate: format(selectedDate, "yyyy-MM-dd"),
@@ -974,7 +974,7 @@ const Booking = () => {
           services: servicesData,
           totalPrice,
           isFreeCut: isFreeCutReservation,
-          playlistUrl: playlistUrl || undefined,
+          ...(playlistUrl ? { playlistUrl } : {}),
         },
       });
     } catch (emailError) {
@@ -1146,7 +1146,7 @@ const Booking = () => {
           {mobileStep === 3 && selectedTime && !loadingServices && <div className="booking-services space-y-6">
             <header className="booking-section-heading"><p className="dtp-kicker">03 / TU ESTILO</p><h2>El corte. <em>A tu manera.</em></h2><Scissors aria-hidden="true" /></header>
             <div className="booking-contact-note"><p>¿Necesitas un servicio que no aparece en la lista?</p><Button variant="link" asChild><a href="https://wa.me/34641637576" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp <ArrowUpRight /></a></Button></div>
-            {!isFreeCutReservation && <StyleAdvisor services={services.filter(service => !service.coming_soon)} onSelect={(id) => { setSelectedPack(null); setSelectedServices(current => current.includes(id) ? current : [...current, id]); }} onSlotSelect={({ date, time }) => { const [y, m, d] = date.split("-").map(Number); setSelectedDate(new Date(y, m - 1, d)); setSelectedTime(`${time}:00`); }} />}
+            {!isFreeCutReservation && <StyleAdvisor services={services.filter(service => !service.coming_soon)} onSelect={(id) => { setSelectedPack(null); setSelectedServices(current => current.includes(id) ? current : [...current, id]); }} onSlotSelect={({ date, time }) => { const [y = NaN, m = NaN, d = NaN] = date.split("-").map(Number); setSelectedDate(new Date(y, m - 1, d)); setSelectedTime(`${time}:00`); }} />}
             {/* Packs - Hidden for free cut reservations */}
             {!isFreeCutReservation && packs.length > 0 && (
               <Card className="booking-step-card overflow-hidden">

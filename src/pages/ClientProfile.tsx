@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
+import { deleteUser } from "@/lib/delete-user.functions";
 import { 
   ArrowLeft, User, Phone, Mail, Calendar, Clock, Package, Edit2, Trash2, 
   Gift, Plus, Minus, Ban, ShieldOff, ShieldAlert, Save, X, AlertTriangle, Smartphone, QrCode, CalendarPlus,
@@ -150,9 +151,11 @@ const ClientProfile = () => {
       const interval = setInterval(updateCountdown, 1000);
       return () => clearInterval(interval);
     }
+    return undefined;
   }, [profile?.is_restricted, profile?.restriction_ends_at]);
 
   const loadClientData = async () => {
+    if (!id) return;
     setLoading(true);
 
     // Load profile
@@ -168,7 +171,7 @@ const ClientProfile = () => {
       return;
     }
 
-    setProfile(profileData);
+    setProfile(profileData as Profile);
 
     // Load bookings
     const { data: bookingsData, error: bookingsError } = await supabase
@@ -179,7 +182,7 @@ const ClientProfile = () => {
       .order("booking_time", { ascending: false });
 
     if (!bookingsError) {
-      setBookings(bookingsData || []);
+      setBookings((bookingsData || []) as Booking[]);
     }
 
     // Load loyalty rewards (use maybeSingle to avoid error when no record exists)
@@ -280,11 +283,7 @@ const ClientProfile = () => {
     setDeleting(true);
 
     try {
-      const { error } = await supabase.functions.invoke("delete-user", {
-        body: { userId: profile.id },
-      });
-
-      if (error) throw error;
+      await deleteUser({ data: { userId: profile.id } });
 
       toast({ title: "Éxito", description: "Cliente eliminado completamente" });
       navigate("/admin");

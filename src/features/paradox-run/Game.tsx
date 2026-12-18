@@ -1,7 +1,7 @@
 import {Component,Suspense,useEffect,useState,useRef} from 'react';
 import {Canvas} from '@react-three/fiber';
 import {Environment,Lightformer,useProgress} from '@react-three/drei';
-import {Link} from 'react-router-dom';
+import {Link} from '@/lib/router-compat';
 import {World} from './World';
 import {Runtime} from './Runtime';
 import {UI} from './UI';
@@ -15,7 +15,7 @@ import {parseCity} from './rules';
 import './paradox.css';
 const CAMERA={position:[8,23,48] as [number,number,number],fov:78,near:.12,far:600};
 function Progress(){const {active,progress}=useProgress();return active?<div className="pr-loader">CARGANDO CIUDAD / {Math.round(progress)}%</div>:null;}
-class GraphicsBoundary extends Component<{children:React.ReactNode},{error:boolean}>{state={error:false};static getDerivedStateFromError(){return {error:true};}render(){return this.state.error?<div className="pr-gate"><div className="pr-gate-inner"><h1>PARADOX RUN</h1><p>No se pudo abrir la ciudad. Recarga la página y comprueba que la aceleración gráfica está activada.</p><Link to="/">Volver a DIEGCUTZ</Link></div></div>:this.props.children;}}
+class GraphicsBoundary extends Component<{children:React.ReactNode},{error:boolean}>{override state={error:false};static getDerivedStateFromError(){return {error:true};}override render(){return this.state.error?<div className="pr-gate"><div className="pr-gate-inner"><h1>PARADOX RUN</h1><p>No se pudo abrir la ciudad. Recarga la página y comprueba que la aceleración gráfica está activada.</p><Link to="/">Volver a DIEGCUTZ</Link></div></div>:this.props.children;}}
 export default function Game(){const [ready,setReady]=useState(false),[error,setError]=useState(false),screen=useRunStore(s=>s.screen),world=useRunStore(s=>s.city),settings=useRunStore(s=>s.save.settings),editor=useEditor(),container=useRef<HTMLDivElement>(null);useEffect(()=>{let active=true;initPhysics().then(()=>{if(active)setReady(true);}).catch(()=>setError(true));const title=document.title;document.title='PARADOX RUN / DIEGCUTZ';return()=>{active=false;document.title=title;runAudio.dispose();document.exitPointerLock();};},[]);useEffect(()=>{runAudio.setVolume(settings.volume);},[settings.volume]);const city=screen==='editor'?editor.city:world;
  function start(race?:string){runAudio.init(settings.volume);useRunStore.getState().start(race);const canvas=container.current?.querySelector('canvas');void canvas?.requestPointerLock();}
  if(error)return <div className="pr-gate"><p>No se pudo cargar el motor del juego. <Link to="/">Volver a DIEGCUTZ</Link></p></div>;

@@ -1,0 +1,105 @@
+/* Ported unchanged from the pre-migration src/index.css (@layer base blocks). Loaded from src/styles.css in the original cascade order. */
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 38 20% 92%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 38 20% 92%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 38 20% 92%;
+
+    --primary: 43 50% 55%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 34 54% 65%;
+    --secondary-foreground: 0 0% 5%;
+
+    --muted: 30 4% 14%;
+    --muted-foreground: 30 6% 58%;
+
+    --accent: 42 32% 18%;
+    --accent-foreground: 38 20% 92%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 9% 20%;
+    --input: 35 9% 20%;
+    --ring: 43 50% 55%;
+
+    --radius: 0.5rem;
+
+    --neon-purple: 43 50% 55%;
+    --neon-cyan: 34 54% 65%;
+    --neon-pink: 25 32% 56%;
+    --success: 151 35% 48%;
+    --warning: 38 80% 58%;
+    --stone: 38 20% 92%;
+    --surface-raised: 30 4% 10%;
+    
+    --chart-3: 30 80% 55%;
+    --chart-4: 340 75% 55%;
+    --chart-5: 210 70% 50%;
+    
+    --gradient-neon: linear-gradient(115deg, hsl(34 38% 42%) 0%, hsl(43 58% 70%) 55%, hsl(34 38% 42%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 2%) 0%, hsl(0 0% 7%) 100%);
+    
+    --shadow-neon-purple: 0 18px 50px hsl(0 0% 0% / 0.45);
+    --shadow-neon-cyan: 0 18px 50px hsl(0 0% 0% / 0.45);
+    --shadow-elegant: 0 28px 80px hsl(0 0% 0% / 0.52);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* PWA safe area for devices with notch/dynamic island */
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-area-left: env(safe-area-inset-left, 0px);
+    --safe-area-right: env(safe-area-inset-right, 0px);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    @apply font-semibold;
+  }
+  
+  .font-aggressive {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: 0;
+  }
+
+  :root {
+    --background: 60 3% 4%;
+    --foreground: 42 12% 81%;
+    --card: 45 4% 8%;
+    --card-foreground: 42 12% 81%;
+    --popover: 45 4% 8%;
+    --popover-foreground: 42 12% 81%;
+    --primary: 39 39% 53%;
+    --primary-foreground: 60 3% 4%;
+    --secondary: 40 7% 82%;
+    --secondary-foreground: 60 3% 4%;
+    --muted: 40 4% 14%;
+    --muted-foreground: 38 7% 61%;
+    --accent: 40 5% 16%;
+    --accent-foreground: 42 12% 86%;
+    --border: 40 5% 20%;
+    --input: 40 5% 24%;
+    --ring: 39 39% 53%;
+    --radius: 0.2rem;
+    --surface-raised: 40 4% 11%;
+    --gradient-neon: linear-gradient(110deg, hsl(39 35% 45%), hsl(39 39% 59%));
+    --shadow-elegant: 0 30px 80px hsl(60 4% 1% / .48);
+  }
+  body { font-family: "DM Sans", sans-serif; letter-spacing: 0; }
+  h1,h2,h3,h4,h5,h6,.font-aggressive { font-family: "Space Grotesk", sans-serif; letter-spacing: 0; }
+
+  :root { --background:216 26% 4%;--foreground:60 9% 96%;--card:216 14% 11%;--card-foreground:60 9% 96%;--popover:216 14% 9%;--popover-foreground:60 9% 96%;--primary:189 100% 57%;--primary-foreground:216 26% 4%;--secondary:207 9% 86%;--secondary-foreground:216 26% 4%;--muted:214 14% 16%;--muted-foreground:210 8% 66%;--accent:211 14% 18%;--accent-foreground:60 9% 96%;--border:210 12% 23%;--input:210 12% 26%;--ring:189 100% 57%;--surface-raised:214 14% 13%;--radius:1.25rem;--shadow-elegant:0 28px 90px hsl(216 45% 1%/.55) }

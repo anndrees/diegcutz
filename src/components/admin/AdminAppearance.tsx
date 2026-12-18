@@ -1,5 +1,5 @@
 import { createContext, useContext, useLayoutEffect, useState, type ReactNode } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -13,9 +13,9 @@ export function AdminAppearanceProvider({ children }: { children: ReactNode }) {
   const active = isAdminAppearanceRoute(pathname);
 
   useLayoutEffect(() => {
-    if (active) document.documentElement.dataset.adminTheme = appearance;
-    else delete document.documentElement.dataset.adminTheme;
-    return () => { delete document.documentElement.dataset.adminTheme; };
+    if (active) document.documentElement.dataset["adminTheme"] = appearance;
+    else delete document.documentElement.dataset["adminTheme"];
+    return () => { delete document.documentElement.dataset["adminTheme"]; };
   }, [active, appearance]);
 
   const toggle = () => {

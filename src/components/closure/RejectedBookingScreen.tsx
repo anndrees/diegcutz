@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { ClosureContent, ClosureSurface } from "./ClosureModal";
 
 export function RejectedBookingScreen({ reason }: { reason: string }) {

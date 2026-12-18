@@ -24,14 +24,14 @@ interface Profile {
   username: string;
   contact_method: string;
   contact_value: string;
-  is_banned?: boolean;
-  ban_reason?: string;
-  banned_at?: string;
-  is_restricted?: boolean;
-  restriction_ends_at?: string;
-  restricted_at?: string;
-  temp_password_active?: boolean;
-  profile_complete?: boolean;
+  is_banned?: boolean | null;
+  ban_reason?: string | null;
+  banned_at?: string | null;
+  is_restricted?: boolean | null;
+  restriction_ends_at?: string | null;
+  restricted_at?: string | null;
+  temp_password_active?: boolean | null;
+  profile_complete?: boolean | null;
 }
 
 const AuthContext = createContext<AuthContextType>({

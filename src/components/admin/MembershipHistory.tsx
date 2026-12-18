@@ -92,7 +92,7 @@ export const MembershipHistory = ({ userId }: Props) => {
           <div className="space-y-4">
             {history.map((entry) => {
               const Icon = ACTION_ICONS[entry.action] || Crown;
-              const colorClass = ACTION_COLORS[entry.action] || ACTION_COLORS.activated;
+              const colorClass = ACTION_COLORS[entry.action] || ACTION_COLORS["activated"];
 
               return (
                 <div key={entry.id} className="relative pl-12">

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { desktopAllowed } from './data';
 const Game = lazy(() => import('./Game'));
 export default function TiltFadeRoute() {

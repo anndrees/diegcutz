@@ -41,6 +41,7 @@ export const WinnerAnimation = ({
     } else {
       setShowWinner(true);
       triggerConfetti();
+      return undefined;
     }
   }, [countdown, open, showWinner]);
 

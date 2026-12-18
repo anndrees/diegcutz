@@ -58,7 +58,7 @@ interface AdminMobileShellProps {
   activeTab: string;
   onTabChange: (tab: string) => void;
   onLogout: () => void;
-  onOpenQr?: () => void;
+  onOpenQr?: (() => void) | undefined;
   children: React.ReactNode;
 }
 

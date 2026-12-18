@@ -34,7 +34,7 @@ interface UserMembership {
 interface Props { userId: string; userName: string; }
 
 const logHistory = async (userId: string, membershipId: string | null, action: string, details?: string) => {
-  await supabase.from("membership_history").insert({ user_id: userId, membership_id: membershipId, action, details });
+  await supabase.from("membership_history").insert({ user_id: userId, membership_id: membershipId, action, ...(details !== undefined ? { details } : {}) });
 };
 
 export const ClientMembership = ({ userId, userName }: Props) => {
@@ -70,7 +70,7 @@ export const ClientMembership = ({ userId, userName }: Props) => {
     const startDate = new Date(); const endDate = new Date(); endDate.setDate(endDate.getDate() + 30);
     const { error } = await supabase.from("user_memberships").insert({
       user_id: userId, membership_id: membership.id,
-      start_date: startDate.toISOString().split("T")[0], end_date: endDate.toISOString().split("T")[0],
+      start_date: startDate.toISOString().slice(0, 10), end_date: endDate.toISOString().slice(0, 10),
       status: "active", free_services_remaining: membership.free_services_per_month,
       beard_services_remaining: membership.includes_beard_count === -1 ? 999 : membership.includes_beard_count,
     });
@@ -78,7 +78,7 @@ export const ClientMembership = ({ userId, userName }: Props) => {
     await supabase.from("admin_action_logs").insert({ action_type: "membership_activated", description: `Membresía "${membership.name}" activada para ${userName}`, target_user_id: userId, target_user_name: userName });
     await logHistory(userId, membership.id, "activated", `Plan: ${membership.name} (${membership.price}€/mes)`);
     toast({ title: "Membresía activada", description: `${membership.name} activada para ${userName}` });
-    sendMembershipActivatedNotification(userId, membership.name, endDate.toISOString().split("T")[0]);
+    sendMembershipActivatedNotification(userId, membership.name, endDate.toISOString().slice(0, 10));
     // Send welcome message via chat
     const { data: conv } = await supabase.from("chat_conversations").select("id").eq("user_id", userId).maybeSingle();
     if (conv) {
@@ -95,14 +95,14 @@ export const ClientMembership = ({ userId, userName }: Props) => {
     const startDate = new Date(); const endDate = new Date(); endDate.setDate(endDate.getDate() + 30);
     await supabase.from("user_memberships").insert({
       user_id: userId, membership_id: upgradeMembership.id,
-      start_date: startDate.toISOString().split("T")[0], end_date: endDate.toISOString().split("T")[0],
+      start_date: startDate.toISOString().slice(0, 10), end_date: endDate.toISOString().slice(0, 10),
       status: "active", free_services_remaining: upgradeMembership.free_services_per_month,
       beard_services_remaining: upgradeMembership.includes_beard_count === -1 ? 999 : upgradeMembership.includes_beard_count,
     });
     await supabase.from("admin_action_logs").insert({ action_type: "membership_upgraded", description: `Membresía actualizada a "${upgradeMembership.name}" para ${userName}`, target_user_id: userId, target_user_name: userName });
     await logHistory(userId, upgradeMembership.id, "upgraded", `De ${oldMembership?.name || "?"} a ${upgradeMembership.name}`);
     toast({ title: "Upgrade completado" });
-    sendMembershipUpgradedNotification(userId, upgradeMembership.name, endDate.toISOString().split("T")[0]);
+    sendMembershipUpgradedNotification(userId, upgradeMembership.name, endDate.toISOString().slice(0, 10));
     setShowUpgradeDialog(false); setUpgradeMembership(null); loadData();
   };
 
@@ -134,14 +134,14 @@ export const ClientMembership = ({ userId, userName }: Props) => {
     if (!membership) return;
     const newStart = new Date(activeMembership.end_date + "T00:00:00"); const newEnd = new Date(newStart); newEnd.setDate(newEnd.getDate() + 30);
     await supabase.from("user_memberships").update({
-      start_date: newStart.toISOString().split("T")[0], end_date: newEnd.toISOString().split("T")[0],
+      start_date: newStart.toISOString().slice(0, 10), end_date: newEnd.toISOString().slice(0, 10),
       free_services_remaining: membership.free_services_per_month,
       beard_services_remaining: membership.includes_beard_count === -1 ? 999 : membership.includes_beard_count,
       renewed_at: new Date().toISOString(), payment_status: "paid",
     }).eq("id", activeMembership.id);
-    await logHistory(userId, membership.id, "renewed", `Renovado hasta ${newEnd.toISOString().split("T")[0]}`);
+    await logHistory(userId, membership.id, "renewed", `Renovado hasta ${newEnd.toISOString().slice(0, 10)}`);
     toast({ title: "Renovada" });
-    sendMembershipRenewedNotification(userId, membership.name, newEnd.toISOString().split("T")[0]);
+    sendMembershipRenewedNotification(userId, membership.name, newEnd.toISOString().slice(0, 10));
     loadData();
   };
 
@@ -162,7 +162,7 @@ export const ClientMembership = ({ userId, userName }: Props) => {
     const pausedDays = Math.ceil((Date.now() - pausedAt.getTime()) / (1000 * 60 * 60 * 24));
     const newEnd = new Date(activeMembership.end_date + "T00:00:00");
     newEnd.setDate(newEnd.getDate() + pausedDays);
-    await supabase.from("user_memberships").update({ is_paused: false, paused_at: null, end_date: newEnd.toISOString().split("T")[0] }).eq("id", activeMembership.id);
+    await supabase.from("user_memberships").update({ is_paused: false, paused_at: null, end_date: newEnd.toISOString().slice(0, 10) }).eq("id", activeMembership.id);
     await logHistory(userId, activeMembership.membership_id, "resumed", `Reanudada (+${pausedDays} días compensados)`);
     toast({ title: "Membresía reanudada", description: `Se han compensado ${pausedDays} días` });
     loadData();

@@ -2,14 +2,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { addDays, addMonths, endOfMonth, format, isSameDay, isSameMonth, startOfDay, startOfMonth, startOfWeek } from "date-fns";
 import { es } from "date-fns/locale";
 import { CalendarDays, ChevronLeft, ChevronRight, Moon, Sun, Sunset } from "lucide-react";
-import "./date-time-picker.css";
 
 type Availability = "full" | "few" | "open" | "closed";
 
 const STATUS_LABEL: Record<Availability, string> = { open: "Libre", few: "Pocas", full: "Lleno", closed: "Cerrado" };
 
 export function DatePickerEditorial({ selected, onSelect, isDisabled, availability, freeCount, maxDate }: {
-  selected?: Date;
+  selected?: Date | undefined;
   onSelect: (d: Date) => void;
   isDisabled: (d: Date) => boolean;
   availability: (d: Date) => Availability;

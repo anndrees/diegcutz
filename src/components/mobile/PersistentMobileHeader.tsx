@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { MobileTopHeader } from "./MobileTopHeader";
 

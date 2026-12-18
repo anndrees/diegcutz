@@ -1,7 +1,7 @@
 import { upcomingDateFor } from "@/lib/upcomingDate";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, AnimatePresence, type MotionValue } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { ArrowRight, ArrowUpRight, Gift, Instagram, MapPin, Pause, Play } from "lucide-react";
 import { CustomerHeader } from "@/components/customer/CustomerHeader";
 import { CustomerFooter } from "@/components/customer/CustomerFooter";
@@ -17,7 +17,6 @@ import toolsAsset from "@/assets/herramientas-andres.png.asset.json";
 import fadeAsset from "@/assets/fade-andres.png.asset.json";
 import { MobileHome } from "@/components/mobile/MobileHome";
 import { useIsMobile } from "@/hooks/use-mobile";
-import "./home.css";
 
 type TimeRange = { start: string; end: string };
 const defaultHero = studioAsset.url;

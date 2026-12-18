@@ -6,6 +6,7 @@ interface Props {
   size?: "sm" | "md";
 }
 
+const BRONZE = { min: 0, name: "Bronze", color: "text-orange-400", bg: "bg-orange-400/10 border-orange-400/30", glow: "" };
 const LEVELS = [
   { min: 0, name: "Bronze", color: "text-orange-400", bg: "bg-orange-400/10 border-orange-400/30", glow: "" },
   { min: 3, name: "Silver", color: "text-gray-300", bg: "bg-gray-300/10 border-gray-300/30", glow: "" },
@@ -14,7 +15,7 @@ const LEVELS = [
 ];
 
 export const getMemberLevel = (months: number) => {
-  let level = LEVELS[0];
+  let level = BRONZE;
   for (const l of LEVELS) {
     if (months >= l.min) level = l;
   }

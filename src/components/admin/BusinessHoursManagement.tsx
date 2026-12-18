@@ -136,7 +136,8 @@ export const BusinessHoursManagement = () => {
     setBusinessHours(prev => prev.map(h => {
       if (h.day_of_week === dayOfWeek) {
         const newRanges = [...h.time_ranges];
-        newRanges[index] = { ...newRanges[index], [field]: value };
+        const range = newRanges[index];
+        if (range) newRanges[index] = { ...range, [field]: value };
         return { ...h, time_ranges: newRanges };
       }
       return h;

@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDistanceToNow } from "date-fns";
 import { es } from "date-fns/locale";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useToast } from "@/hooks/use-toast";
 
 interface PasswordResetRequest {
@@ -80,7 +80,7 @@ export const NotificationsDropdown = () => {
         
         return {
           ...req,
-          matched_profile_id: profiles && profiles.length > 0 ? profiles[0].id : null,
+          matched_profile_id: profiles?.[0]?.id ?? null,
         };
       })
     );
@@ -138,7 +138,7 @@ export const NotificationsDropdown = () => {
             {requests.map((request) => (
               <div key={request.id} className="p-3 border-b border-border last:border-b-0 hover:bg-muted/50">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center flex-shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center shrink-0">
                     <KeyRound className="w-4 h-4 text-yellow-500" />
                   </div>
                   <div className="flex-1 min-w-0">

@@ -2,7 +2,7 @@ import { upcomingDateFor } from "@/lib/upcomingDate";
 import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { ArrowUpRight, CalendarPlus, ChevronDown, Crown, Gift, MapPin, MessageCircle, Scissors, X } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { ReviewsShowcase } from "@/components/home/ReviewsShowcase";
@@ -10,10 +10,8 @@ import { PendingRatingBanner } from "@/components/home/PendingRatingBanner";
 import { MembershipExpirationBanner } from "@/components/home/MembershipExpirationBanner";
 import type { HomeMediaSlide } from "@/components/home/MediaCarousel";
 import Map from "@/components/EditorialMap";
-import "./mobile-app.css";
 import { supabase } from "@/integrations/supabase/client";
 import { StoryFrame, type StoryItem } from "@/components/stories/StoryFrame";
-import "@/components/stories/stories.css";
 import { Button } from "@/components/ui/button";
 import { useFooterAdminGesture } from "@/hooks/useFooterAdminGesture";
 import { useFooterInvestigation } from "@/hooks/useFooterInvestigation";
@@ -67,7 +65,7 @@ export function MobileHome({ title, slides, giveaway, marquee, businessHours, sp
 
   const next = () => setStory(st => {
     if (!st) return null;
-    if (st.i + 1 < groups[st.g].items.length) return { g: st.g, i: st.i + 1 };
+    if (st.i + 1 < (groups[st.g]?.items.length ?? 0)) return { g: st.g, i: st.i + 1 };
     if (st.g + 1 < groups.length) return { g: st.g + 1, i: 0 };
     return null;
   });
@@ -76,7 +74,8 @@ export function MobileHome({ title, slides, giveaway, marquee, businessHours, sp
 
   useEffect(() => {
     if (!story || !current) return;
-    setSeen(s => new Set(s).add(groups[story.g].key));
+    const groupKey = groups[story.g]?.key;
+    if (groupKey) setSeen(s => new Set(s).add(groupKey));
     if (current.media_type === "video") return; // advances on video end
     setDur(5);
     const t = window.setTimeout(next, 5000);
@@ -112,7 +111,7 @@ export function MobileHome({ title, slides, giveaway, marquee, businessHours, sp
         {groups.map((g, gi) => (
           <button key={g.key} className="mh-story" onClick={() => setStory({ g: gi, i: 0 })} aria-label={`Ver historias: ${g.name}`}>
             <span className={`mh-story__ring ${seen.has(g.key) ? "is-seen" : ""}`}>
-              {g.items[0].media_type === "video" ? <video src={g.items[0].media_url} muted playsInline preload="metadata" /> : <img src={g.items[0].media_url} alt="" loading="lazy" />}
+              {g.items[0]?.media_type === "video" ? <video src={g.items[0].media_url} muted playsInline preload="metadata" /> : <img src={g.items[0]?.media_url} alt="" loading="lazy" />}
             </span>
             <small>{g.name}</small>
           </button>
@@ -198,8 +197,8 @@ export function MobileHome({ title, slides, giveaway, marquee, businessHours, sp
       {createPortal(<AnimatePresence>
         {story && current && (
           <motion.div className="mh-viewer" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} drag="y" dragConstraints={{ top: 0, bottom: 0 }} onDragEnd={(_, i) => { if (i.offset.y > 100) setStory(null); }}>
-            <div className="mh-viewer__bars">{groups[story.g].items.map((it, i) => <span key={it.id} className={i < story.i ? "is-done" : ""}>{i === story.i && <i key={`${story.g}-${story.i}`} style={{ animationDuration: `${dur}s` }} />}</span>)}</div>
-            <div className="mh-viewer__head"><span>DIEGCUTZ · {groups[story.g].name}</span><button onClick={() => setStory(null)} aria-label="Cerrar"><X /></button></div>
+            <div className="mh-viewer__bars">{(groups[story.g]?.items ?? []).map((it, i) => <span key={it.id} className={i < story.i ? "is-done" : ""}>{i === story.i && <i key={`${story.g}-${story.i}`} style={{ animationDuration: `${dur}s` }} />}</span>)}</div>
+            <div className="mh-viewer__head"><span>DIEGCUTZ · {groups[story.g]?.name}</span><button onClick={() => setStory(null)} aria-label="Cerrar"><X /></button></div>
             <StoryFrame key={current.id} item={current} onVideoMeta={d => setDur(Math.min(d || 15, 60))} onVideoEnd={next} />
             <button className="mh-viewer__tap" style={{ left: 0 }} onClick={prev} aria-label="Anterior" />
             <button className="mh-viewer__tap" style={{ right: 0 }} onClick={next} aria-label="Siguiente" />

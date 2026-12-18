@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
+import { mergeUsers } from "@/lib/merge-users.functions";
 import { useToast } from "@/hooks/use-toast";
 import { Search, Crown, Trophy, Gift, ArrowRight, AlertTriangle, Loader2, CheckCircle2, Users } from "lucide-react";
 
@@ -101,11 +102,10 @@ export const MergeUsersDialog = ({ open, onOpenChange, onMerged }: Props) => {
     if (!primary || !secondary) return;
     setMerging(true);
     try {
-      const { data, error } = await supabase.functions.invoke("merge-users", {
-        body: { primaryUserId: primary.id, secondaryUserId: secondary.id },
-      });
-      if (error || data?.error) {
-        toast({ title: "Error al fusionar", description: data?.error || error?.message, variant: "destructive" });
+      try {
+        await mergeUsers({ data: { primaryUserId: primary.id, secondaryUserId: secondary.id } });
+      } catch (error) {
+        toast({ title: "Error al fusionar", description: error instanceof Error ? error.message : "Error inesperado", variant: "destructive" });
         return;
       }
       setStep(4);

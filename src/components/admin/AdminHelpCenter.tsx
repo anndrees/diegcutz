@@ -1372,7 +1372,7 @@ export const AdminHelpCenter = () => {
     };
 
     for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
+      const line = lines[i] ?? "";
 
       // Table detection
       if (line.startsWith("|") && line.endsWith("|")) {
@@ -1381,7 +1381,7 @@ export const AdminHelpCenter = () => {
           inTable = true;
           tableHeader = cells;
           // skip separator line
-          if (i + 1 < lines.length && lines[i + 1].includes("---")) i++;
+          if (i + 1 < lines.length && lines[i + 1]?.includes("---")) i++;
           continue;
         }
         tableRows.push(cells);

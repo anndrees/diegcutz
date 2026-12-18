@@ -239,8 +239,8 @@ export const MembershipsManagement = () => {
                           const membership = sub.membership as Membership;
 
                           await supabase.from("user_memberships").update({
-                            start_date: newStart.toISOString().split("T")[0],
-                            end_date: newEnd.toISOString().split("T")[0],
+                            start_date: newStart.toISOString().slice(0, 10),
+                            end_date: newEnd.toISOString().slice(0, 10),
                             free_services_remaining: membership?.free_services_per_month || 0,
                             beard_services_remaining: membership?.includes_beard_count === -1 ? 999 : (membership?.includes_beard_count || 0),
                             renewed_at: new Date().toISOString(),

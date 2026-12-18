@@ -1,0 +1,364 @@
+{
+ "customizations": [
+  {
+   "token": "--gradient-dark",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--gradient-neon",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--neon-cyan",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--neon-pink",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--neon-purple",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--safe-area-bottom",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--safe-area-left",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--safe-area-right",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--safe-area-top",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--shadow-elegant",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--shadow-neon-cyan",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--shadow-neon-purple",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--stone",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--success",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--surface-raised",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--transition-smooth",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "--warning",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "@keyframes admin-border-spin",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes admin-chrome-float",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes admin-floater-rise",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes admin-grid-move",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes admin-scanline",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes ambient-drift",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes aurora-drift",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes auth-orbit",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes chrome-text",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes divider-flow",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes feature-drift",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes glitch-anim-1",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes glitch-anim-2",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes glitch-shift",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes hero-bottom-in",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes hero-meta-in",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes hero-pulse",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes konami-fall",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes konami-flash",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes konami-pop",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes konami-rave-hue",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes login-shake",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes marquee-scroll",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes membership-track",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes section-rise",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes shiny-sweep",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes spin-border",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes stage-reveal",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes tile-float",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes wordmark-arrive",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@keyframes wordmark-breathe",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@layer components (customer/admin/editorial classes)",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-components.css"
+  },
+  {
+   "token": "@layer utilities (neon, safe-area, fx utilities)",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "@layer base overrides (:root palettes, body, headings)",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-base.css"
+  },
+  {
+   "token": "unlayered rules (calendar, konami, admin, install banner)",
+   "source": "src/index.css",
+   "reappliedIn": "src/styles/legacy-utilities.css"
+  },
+  {
+   "token": "cyan palette remap",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "sky palette remap",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "teal palette remap",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "blue palette remap",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "pink palette remap",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "fuchsia palette remap",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "purple palette remap",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "violet palette remap",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "indigo palette remap",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "fontFamily.sans",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "fontFamily.display",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "fontFamily.serif",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "colors (semantic hsl tokens)",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "borderRadius sm/md/lg",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "container",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "keyframes accordion/shimmer/slide/tab",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "animation accordion/slide/tab",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "tailwindcss-animate plugin",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "darkMode class",
+   "source": "tailwind.config.ts",
+   "reappliedIn": "src/styles.css"
+  },
+  {
+   "token": "editorial.css load order (after global styles)",
+   "source": "src/main.tsx",
+   "reappliedIn": "src/routes/__root.tsx"
+  }
+ ]
+}

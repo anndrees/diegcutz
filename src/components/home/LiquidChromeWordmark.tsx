@@ -25,10 +25,10 @@ function Wordmark() {
   const { pointer, viewport } = useThree();
   const positions = useMemo(() => {
     const gap = 0.24;
-    const total = LETTERS.reduce((sum, letter) => sum + LETTER_WIDTHS[letter], 0) + gap * (LETTERS.length - 1);
+    const total = LETTERS.reduce((sum, letter) => sum + (LETTER_WIDTHS[letter] ?? 0), 0) + gap * (LETTERS.length - 1);
     let cursor = -total / 2;
     return LETTERS.map(letter => {
-      const width = LETTER_WIDTHS[letter];
+      const width = LETTER_WIDTHS[letter] ?? 0;
       const x = cursor;
       cursor += width + gap;
       return x;
@@ -54,7 +54,7 @@ function Wordmark() {
         {LETTERS.map((letter, index) => (
           <Text3D
             key={`${letter}-${index}`}
-            position={[positions[index], Math.sin(index * 1.7) * 0.035, index % 2 === 0 ? 0.04 : -0.02]}
+            position={[positions[index] ?? 0, Math.sin(index * 1.7) * 0.035, index % 2 === 0 ? 0.04 : -0.02]}
             font={helvetiker as unknown as FontData}
             size={1.5}
             height={0.72}

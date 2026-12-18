@@ -1,0 +1,2 @@
+/* Tailwind utilities, deliberately unlayered: the design relies on specificity between utilities, component classes and editorial.css (the Tailwind v3 cascade). */
+@tailwind utilities source(none);

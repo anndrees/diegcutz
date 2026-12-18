@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import "./editorial-map.css";
 
 // Verified coordinates from the existing shared Google Maps link.
 const POSITION: L.LatLngTuple = [38.438321, -0.838865];

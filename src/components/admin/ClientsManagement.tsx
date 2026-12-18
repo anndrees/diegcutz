@@ -7,10 +7,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
+import { deleteUser } from "@/lib/delete-user.functions";
 import { useToast } from "@/hooks/use-toast";
 import { Edit2, Trash2, Search, Smartphone, ArrowUpDown, ChevronRight, Crown, Users } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { MergeUsersDialog } from "@/components/admin/MergeUsersDialog";
@@ -77,7 +78,7 @@ export const ClientsManagement = () => {
     ]);
     setLoading(false);
     if (profilesRes.error) { toast({ title: "Error", description: "No se pudieron cargar los clientes", variant: "destructive" }); return; }
-    setClients(profilesRes.data || []);
+    setClients((profilesRes.data || []) as Client[]);
 
     const lMap: LoyaltyMap = {};
     (loyaltyRes.data || []).forEach(lr => { lMap[lr.user_id] = lr.completed_bookings; });
@@ -108,8 +109,8 @@ export const ClientsManagement = () => {
   const handleDeleteConfirm = async () => {
     if (!deleteDialog.client) return;
     try {
-      const { data, error } = await supabase.functions.invoke('delete-user', { body: { userId: deleteDialog.client.id } });
-      if (error || data?.error) { toast({ title: "Error", description: "No se pudo eliminar", variant: "destructive" }); return; }
+      try { await deleteUser({ data: { userId: deleteDialog.client.id } }); }
+      catch { toast({ title: "Error", description: "No se pudo eliminar", variant: "destructive" }); return; }
       toast({ title: "Cliente eliminado" }); loadClients();
     } catch { toast({ title: "Error", description: "Error inesperado", variant: "destructive" }); }
     finally { setDeleteDialog({ open: false, client: null }); }

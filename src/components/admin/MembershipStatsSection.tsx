@@ -60,7 +60,7 @@ export const MembershipStatsSection = () => {
       if (m) planCounts[m.name] = (planCounts[m.name] || 0) + 1;
     });
     const planDistribution = Object.entries(planCounts).map(([name, count], i) => ({
-      name, count, color: PLAN_COLORS[i % PLAN_COLORS.length]
+      name, count, color: PLAN_COLORS[i % PLAN_COLORS.length] ?? ""
     }));
 
     // Estimated monthly revenue
@@ -87,7 +87,7 @@ export const MembershipStatsSection = () => {
     });
 
     // Overdue payments (expired but payment_status not paid, or active past end_date)
-    const today = new Date().toISOString().split("T")[0];
+    const today = new Date().toISOString().slice(0, 10);
     const overduePayments = userMemberships
       .filter(um => um.status === "active" && um.end_date < today)
       .map(um => ({

@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Bell, RefreshCw, User, Users, CheckCircle, XCircle, Clock, AlertCircle, Send, History } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { AdminBroadcastNotification } from "./AdminBroadcastNotification";
 
 type NotificationRecord = {

@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Clock, Zap, Calendar, ArrowRight, MessageCircle } from "lucide-react";
 import {
@@ -87,13 +87,13 @@ export const NextAvailableSlot = () => {
       const { data: specialHoursData } = await supabase
         .from("special_hours")
         .select("*")
-        .gte("date", today.toISOString().split("T")[0])
-        .lte("date", twoWeeksLater.toISOString().split("T")[0]);
+        .gte("date", today.toISOString().slice(0, 10))
+        .lte("date", twoWeeksLater.toISOString().slice(0, 10));
 
       // Load existing bookings
       const { data: bookingsData } = await supabase.rpc("booked_slots", {
-        p_from: today.toISOString().split("T")[0],
-        p_to: twoWeeksLater.toISOString().split("T")[0],
+        p_from: today.toISOString().slice(0, 10),
+        p_to: twoWeeksLater.toISOString().slice(0, 10),
       });
 
       const businessHours: BusinessHour[] = (businessHoursData || []).map((d) => ({
@@ -117,7 +117,7 @@ export const NextAvailableSlot = () => {
       for (let dayOffset = 0; dayOffset < 14; dayOffset++) {
         const checkDate = new Date(today);
         checkDate.setDate(today.getDate() + dayOffset);
-        const dateStr = checkDate.toISOString().split("T")[0];
+        const dateStr = checkDate.toISOString().slice(0, 10);
         const dayOfWeek = checkDate.getDay();
 
         // Check for special hours first
@@ -164,8 +164,8 @@ export const NextAvailableSlot = () => {
   const getHoursFromRanges = (ranges: TimeRange[]): number[] => {
     const hours: number[] = [];
     for (const range of ranges) {
-      const startHour = parseInt(range.start.split(":")[0]);
-      const endHour = parseInt(range.end.split(":")[0]);
+      const startHour = parseInt(range.start.split(":")[0] ?? "");
+      const endHour = parseInt(range.end.split(":")[0] ?? "");
       // Exclude the final hour (bookings last 1 hour)
       for (let h = startHour; h < endHour; h++) {
         hours.push(h);
@@ -202,7 +202,7 @@ export const NextAvailableSlot = () => {
     localStorage.setItem(
       "preselected_slot",
       JSON.stringify({
-        date: nextSlot.date.toISOString().split("T")[0],
+        date: nextSlot.date.toISOString().slice(0, 10),
         hour: nextSlot.hour,
       })
     );

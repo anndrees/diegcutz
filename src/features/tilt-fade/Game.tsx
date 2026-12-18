@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, Crosshair, Expand, FastForward, Lock, Pause, Play, RotateCcw, Scissors, Settings, Shield, Sparkles, Trophy, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import backplate from '@/assets/clipperball-backplate.jpg';
@@ -29,7 +29,7 @@ export default function Game() {
   const [error, setError] = useState('');
   const canvas = useRef<HTMLCanvasElement>(null), engine = useRef<PinballEngine | null>(null), image = useRef<HTMLImageElement | null>(null), root = useRef<HTMLElement>(null);
   const assistedNext = useRef(false);
-  const level = LEVELS[levelId], chapter = CHAPTERS[level.chapter];
+  const level = LEVELS[levelId] ?? LEVELS[0]!, chapter = CHAPTERS[level.chapter] ?? CHAPTERS[0]!;
   useEffect(() => { const img = new Image(); img.onload = () => { image.current = img; setReady(true); }; img.onerror = () => setError('La mesa no ha podido cargarse. Vuelve a intentarlo.'); img.src = backplate; document.title = 'TILT & FADE — Pinball DIEGCUTZ'; return () => { document.title = 'DIEGCUTZ · Barbería en Monóvar'; }; }, []);
   useEffect(() => {
     if (!ready || view !== 'table' || !canvas.current || !image.current) return;

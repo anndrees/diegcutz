@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { CalendarDays } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
-import "./admin-booking-calendar.css";
 
 type Props = {
   currentDates: Date[];

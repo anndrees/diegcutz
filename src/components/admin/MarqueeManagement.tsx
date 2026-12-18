@@ -77,6 +77,7 @@ export const MarqueeManagement = () => {
     const target = idx + dir;
     if (target < 0 || target >= items.length) return;
     const a = items[idx], b = items[target];
+    if (!a || !b) return;
     await Promise.all([
       supabase.from("marquee_items").update({ sort_order: b.sort_order }).eq("id", a.id),
       supabase.from("marquee_items").update({ sort_order: a.sort_order }).eq("id", b.id),
@@ -180,7 +181,7 @@ export const MarqueeManagement = () => {
         )}
 
         {/* Live preview */}
-        <div className="rounded-xl border-y border-neon-cyan/30 bg-background/40 backdrop-blur-sm py-3 overflow-hidden">
+        <div className="rounded-xl border-y border-neon-cyan/30 bg-background/40 backdrop-blur-xs py-3 overflow-hidden">
           <p className="text-[10px] uppercase tracking-widest text-muted-foreground px-3 mb-2">Vista previa</p>
           <div className="overflow-hidden">
             <div className="flex items-center gap-12 pr-12 whitespace-nowrap text-sm font-black uppercase tracking-[0.3em] animate-[marquee-scroll_30s_linear_infinite]">

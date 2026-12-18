@@ -89,7 +89,7 @@ export const DateRangeFilter = ({ onRangeChange }: DateRangeFilterProps) => {
               <Calendar
                 initialFocus
                 mode="range"
-                defaultMonth={date?.from}
+                {...(date?.from ? { defaultMonth: date.from } : {})}
                 selected={{ from: date?.from, to: date?.to } as any}
                 onSelect={(range: any) => {
                   setDate(range);

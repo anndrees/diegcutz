@@ -11,7 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Edit2, Trash2, Plus, Trophy, Users, Ban, Shuffle, RotateCcw, ChevronRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { WinnerAnimation } from "./WinnerAnimation";
@@ -279,6 +279,7 @@ export const GiveawaysManagement = () => {
     }
 
     const winner = eligibleParticipants[Math.floor(Math.random() * eligibleParticipants.length)];
+    if (!winner) return;
     const winnerProfile = Array.isArray(winner.profile) ? winner.profile[0] : winner.profile;
 
     const { error } = await supabase

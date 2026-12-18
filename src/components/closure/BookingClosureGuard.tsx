@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate } from "@/lib/router-compat";
 import { useTemporaryClosure } from "@/hooks/useTemporaryClosure";
 
 /** Nobody can open /booking while the shop is temporarily closed: redirect home and show the notice.

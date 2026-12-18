@@ -180,7 +180,7 @@ export const TvLockScreen = ({ expectedCode, onUnlock }: Props) => {
                   setCode(v);
                   setError(false);
                 }}
-                className="w-full px-5 py-4 rounded-xl bg-black/60 border border-cyan-400/40 text-center text-2xl tracking-[0.5em] font-mono text-cyan-200 outline-none focus:border-cyan-400 focus:shadow-[0_0_20px_rgba(238,58,30,.4)]"
+                className="w-full px-5 py-4 rounded-xl bg-black/60 border border-cyan-400/40 text-center text-2xl tracking-[0.5em] font-mono text-cyan-200 outline-hidden focus:border-cyan-400 focus:shadow-[0_0_20px_rgba(238,58,30,.4)]"
                 placeholder="••••"
               />
               <p className="mt-2 text-xs text-center text-cyan-300/60 uppercase tracking-widest">

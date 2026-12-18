@@ -6,7 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Crown, Calendar, Scissors, Sparkles, ChevronRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { MemberCard } from "./MemberCard";
 import { useLoyaltyProgram } from "@/hooks/useLoyaltyProgram";
 import {

@@ -9,7 +9,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { sendChatMessageNotification } from "@/lib/pushNotifications";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -23,8 +23,8 @@ type Conversation = {
   profile?: {
     full_name: string;
     username: string;
-  };
-  last_message?: string;
+  } | undefined;
+  last_message?: string | undefined;
 };
 
 type Message = {
@@ -103,6 +103,7 @@ export const AdminMessagesSection = () => {
         supabase.removeChannel(messagesChannel);
       };
     }
+    return undefined;
   }, [selectedConversation]);
 
   useEffect(() => {
@@ -158,6 +159,7 @@ export const AdminMessagesSection = () => {
               ? { full_name: profileData.full_name, username: profileData.username }
               : undefined,
             last_message: lastMsgData?.message,
+
           };
         })
       );
@@ -253,6 +255,7 @@ export const AdminMessagesSection = () => {
         }
       };
     }
+    return undefined;
   }, [selectedConversation]);
 
   const sendMessage = async (e: React.FormEvent) => {

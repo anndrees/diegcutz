@@ -20,7 +20,7 @@ interface Achievement {
 interface UserAchievement {
   achievement_id: string;
   awarded_at: string;
-  awarded_by: string;
+  awarded_by: string | null;
 }
 
 interface ClientAchievementsProps {

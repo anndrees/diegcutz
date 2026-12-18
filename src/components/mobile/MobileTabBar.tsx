@@ -1,10 +1,9 @@
 import { useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { CalendarPlus, Crown, Gift, House, UserRound } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsMobile } from "@/hooks/use-mobile";
-import "./mobile-app.css";
 
 const HIDDEN = ["/admin", "/tv", "/auth", "/forgot-password"];
 

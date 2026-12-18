@@ -22,7 +22,7 @@ export function BookingSuccessAnimation({ date, time, onDone }: { date: string; 
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden cursor-pointer select-none"
       style={{ background: "hsl(var(--background))" }}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-      exit={successExitTarget(reduce)}
+      exit={successExitTarget(Boolean(reduce))}
     >
       {/* red diagonal slash sweeping through, like the DC logo cut */}
       {!reduce && <motion.div aria-hidden className="absolute inset-y-[-20%] w-24 bg-primary/90"
@@ -32,7 +32,7 @@ export function BookingSuccessAnimation({ date, time, onDone }: { date: string; 
         exit={successSlashExit} />}
 
       <motion.div className="flex flex-col items-center"
-        exit={successContentExitTarget(reduce)}>
+        exit={successContentExitTarget(Boolean(reduce))}>
       <div className="relative w-[220px] h-[220px] md:w-[280px] md:h-[280px]">
         {/* green ring + glow */}
         <motion.div aria-hidden className="absolute inset-0 rounded-full"
