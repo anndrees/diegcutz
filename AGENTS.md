@@ -34,3 +34,8 @@
 
 - Route changes use an enter-only keyed fade, never AnimatePresence wait/exit; an interrupted exit left pages blank.
 - Keep the admin booking calendar as a scoped editorial presentation of the shared Shadcn Calendar; its caller retains booking-date classification and day actions so appearance changes never alter booking rules or other date pickers.
+
+- Use TanStack Start file routes in src/routes and keep legacy navigation calls on src/lib/router-compat.tsx; preserve account barriers and customer chrome in the root so upgrades do not bypass them.
+- Keep the Tailwind v3 cascade in the v4 entry (base, component rules, utilities, legacy utilities, then editorial.css) and the brand palette remap; otherwise migrated pages silently change appearance.
+- Migrated privileged actions use session-authenticated server functions and src/lib/admin-caller.server.ts for database role checks; attach the session in function middleware and retain request error/CSRF middleware, so client data never grants access.
+- Dynamically load browser-only map modules behind ClientOnly on every import path; guarding only their usage cannot prevent SSR import-time crashes.

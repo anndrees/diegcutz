@@ -144,3 +144,11 @@
 - [x] Animación a pantalla completa: tijeras que cortan, franja roja, check verde y «¡Todo listo.»
 - [x] Salida animada: check y textos se elevan, la franja roja vuelve a cruzar y la pantalla se desvanece ampliándose
 - [x] Verificado en navegador (393×852): fundido 1→0 en ~0,6 s, overlay desmontado y página de confirmación visible; 5 pruebas nuevas, 65 del proyecto pasan
+
+
+## Actualización de la base de la web
+- [x] Migrar navegación y documento a TanStack Start conservando pantallas, barreras de cuenta, diseño y móvil.
+- [x] Trasladar 9 servicios internos; conservar avisos programados y envíos push en su ubicación actual.
+- [x] Comprobar páginas y navegación en móvil/escritorio, permisos, compilación y pruebas existentes.
+- [ ] Trasladar el asesor de estilo (permanece operativo en su ubicación anterior; requiere una siguiente petición).
+- [ ] Añadir la app móvil nativa (requiere la siguiente petición del usuario, tras esta actualización).

@@ -9,7 +9,9 @@ import { ReviewsShowcase } from "@/components/home/ReviewsShowcase";
 import { PendingRatingBanner } from "@/components/home/PendingRatingBanner";
 import { MembershipExpirationBanner } from "@/components/home/MembershipExpirationBanner";
 import type { HomeMediaSlide } from "@/components/home/MediaCarousel";
-import Map from "@/components/EditorialMap";
+import { lazy, Suspense } from "react";
+import { ClientOnly } from "@tanstack/react-router";
+const Map = lazy(() => import("@/components/EditorialMap"));
 import { supabase } from "@/integrations/supabase/client";
 import { StoryFrame, type StoryItem } from "@/components/stories/StoryFrame";
 import { Button } from "@/components/ui/button";
@@ -185,7 +187,7 @@ export function MobileHome({ title, slides, giveaway, marquee, businessHours, sp
 
       <motion.section className="mh-section" {...fade}>
         <div className="mh-section__head"><h2>El estudio</h2></div>
-        <div className="mh-map"><Map /></div>
+        <div className="mh-map"><ClientOnly><Suspense fallback={<div className="editorial-map" />}><Map /></Suspense></ClientOnly></div>
         <p className="mh-addr"><MapPin /> Carrer Sant Antoni · 03640 Monóvar, Alicante</p>
       </motion.section>
 

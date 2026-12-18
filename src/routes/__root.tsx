@@ -173,19 +173,18 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <TooltipProvider>
-          {/* The app is session- and device-dependent, so it renders in the browser only; the server sends the document head and an empty shell. */}
-          <ClientOnly fallback={<div className="min-h-screen bg-background" />}>
+          <>
             <Toaster />
             <Sonner />
             <ScrollToTop />
-            <SplashScreen />
+            <ClientOnly><SplashScreen /></ClientOnly>
             <KonamiCode />
             <TemporaryClosureProvider>
               <AdminAppearanceProvider>
                 <AppContent />
               </AdminAppearanceProvider>
             </TemporaryClosureProvider>
-          </ClientOnly>
+          </>
         </TooltipProvider>
       </AuthProvider>
     </QueryClientProvider>

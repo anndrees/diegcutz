@@ -9,7 +9,7 @@ const AppearanceContext = createContext<{ appearance: AdminAppearance; toggle: (
 
 export function AdminAppearanceProvider({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  const [appearance, setAppearance] = useState<AdminAppearance>(() => readAdminAppearance(window.localStorage));
+  const [appearance, setAppearance] = useState<AdminAppearance>(() => typeof window === "undefined" ? "light" : readAdminAppearance(window.localStorage));
   const active = isAdminAppearanceRoute(pathname);
 
   useLayoutEffect(() => {

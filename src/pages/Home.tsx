@@ -1,5 +1,5 @@
 import { upcomingDateFor } from "@/lib/upcomingDate";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, AnimatePresence, type MotionValue } from "framer-motion";
 import { Link, useNavigate } from "@/lib/router-compat";
 import { ArrowRight, ArrowUpRight, Gift, Instagram, MapPin, Pause, Play } from "lucide-react";
@@ -11,7 +11,8 @@ import { PendingRatingBanner } from "@/components/home/PendingRatingBanner";
 import { MembershipExpirationBanner } from "@/components/home/MembershipExpirationBanner";
 import { InstallBanner } from "@/components/pwa/InstallBanner";
 import type { HomeMediaSlide } from "@/components/home/MediaCarousel";
-import Map from "@/components/EditorialMap";
+import { ClientOnly } from "@tanstack/react-router";
+const Map = lazy(() => import("@/components/EditorialMap"));
 import studioAsset from "@/assets/estudio-andres.png.asset.json";
 import toolsAsset from "@/assets/herramientas-andres.png.asset.json";
 import fadeAsset from "@/assets/fade-andres.png.asset.json";
@@ -275,7 +276,7 @@ export default function Home() {
             }) : <li><span>Consulta la disponibilidad al reservar.</span></li>}
           </ul>
         </div>
-        <div className="dc-visit__map"><Map /></div>
+        <div className="dc-visit__map"><ClientOnly><Suspense fallback={<div className="editorial-map" />}><Map /></Suspense></ClientOnly></div>
       </section>
 
       <section className="dc-final">
