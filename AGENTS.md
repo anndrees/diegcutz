@@ -40,3 +40,6 @@
 - Migrated privileged actions use session-authenticated server functions and src/lib/admin-caller.server.ts for database role checks; attach the session in function middleware and retain request error/CSRF middleware, so client data never grants access.
 - Dynamically load browser-only map modules behind ClientOnly on every import path; guarding only their usage cannot prevent SSR import-time crashes.
 - The native phone app lives in expo/ and shares the web app's Supabase accounts and data; it keeps the website's single light paper/ink/red appearance and fonts via expo/lib/theme.ts, so both products read as one brand.
+- The phone app reads and writes only through zod-declared operations under src/routes/api/public (generated client in expo/lib/api.gen.ts); its Supabase client is for the session only, so installed builds survive schema changes.
+- Phone bookings are priced and slot-checked on the server from src/lib/booking-rules.ts in the shop's time zone; the phone sends ids, never prices, so a modified app cannot change what a booking costs.
+- Phone sign-in by username resolves the contact on the server and returns only the session; contact values never reach the phone.

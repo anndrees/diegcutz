@@ -1,15 +1,17 @@
-import * as WebBrowser from "expo-web-browser";
+import { useFocusEffect, useRouter } from "expo-router";
 import { SymbolView } from "expo-symbols";
+import { useCallback, useState } from "react";
 import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DisplayText } from "@/components/ui/DisplayText";
+import { useAccount } from "@/lib/account";
+import { listMyBookings, type ListMyBookingsOutput } from "@/lib/api.gen";
+import { capitalize, longDate } from "@/lib/format";
 import { tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
 import { symbolProps } from "@/lib/symbols";
 import { fonts, radius, space, useThemeColors } from "@/lib/theme";
-
-const BOOKING_URL = "https://diegcutz.es/booking";
 
 const STUDIO = [
   {
@@ -24,12 +26,24 @@ const STUDIO = [
 
 function greeting() {
   const hour = new Date().getHours();
-  return hour < 14 ? "Buenos días" : hour < 21 ? "Buenas tardes" : "Buenas noches";
+  return hour >= 6 && hour < 14 ? "Buenos días" : hour >= 14 && hour < 21 ? "Buenas tardes" : "Buenas noches";
 }
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
+  const router = useRouter();
+  const { signedIn, me } = useAccount();
+  const [next, setNext] = useState<ListMyBookingsOutput["upcoming"][number] | null>(null);
+
+  // The next appointment is read again whenever the home screen comes back, such as after booking.
+  useFocusEffect(
+    useCallback(() => {
+      if (!signedIn) return setNext(null);
+      listMyBookings().then(({ upcoming }) => setNext(upcoming[0] ?? null), () => {});
+    }, [signedIn]),
+  );
+  const firstName = me?.fullName.trim().split(/\s+/)[0];
 
   return (
     <ScrollView
@@ -39,9 +53,28 @@ export default function HomeScreen() {
         { paddingTop: insets.top + space.group, paddingBottom: insets.bottom + space.group, paddingHorizontal: space.margin },
       ]}
     >
-      <Text className="text-[15px] text-muted-foreground" style={{ fontFamily: fonts.body }}>
-        {greeting()}
-      </Text>
+      <View className="flex-row items-center">
+        <Text className="flex-1 text-[15px] text-muted-foreground" style={{ fontFamily: fonts.body }}>
+          {greeting()}
+          {firstName ? `, ${firstName}` : ""}
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={signedIn ? "Tu cuenta" : "Entrar o crear cuenta"}
+          className="min-h-[44px] flex-row items-center gap-stack active:opacity-60"
+          onPress={() => {
+            tick();
+            router.push(signedIn ? "/cuenta" : "/acceso");
+          }}
+        >
+          {signedIn ? null : (
+            <Text className="text-[15px] text-foreground" style={{ fontFamily: fonts.bodyStrong }}>
+              Entrar
+            </Text>
+          )}
+          <SymbolView {...symbolProps("person.circle", { android: "account_circle" })} size={28} tintColor={colors.foreground} />
+        </Pressable>
+      </View>
       <Text
         accessibilityRole="header"
         className="mt-inline text-[40px] text-foreground"
@@ -56,7 +89,7 @@ export default function HomeScreen() {
 
       <View
         className="mt-group overflow-hidden bg-foreground p-margin"
-        style={{ borderRadius: radius.hero, boxShadow: "0 18px 36px -18px rgba(22, 20, 19, 0.45)" }}
+        style={{ borderRadius: radius.hero, boxShadow: `0 18px 36px -18px ${colors.foreground}73` }}
       >
         {/* The red cut of the DC monogram, crossing the ink. */}
         <View
@@ -77,15 +110,34 @@ export default function HomeScreen() {
           className="mt-inset min-h-[52px] flex-row items-center justify-center gap-stack rounded-control bg-primary px-inset active:opacity-80"
           onPress={() => {
             tick();
-            void WebBrowser.openBrowserAsync(BOOKING_URL);
+            router.push("/reservar");
           }}
         >
           <Text className="text-[17px] text-primary-foreground" style={{ fontFamily: fonts.bodyStrong }}>
             Reservar cita
           </Text>
-          <SymbolView {...symbolProps("arrow.up.right", { android: "arrow_outward" })} size={18} tintColor={colors.primaryForeground} />
+          <SymbolView {...symbolProps("arrow.right", { android: "arrow_forward" })} size={18} tintColor={colors.primaryForeground} />
         </Pressable>
       </View>
+
+      {next ? (
+        <View className="mt-group">
+          <Text className="text-[15px] text-muted-foreground" style={{ fontFamily: fonts.body }}>
+            Tu próxima cita
+          </Text>
+          <View className="flex-row items-baseline gap-stack">
+            <Text
+              className="text-[34px] text-foreground"
+              style={{ fontFamily: fonts.display, lineHeight: 41, letterSpacing: -1, fontVariant: ["tabular-nums"] }}
+            >
+              {next.time}
+            </Text>
+            <Text className="flex-1 text-[17px] text-foreground" style={{ fontFamily: fonts.bodyStrong }}>
+              {capitalize(longDate(next.date))}
+            </Text>
+          </View>
+        </View>
+      ) : null}
 
       <Text
         accessibilityRole="header"

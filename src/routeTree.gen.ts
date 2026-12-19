@@ -27,6 +27,16 @@ import { Route as TvRouteImport } from './routes/tv'
 import { Route as UserRouteImport } from './routes/user'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminClientIdRouteImport } from './routes/admin/client/$id'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicAppLinksRouteImport } from './routes/api/public/app-links'
+import { Route as ApiPublicAvailabilityRouteImport } from './routes/api/public/availability'
+import { Route as ApiPublicBookingCatalogRouteImport } from './routes/api/public/booking-catalog'
+import { Route as ApiPublicBookingQuoteRouteImport } from './routes/api/public/booking-quote'
+import { Route as ApiPublicBookingsRouteImport } from './routes/api/public/bookings'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicSignInRouteImport } from './routes/api/public/sign-in'
+import { Route as ApiPublicUsernameCheckRouteImport } from './routes/api/public/username-check'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -118,6 +128,56 @@ const AdminClientIdRoute = AdminClientIdRouteImport.update({
   path: '/admin/client/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAppLinksRoute = ApiPublicAppLinksRouteImport.update({
+  id: '/api/public/app-links',
+  path: '/api/public/app-links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAvailabilityRoute = ApiPublicAvailabilityRouteImport.update({
+  id: '/api/public/availability',
+  path: '/api/public/availability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBookingCatalogRoute = ApiPublicBookingCatalogRouteImport.update({
+  id: '/api/public/booking-catalog',
+  path: '/api/public/booking-catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBookingQuoteRoute = ApiPublicBookingQuoteRouteImport.update({
+  id: '/api/public/booking-quote',
+  path: '/api/public/booking-quote',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBookingsRoute = ApiPublicBookingsRouteImport.update({
+  id: '/api/public/bookings',
+  path: '/api/public/bookings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSignInRoute = ApiPublicSignInRouteImport.update({
+  id: '/api/public/sign-in',
+  path: '/api/public/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicUsernameCheckRoute = ApiPublicUsernameCheckRouteImport.update({
+  id: '/api/public/username-check',
+  path: '/api/public/username-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -138,6 +198,16 @@ export interface FileRoutesByFullPath {
   '/user': typeof UserRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/client/$id': typeof AdminClientIdRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/app-links': typeof ApiPublicAppLinksRoute
+  '/api/public/availability': typeof ApiPublicAvailabilityRoute
+  '/api/public/booking-catalog': typeof ApiPublicBookingCatalogRoute
+  '/api/public/booking-quote': typeof ApiPublicBookingQuoteRoute
+  '/api/public/bookings': typeof ApiPublicBookingsRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/sign-in': typeof ApiPublicSignInRoute
+  '/api/public/username-check': typeof ApiPublicUsernameCheckRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -158,6 +228,16 @@ export interface FileRoutesByTo {
   '/user': typeof UserRoute
   '/admin': typeof AdminIndexRoute
   '/admin/client/$id': typeof AdminClientIdRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/app-links': typeof ApiPublicAppLinksRoute
+  '/api/public/availability': typeof ApiPublicAvailabilityRoute
+  '/api/public/booking-catalog': typeof ApiPublicBookingCatalogRoute
+  '/api/public/booking-quote': typeof ApiPublicBookingQuoteRoute
+  '/api/public/bookings': typeof ApiPublicBookingsRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/sign-in': typeof ApiPublicSignInRoute
+  '/api/public/username-check': typeof ApiPublicUsernameCheckRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -179,6 +259,16 @@ export interface FileRoutesById {
   '/user': typeof UserRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/client/$id': typeof AdminClientIdRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/app-links': typeof ApiPublicAppLinksRoute
+  '/api/public/availability': typeof ApiPublicAvailabilityRoute
+  '/api/public/booking-catalog': typeof ApiPublicBookingCatalogRoute
+  '/api/public/booking-quote': typeof ApiPublicBookingQuoteRoute
+  '/api/public/bookings': typeof ApiPublicBookingsRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/sign-in': typeof ApiPublicSignInRoute
+  '/api/public/username-check': typeof ApiPublicUsernameCheckRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -201,6 +291,16 @@ export interface FileRouteTypes {
     | '/user'
     | '/admin/'
     | '/admin/client/$id'
+    | '/api/public/account'
+    | '/api/public/app-links'
+    | '/api/public/availability'
+    | '/api/public/booking-catalog'
+    | '/api/public/booking-quote'
+    | '/api/public/bookings'
+    | '/api/public/me'
+    | '/api/public/sign-in'
+    | '/api/public/username-check'
+    | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -221,6 +321,16 @@ export interface FileRouteTypes {
     | '/user'
     | '/admin'
     | '/admin/client/$id'
+    | '/api/public/account'
+    | '/api/public/app-links'
+    | '/api/public/availability'
+    | '/api/public/booking-catalog'
+    | '/api/public/booking-quote'
+    | '/api/public/bookings'
+    | '/api/public/me'
+    | '/api/public/sign-in'
+    | '/api/public/username-check'
+    | '/api/public/version'
   id:
     | '__root__'
     | '/'
@@ -241,6 +351,16 @@ export interface FileRouteTypes {
     | '/user'
     | '/admin/'
     | '/admin/client/$id'
+    | '/api/public/account'
+    | '/api/public/app-links'
+    | '/api/public/availability'
+    | '/api/public/booking-catalog'
+    | '/api/public/booking-quote'
+    | '/api/public/bookings'
+    | '/api/public/me'
+    | '/api/public/sign-in'
+    | '/api/public/username-check'
+    | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -262,6 +382,16 @@ export interface RootRouteChildren {
   UserRoute: typeof UserRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminClientIdRoute: typeof AdminClientIdRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicAppLinksRoute: typeof ApiPublicAppLinksRoute
+  ApiPublicAvailabilityRoute: typeof ApiPublicAvailabilityRoute
+  ApiPublicBookingCatalogRoute: typeof ApiPublicBookingCatalogRoute
+  ApiPublicBookingQuoteRoute: typeof ApiPublicBookingQuoteRoute
+  ApiPublicBookingsRoute: typeof ApiPublicBookingsRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicSignInRoute: typeof ApiPublicSignInRoute
+  ApiPublicUsernameCheckRoute: typeof ApiPublicUsernameCheckRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -392,6 +522,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminClientIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/app-links': {
+      id: '/api/public/app-links'
+      path: '/api/public/app-links'
+      fullPath: '/api/public/app-links'
+      preLoaderRoute: typeof ApiPublicAppLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/availability': {
+      id: '/api/public/availability'
+      path: '/api/public/availability'
+      fullPath: '/api/public/availability'
+      preLoaderRoute: typeof ApiPublicAvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/booking-catalog': {
+      id: '/api/public/booking-catalog'
+      path: '/api/public/booking-catalog'
+      fullPath: '/api/public/booking-catalog'
+      preLoaderRoute: typeof ApiPublicBookingCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/booking-quote': {
+      id: '/api/public/booking-quote'
+      path: '/api/public/booking-quote'
+      fullPath: '/api/public/booking-quote'
+      preLoaderRoute: typeof ApiPublicBookingQuoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bookings': {
+      id: '/api/public/bookings'
+      path: '/api/public/bookings'
+      fullPath: '/api/public/bookings'
+      preLoaderRoute: typeof ApiPublicBookingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/sign-in': {
+      id: '/api/public/sign-in'
+      path: '/api/public/sign-in'
+      fullPath: '/api/public/sign-in'
+      preLoaderRoute: typeof ApiPublicSignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/username-check': {
+      id: '/api/public/username-check'
+      path: '/api/public/username-check'
+      fullPath: '/api/public/username-check'
+      preLoaderRoute: typeof ApiPublicUsernameCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -414,6 +614,16 @@ const rootRouteChildren: RootRouteChildren = {
   UserRoute: UserRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminClientIdRoute: AdminClientIdRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicAppLinksRoute: ApiPublicAppLinksRoute,
+  ApiPublicAvailabilityRoute: ApiPublicAvailabilityRoute,
+  ApiPublicBookingCatalogRoute: ApiPublicBookingCatalogRoute,
+  ApiPublicBookingQuoteRoute: ApiPublicBookingQuoteRoute,
+  ApiPublicBookingsRoute: ApiPublicBookingsRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicSignInRoute: ApiPublicSignInRoute,
+  ApiPublicUsernameCheckRoute: ApiPublicUsernameCheckRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

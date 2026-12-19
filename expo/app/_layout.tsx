@@ -14,6 +14,7 @@ import { useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
@@ -22,7 +23,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { fonts, navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -62,6 +63,7 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const colors = useThemeColors();
   const [fontsReady, fontsFailed] = useFonts({
     Archivo_800ExtraBold,
     DMSans_400Regular,
@@ -97,12 +99,28 @@ export default function RootLayout() {
                 <OSBridge />
                 <StatusBar style="dark" />
                 <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
+                  <LovableApiGate>
+                    <Stack
+                      screenOptions={{
+                        headerShown: false,
+                        headerShadowVisible: false,
+                        headerBackButtonDisplayMode: "minimal",
+                        headerTintColor: colors.foreground,
+                        headerStyle: { backgroundColor: colors.background },
+                        headerTitleStyle: { fontFamily: fonts.display },
+                        contentStyle: { backgroundColor: colors.background },
+                        ...platformStackOptions,
+                      }}
+                    >
+                      <Stack.Screen name="index" options={{ title: "Inicio" }} />
+                      <Stack.Screen name="reservar/index" options={{ headerShown: true, title: "Reservar" }} />
+                      <Stack.Screen name="reservar/fecha" options={{ headerShown: true, title: "Día y hora" }} />
+                      <Stack.Screen name="reservar/confirmar" options={{ headerShown: true, title: "Tu reserva" }} />
+                      <Stack.Screen name="reservar/listo" options={{ gestureEnabled: false }} />
+                      <Stack.Screen name="acceso" options={{ headerShown: true, title: "Tu cuenta" }} />
+                      <Stack.Screen name="cuenta" options={{ headerShown: true, title: "Cuenta" }} />
+                    </Stack>
+                  </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

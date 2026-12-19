@@ -155,8 +155,12 @@
 ## App móvil nativa (carpeta expo/)
 - [x] Crear la app con la identidad DIEGCUTZ (papel, tinta, rojo; Archivo, Instrument Serif, DM Sans), icono DC y pantalla de inicio.
 - [x] Conexión con las cuentas de la web preparada (se activa al inicio del siguiente mensaje).
-- [ ] Inicio de sesión y registro con las mismas cuentas (espera: conexión activa en el siguiente mensaje).
-- [ ] Reserva nativa (ahora «Reservar cita» abre la reserva de la web dentro de la app).
+- [x] Inicio de sesión y registro con las mismas cuentas (usuario y contraseña; teléfono o correo).
+- [x] Reserva dentro de la app: servicios, packs y extras, día y hora, cupón, playlist, confirmación y pantalla «Todo listo».
+- [x] Próxima cita en el inicio; cuenta con cierre de sesión y borrado de cuenta.
+- [ ] Probar con una cuenta real un inicio de sesión y una reserva (espera: el usuario; no se crean cuentas ni citas de prueba en la base real).
+- [ ] Corte gratis de fidelización, servicio gratis de membresía y cambio obligatorio de contraseña temporal en la app.
+- [ ] Recuperar contraseña y entrar con Google desde la app (Google exige además «Entrar con Apple» en iPhone).
 - [ ] Mis citas, fidelización y QR, club, sorteos, perfil, chat y avisos.
 - [ ] Administración en la app.
-- [ ] Borrado de cuenta desde la app y página de privacidad (requisitos de las tiendas).
+- [ ] Pantalla de privacidad propia de la app y ficha de las tiendas (al preparar la publicación).

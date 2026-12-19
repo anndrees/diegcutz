@@ -14,17 +14,7 @@ export const deleteUser = createServerFn({ method: "POST" })
       const { assertAdmin } = await import("@/lib/admin-caller.server");
       await assertAdmin(context.userId);
     }
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-    await supabaseAdmin.from("loyalty_rewards").delete().eq("user_id", userId);
-    await supabaseAdmin.from("ratings").delete().eq("user_id", userId);
-    await supabaseAdmin.from("bookings").delete().eq("user_id", userId);
-    await supabaseAdmin.from("profiles").delete().eq("id", userId);
-
-    const { error: authError } = await supabaseAdmin.auth.admin.deleteUser(userId);
-    if (authError) {
-      console.error("Error deleting auth user:", authError);
-      throw new Error("Error al eliminar el usuario de autenticación");
-    }
+    const { deleteAccountCompletely } = await import("./account-deletion.server");
+    await deleteAccountCompletely(userId);
     return { success: true, message: "Usuario eliminado completamente" };
   });
