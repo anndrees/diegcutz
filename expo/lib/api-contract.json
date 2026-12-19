@@ -2647,7 +2647,7 @@
   "sources": {
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
-    "src/lib/account-deletion.server.ts": "sha256:7b35daa5fd9bd7118e0986d2a94b42a5fd71ac6cf15ba06e4da1c61a11183244",
+    "src/lib/account-deletion.server.ts": "sha256:cd23fba2c9df74b951932cb54469819e5902021095775f69b6e22eb37d8fddc1",
     "src/lib/admin-caller.server.ts": "sha256:4d39ee4c16d9513d60ebe2c3b4ff7fc6a565449c2dbc6aae99c68c32b696c6e4",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
