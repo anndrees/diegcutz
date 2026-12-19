@@ -30,6 +30,11 @@ export function shopNow(now: Date = new Date()): { date: string; minutes: number
   return { date: `${get("year")}-${get("month")}-${get("day")}`, minutes: Number(get("hour")) * 60 + Number(get("minute")) };
 }
 
+export function isUpcomingBooking(booking: BookedSlot, now: { date: string; minutes: number }): boolean {
+  return booking.booking_date > now.date ||
+    (booking.booking_date === now.date && toMinutes(booking.booking_time) > now.minutes);
+}
+
 const fromKey = (key: string) => new Date(`${key}T00:00:00Z`);
 const toKey = (date: Date) => date.toISOString().slice(0, 10);
 

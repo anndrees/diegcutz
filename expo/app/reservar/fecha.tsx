@@ -8,7 +8,7 @@ import { Action, BOTTOM_BAR, BottomBar, ListSkeleton, LoadFailed } from "@/compo
 import { T } from "@/components/dc/T";
 import { useAccount } from "@/lib/account";
 import { getAvailability, type GetAvailabilityOutput } from "@/lib/api.gen";
-import { setDraft, useDraft } from "@/lib/booking-draft";
+import { reconcileDraftAvailability, setDraft, useDraft } from "@/lib/booking-draft";
 import { capitalize, dateKey, longDate, MONTHS, parseKey } from "@/lib/format";
 import { tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
@@ -35,12 +35,10 @@ export default function DateScreen() {
       ({ days: next }) => {
         setDays(next);
         // A slot taken while the person was away is dropped, so they never confirm a busy hour.
-        const chosen = next.find((d) => d.date === draft.date)?.slots.find((s) => s.time === draft.time);
-        if (draft.time && !chosen?.free) setDraft({ time: null });
+        reconcileDraftAvailability(next);
       },
       () => setFailed(true),
     );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // Other people book too: the hours are read again each time the screen comes back.
   useFocusEffect(load);

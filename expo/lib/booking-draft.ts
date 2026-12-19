@@ -28,9 +28,17 @@ const empty: Draft = {
 let draft: Draft = empty;
 const listeners = new Set<() => void>();
 
+export const getDraft = (): Draft => draft;
+
 export function setDraft(next: Partial<Draft>) {
   draft = { ...draft, ...next };
   listeners.forEach((listener) => listener());
+}
+
+/** Read the current selection when an availability request finishes, not when it started. */
+export function reconcileDraftAvailability(days: { date: string; slots: { time: string; free: boolean }[] }[]) {
+  const chosen = days.find((day) => day.date === draft.date)?.slots.find((slot) => slot.time === draft.time);
+  if (draft.time && !chosen?.free) setDraft({ time: null });
 }
 
 /** After a confirmed booking: keeps only what the success screen shows. */

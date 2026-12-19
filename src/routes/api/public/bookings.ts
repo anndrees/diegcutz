@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 
 import { Booking, DateKey, SelectionInput, SlotTime, toBooking } from "@/lib/api-schemas/booking";
 import { apiError, apiGet, apiHandlers, apiPost } from "@/lib/api-route";
-import { shopNow } from "@/lib/booking-rules";
+import { isUpcomingBooking, shopNow } from "@/lib/booking-rules";
 import { loadAvailability } from "@/lib/phone-booking.server";
 import { quoteSelection } from "@/lib/phone-quote.server";
 
@@ -22,15 +22,16 @@ export const Route = createFileRoute("/api/public/bookings")({
         summary: "The signed-in customer's appointments from today on, soonest first.",
         output: z.object({ upcoming: z.array(Booking) }),
         handler: async ({ supabase, userId }) => {
+          const now = shopNow();
           const { data, error } = await supabase
             .from("bookings")
             .select("id, booking_date, booking_time, services, total_price, is_cancelled")
             .eq("user_id", userId)
-            .gte("booking_date", shopNow().date)
+            .gte("booking_date", now.date)
             .order("booking_date")
             .order("booking_time");
           if (error) throw error;
-          return { upcoming: data.filter((b) => !b.is_cancelled).map(toBooking) };
+          return { upcoming: data.filter((b) => !b.is_cancelled && isUpcomingBooking(b, now)).map(toBooking) };
         },
       }),
       apiPost({

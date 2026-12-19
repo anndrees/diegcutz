@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildAvailability, couponDiscount, daySlots, lastBookableDate, priceSelection, shopNow } from "../src/lib/booking-rules";
+import { buildAvailability, couponDiscount, daySlots, isUpcomingBooking, lastBookableDate, priceSelection, shopNow } from "../src/lib/booking-rules";
 
 const week = [0, 1, 2, 3, 4, 5, 6].map((d) => ({
   day_of_week: d,
@@ -15,6 +15,18 @@ describe("booking rules for the phone app", () => {
 
   test("the shop's clock is Monóvar time", () => {
     expect(shopNow(new Date("2026-12-18T23:30:00Z"))).toEqual({ date: "2026-12-19", minutes: 30 });
+  });
+
+  test("the next appointment excludes past and already-started slots, including today's", () => {
+    const now = { date: "2026-12-19", minutes: 15 * 60 };
+    const dates = [
+      { booking_date: "2026-12-18", booking_time: "16:00:00" },
+      { booking_date: "2026-12-19", booking_time: "10:00:00" },
+      { booking_date: "2026-12-19", booking_time: "15:00:00" },
+      { booking_date: "2026-12-19", booking_time: "15:01:00" },
+      { booking_date: "2026-12-26", booking_time: "10:00:00" },
+    ];
+    expect(dates.filter((booking) => isUpcomingBooking(booking, now))).toEqual(dates.slice(3));
   });
 
   test("bookings are accepted up to two months ahead", () => {
