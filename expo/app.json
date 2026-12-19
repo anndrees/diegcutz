@@ -37,10 +37,21 @@
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
+      ],
+      [
+        "expo-video",
+        {
+          "supportsBackgroundPlayback": false,
+          "supportsPictureInPicture": false
+        }
       ]
     ],
     "android": {
-      "package": "app.diegcutz.n2djr9"
+      "package": "app.diegcutz.n2djr9",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#17150f"
+      }
     }
   }
 }

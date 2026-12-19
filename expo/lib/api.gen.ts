@@ -392,6 +392,24 @@ export function getProfile(): Promise<GetProfileOutput> {
   return api.get<GetProfileOutput>(`/api/public/profile`);
 }
 
+export interface GetStyleAdviceInput {
+  description: string;
+  preferences?: string;
+}
+export interface GetStyleAdviceOutput {
+  message: string;
+  serviceIds: string[];
+  slot: {
+    date: string;
+    time: string;
+    label: string;
+  } | null;
+}
+/** The style advisor: suggests services, and a free slot when asked, for what the signed-in customer describes. */
+export function getStyleAdvice(input: GetStyleAdviceInput): Promise<GetStyleAdviceOutput> {
+  return api.post<GetStyleAdviceOutput>(`/api/public/style-advice`, input);
+}
+
 export interface JoinGiveawayInput {
   giveawayId: string;
 }
@@ -466,6 +484,14 @@ export interface ListMembershipsOutput {
     price: number;
     benefits: string[];
     comingSoon: boolean;
+    freeServicesPerMonth?: number;
+    beardsIncluded?: number;
+    productDiscountPercent?: number;
+    freeProducts?: {
+      count: number;
+      everyMonths: number;
+    };
+    imageConsulting?: boolean;
   }[];
   activePlanId: string | null;
 }
@@ -563,6 +589,17 @@ export interface ReplyAdminChatOutput {
 export function replyAdminChat(input: ReplyAdminChatInput): Promise<ReplyAdminChatOutput> {
   const { id, ...rest } = input;
   return api.post<ReplyAdminChatOutput>(`/api/public/admin/chats/${encodeURIComponent(String(id))}`, rest).then((data) => _knownEnums(data, {"props":{"from":{"enum":["customer","shop"]}}}) as ReplyAdminChatOutput);
+}
+
+export interface ReportReviewInput {
+  reviewId: string;
+}
+export interface ReportReviewOutput {
+  reported: true | "__unknown__";
+}
+/** Reports a customer review to the shop: it reaches the shop's inbox as a message from the signed-in person. */
+export function reportReview(input: ReportReviewInput): Promise<ReportReviewOutput> {
+  return api.post<ReportReviewOutput>(`/api/public/review-reports`, input).then((data) => _knownEnums(data, {"props":{"reported":{"enum":[true]}}}) as ReportReviewOutput);
 }
 
 export interface RequestPasswordResetInput {

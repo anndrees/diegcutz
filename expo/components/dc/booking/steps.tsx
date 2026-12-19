@@ -11,6 +11,7 @@ import { ArrowUpRight, CalendarDays, Check, Music, Scissors, Sparkles, Ticket, T
 import { Pill } from "../Pill";
 import { Tx } from "../Tx";
 import { Dashed } from "./pickers";
+import { StyleAdvisor } from "./StyleAdvisor";
 
 type Catalog = GetBookingCatalogOutput;
 
@@ -150,6 +151,8 @@ export function ServicesStep({ catalog, draft }: { catalog: Catalog; draft: Draf
           <ArrowUpRight size={16} color={c.primary} />
         </Pressable>
       </View>
+
+      {draft.freeCut ? null : <StyleAdvisor catalog={catalog} />}
 
       {draft.freeCut ? (
         <View style={{ gap: 10, padding: 16, borderWidth: 1, borderColor: alpha(c.primary, 0.5), backgroundColor: alpha(c.primary, 0.08) }}>

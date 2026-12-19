@@ -42,7 +42,9 @@ import { Route as ApiPublicMembershipsRouteImport } from './routes/api/public/me
 import { Route as ApiPublicPasswordResetRouteImport } from './routes/api/public/password-reset'
 import { Route as ApiPublicProfileRouteImport } from './routes/api/public/profile'
 import { Route as ApiPublicRatingsRouteImport } from './routes/api/public/ratings'
+import { Route as ApiPublicReviewReportsRouteImport } from './routes/api/public/review-reports'
 import { Route as ApiPublicSignInRouteImport } from './routes/api/public/sign-in'
+import { Route as ApiPublicStyleAdviceRouteImport } from './routes/api/public/style-advice'
 import { Route as ApiPublicUsernameCheckRouteImport } from './routes/api/public/username-check'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicAdminChatsRouteImport } from './routes/api/public/admin.chats'
@@ -220,9 +222,19 @@ const ApiPublicRatingsRoute = ApiPublicRatingsRouteImport.update({
   path: '/api/public/ratings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicReviewReportsRoute = ApiPublicReviewReportsRouteImport.update({
+  id: '/api/public/review-reports',
+  path: '/api/public/review-reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSignInRoute = ApiPublicSignInRouteImport.update({
   id: '/api/public/sign-in',
   path: '/api/public/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStyleAdviceRoute = ApiPublicStyleAdviceRouteImport.update({
+  id: '/api/public/style-advice',
+  path: '/api/public/style-advice',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicUsernameCheckRoute = ApiPublicUsernameCheckRouteImport.update({
@@ -317,7 +329,9 @@ export interface FileRoutesByFullPath {
   '/api/public/password-reset': typeof ApiPublicPasswordResetRoute
   '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/ratings': typeof ApiPublicRatingsRoute
+  '/api/public/review-reports': typeof ApiPublicReviewReportsRoute
   '/api/public/sign-in': typeof ApiPublicSignInRoute
+  '/api/public/style-advice': typeof ApiPublicStyleAdviceRoute
   '/api/public/username-check': typeof ApiPublicUsernameCheckRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/admin/chats': typeof ApiPublicAdminChatsRouteWithChildren
@@ -364,7 +378,9 @@ export interface FileRoutesByTo {
   '/api/public/password-reset': typeof ApiPublicPasswordResetRoute
   '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/ratings': typeof ApiPublicRatingsRoute
+  '/api/public/review-reports': typeof ApiPublicReviewReportsRoute
   '/api/public/sign-in': typeof ApiPublicSignInRoute
+  '/api/public/style-advice': typeof ApiPublicStyleAdviceRoute
   '/api/public/username-check': typeof ApiPublicUsernameCheckRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/admin/chats': typeof ApiPublicAdminChatsRouteWithChildren
@@ -412,7 +428,9 @@ export interface FileRoutesById {
   '/api/public/password-reset': typeof ApiPublicPasswordResetRoute
   '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/ratings': typeof ApiPublicRatingsRoute
+  '/api/public/review-reports': typeof ApiPublicReviewReportsRoute
   '/api/public/sign-in': typeof ApiPublicSignInRoute
+  '/api/public/style-advice': typeof ApiPublicStyleAdviceRoute
   '/api/public/username-check': typeof ApiPublicUsernameCheckRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/admin/chats': typeof ApiPublicAdminChatsRouteWithChildren
@@ -461,7 +479,9 @@ export interface FileRouteTypes {
     | '/api/public/password-reset'
     | '/api/public/profile'
     | '/api/public/ratings'
+    | '/api/public/review-reports'
     | '/api/public/sign-in'
+    | '/api/public/style-advice'
     | '/api/public/username-check'
     | '/api/public/version'
     | '/api/public/admin/chats'
@@ -508,7 +528,9 @@ export interface FileRouteTypes {
     | '/api/public/password-reset'
     | '/api/public/profile'
     | '/api/public/ratings'
+    | '/api/public/review-reports'
     | '/api/public/sign-in'
+    | '/api/public/style-advice'
     | '/api/public/username-check'
     | '/api/public/version'
     | '/api/public/admin/chats'
@@ -555,7 +577,9 @@ export interface FileRouteTypes {
     | '/api/public/password-reset'
     | '/api/public/profile'
     | '/api/public/ratings'
+    | '/api/public/review-reports'
     | '/api/public/sign-in'
+    | '/api/public/style-advice'
     | '/api/public/username-check'
     | '/api/public/version'
     | '/api/public/admin/chats'
@@ -603,7 +627,9 @@ export interface RootRouteChildren {
   ApiPublicPasswordResetRoute: typeof ApiPublicPasswordResetRoute
   ApiPublicProfileRoute: typeof ApiPublicProfileRoute
   ApiPublicRatingsRoute: typeof ApiPublicRatingsRoute
+  ApiPublicReviewReportsRoute: typeof ApiPublicReviewReportsRoute
   ApiPublicSignInRoute: typeof ApiPublicSignInRoute
+  ApiPublicStyleAdviceRoute: typeof ApiPublicStyleAdviceRoute
   ApiPublicUsernameCheckRoute: typeof ApiPublicUsernameCheckRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicAdminChatsRoute: typeof ApiPublicAdminChatsRouteWithChildren
@@ -847,11 +873,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicRatingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/review-reports': {
+      id: '/api/public/review-reports'
+      path: '/api/public/review-reports'
+      fullPath: '/api/public/review-reports'
+      preLoaderRoute: typeof ApiPublicReviewReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/sign-in': {
       id: '/api/public/sign-in'
       path: '/api/public/sign-in'
       fullPath: '/api/public/sign-in'
       preLoaderRoute: typeof ApiPublicSignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/style-advice': {
+      id: '/api/public/style-advice'
+      path: '/api/public/style-advice'
+      fullPath: '/api/public/style-advice'
+      preLoaderRoute: typeof ApiPublicStyleAdviceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/username-check': {
@@ -1003,7 +1043,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicPasswordResetRoute: ApiPublicPasswordResetRoute,
   ApiPublicProfileRoute: ApiPublicProfileRoute,
   ApiPublicRatingsRoute: ApiPublicRatingsRoute,
+  ApiPublicReviewReportsRoute: ApiPublicReviewReportsRoute,
   ApiPublicSignInRoute: ApiPublicSignInRoute,
+  ApiPublicStyleAdviceRoute: ApiPublicStyleAdviceRoute,
   ApiPublicUsernameCheckRoute: ApiPublicUsernameCheckRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicAdminChatsRoute: ApiPublicAdminChatsRouteWithChildren,

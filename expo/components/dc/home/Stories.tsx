@@ -4,7 +4,10 @@ import { Animated, Easing, Linking, Modal, Pressable, ScrollView, StyleSheet, Vi
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { GetHomeOutput } from "@/lib/api.gen";
+import { useEventListener } from "expo";
+
 import { tick } from "@/lib/haptics";
+import { video } from "@/lib/video";
 import { alpha, useThemeColors } from "@/lib/theme";
 
 import { ArrowUpRight, CalendarPlus, X } from "../icons";
@@ -13,13 +16,27 @@ import { Tx } from "../Tx";
 type Group = GetHomeOutput["stories"][number];
 const RING = 70;
 const SECONDS = 5;
+// A video story runs to its end, and no longer than this.
+const VIDEO_SECONDS = 20;
+
+type VideoPackage = NonNullable<typeof video>;
+
+function StoryVideo({ pkg, url, onEnd }: { pkg: VideoPackage; url: string; onEnd: () => void }) {
+  const player = pkg.useVideoPlayer(url, (p) => {
+    p.muted = true;
+    p.loop = false;
+    p.play();
+  });
+  useEventListener(player, "playToEnd", onEnd);
+  return <pkg.VideoView player={player} style={{ flex: 1 }} contentFit="cover" nativeControls={false} />;
+}
 
 /** The row of circles under the greeting and the full-screen viewer they open, as on the website's mobile home. */
 export function Stories({ groups, onBook }: { groups: Group[]; onBook: () => void }) {
   const c = useThemeColors();
   const insets = useSafeAreaInsets();
-  // Stories with video wait for the app's video player; the pictures are shown.
-  const shown = groups.map((g) => ({ ...g, items: g.items.filter((i) => !i.video) })).filter((g) => g.items.length);
+  // An installed build from before the video player shows the pictures only.
+  const shown = video ? groups : groups.map((g) => ({ ...g, items: g.items.filter((i) => !i.video) })).filter((g) => g.items.length);
   const [at, setAt] = useState<{ g: number; i: number } | null>(null);
   const [seen, setSeen] = useState<string[]>([]);
   const progress = useRef(new Animated.Value(0)).current;
@@ -38,7 +55,7 @@ export function Stories({ groups, onBook }: { groups: Group[]; onBook: () => voi
     if (!at || !group) return;
     setSeen((list) => (list.includes(group.key) ? list : [...list, group.key]));
     progress.setValue(0);
-    const run = Animated.timing(progress, { toValue: 1, duration: SECONDS * 1000, easing: Easing.linear, useNativeDriver: false });
+    const run = Animated.timing(progress, { toValue: 1, duration: (current?.video ? VIDEO_SECONDS : SECONDS) * 1000, easing: Easing.linear, useNativeDriver: false });
     run.start(({ finished }) => {
       if (finished) next();
     });
@@ -101,7 +118,17 @@ export function Stories({ groups, onBook }: { groups: Group[]; onBook: () => voi
               setAt({ g: gi, i: 0 });
             }}
           >
-            {ring(g.key, <Image source={g.items[0]?.url} style={StyleSheet.absoluteFill} contentFit="cover" />, seen.includes(g.key))}
+            {ring(
+              g.key,
+              g.items.find((i) => !i.video) ? (
+                <Image source={g.items.find((i) => !i.video)?.url} style={StyleSheet.absoluteFill} contentFit="cover" />
+              ) : (
+                <Tx font="brand" size={16} color={c.background}>
+                  DC
+                </Tx>
+              ),
+              seen.includes(g.key),
+            )}
             <Tx font="bodyStrong" size={10.5} lh={1.3} numberOfLines={1} style={{ maxWidth: 74 }}>
               {g.name}
             </Tx>
@@ -112,7 +139,11 @@ export function Stories({ groups, onBook }: { groups: Group[]; onBook: () => voi
       <Modal visible={!!current} animationType="fade" onRequestClose={() => setAt(null)} statusBarTranslucent>
         {current && group && at ? (
           <View style={{ flex: 1, backgroundColor: c.foreground }}>
-            <Image source={current.url} style={{ flex: 1 }} contentFit="cover" />
+            {current.video && video ? (
+              <StoryVideo key={current.id} pkg={video} url={current.url} onEnd={next} />
+            ) : (
+              <Image source={current.url} style={{ flex: 1 }} contentFit="cover" />
+            )}
             <Pressable accessibilityLabel="Anterior" style={{ position: "absolute", top: 0, bottom: 0, left: 0, width: "40%" }} onPress={prev} />
             <Pressable accessibilityLabel="Siguiente" style={{ position: "absolute", top: 0, bottom: 0, right: 0, width: "40%" }} onPress={next} />
             <View pointerEvents="none" style={{ position: "absolute", top: insets.top + 13, left: 11, right: 11, flexDirection: "row", gap: 4 }}>

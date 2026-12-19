@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Check, Crown, Info, MessageCircle, TriangleAlert } from "@/components/dc/icons";
 import { PageHead } from "@/components/dc/PageHead";
+import { PlanComparator } from "@/components/dc/PlanComparator";
 import { Pill } from "@/components/dc/Pill";
 import { Screen } from "@/components/dc/Screen";
 import { Tx } from "@/components/dc/Tx";
@@ -129,6 +130,8 @@ export default function ClubScreen() {
               );
             })
           )}
+
+          {data && data.plans.length > 1 ? <PlanComparator plans={data.plans} activePlanId={data.activePlanId} /> : null}
 
           <View style={[card, { padding: 24, marginTop: 16 }]}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 16 }}>

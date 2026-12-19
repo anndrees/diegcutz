@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 
-import type { GetHomeOutput } from "@/lib/api.gen";
+import { useRouter } from "expo-router";
+
+import { useToast } from "@/components/ui/Toast";
+import { useAccount } from "@/lib/account";
+import { reportReview, type GetHomeOutput } from "@/lib/api.gen";
+import { hideAuthor, showAuthor, useHiddenAuthors } from "@/lib/hidden-authors";
 import { MONTHS, parseKey } from "@/lib/format";
 import { alpha, useThemeColors } from "@/lib/theme";
 
@@ -23,8 +28,14 @@ function Stars({ value, size, off }: { value: number; size: number; off: string 
 }
 
 /** Reviews as the website's mobile home shows them: the score, one review on ink that changes every ten seconds, and the rest as chips. */
-export function ReviewsShowcase({ reviews }: { reviews: Reviews }) {
+export function ReviewsShowcase({ reviews: all }: { reviews: Reviews }) {
   const c = useThemeColors();
+  const router = useRouter();
+  const toast = useToast();
+  const { signedIn } = useAccount();
+  const hiddenAuthors = useHiddenAuthors();
+  // Reviews by authors this person hid are gone at once, here and in the row of chips.
+  const reviews = { ...all, items: all.items.filter((r) => !r.username || !hiddenAuthors.includes(r.username)) };
   const [index, setIndex] = useState(0);
   const [held, setHeld] = useState(false);
   const total = reviews.items.length;
@@ -113,7 +124,45 @@ export function ReviewsShowcase({ reviews }: { reviews: Reviews }) {
         </View>
       </Pressable>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: 16, paddingTop: 30 }}>
+      <View style={{ flexDirection: "row", justifyContent: "flex-end", gap: 18, paddingHorizontal: 22 }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Denunciar la reseña de @${user}`}
+          className="active:opacity-60"
+          style={{ minHeight: 44, justifyContent: "center" }}
+          onPress={() => {
+            if (!signedIn) return router.push("/acceso");
+            reportReview({ reviewId: current.id }).then(
+              () => toast.show({ message: "Denuncia enviada. La barbería la revisará." }),
+              () => toast.show({ message: "No se pudo enviar la denuncia. Inténtalo de nuevo." }),
+            );
+          }}
+        >
+          <Tx size={12.5} color={c.mutedForeground} style={{ textDecorationLine: "underline" }}>
+            Denunciar reseña
+          </Tx>
+        </Pressable>
+        {current.username ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Ocultar las reseñas de @${user}`}
+            className="active:opacity-60"
+            style={{ minHeight: 44, justifyContent: "center" }}
+            onPress={() => {
+              const name = current.username ?? "";
+              hideAuthor(name);
+              setIndex(0);
+              toast.show({ message: `Ya no verás las reseñas de @${name}.`, action: { label: "Deshacer", onPress: () => showAuthor(name) } });
+            }}
+          >
+            <Tx size={12.5} color={c.mutedForeground} style={{ textDecorationLine: "underline" }}>
+              Ocultar a @{user}
+            </Tx>
+          </Pressable>
+        ) : null}
+      </View>
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: 16, paddingTop: 12 }}>
         {reviews.items.slice(0, 12).map((r) => (
           <View
             key={r.id}

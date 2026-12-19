@@ -71,14 +71,28 @@ const PrivacyPolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3">6. Contacto</h2>
+            <h2 className="text-xl font-semibold mb-3">6. Aplicación móvil</h2>
+            <p className="text-muted-foreground">
+              La app de DIEGCUTZ para iPhone y Android usa la misma cuenta y los mismos datos que esta web, incluidos los mensajes que escribes a la barbería. Pide permiso para enviarte avisos solo si activas los recordatorios de cita, que se programan en tu propio teléfono. La cámara se usa únicamente en las cuentas del equipo de la barbería, para escanear tarjetas de fidelización. La app no accede a tu ubicación, tus contactos ni tus fotos, y no incluye publicidad ni rastreo.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">7. Eliminar tu cuenta</h2>
+            <p className="text-muted-foreground">
+              Puedes eliminar tu cuenta y todos sus datos (citas, puntos de fidelización, valoraciones y mensajes) desde la app, en Perfil → Eliminar cuenta. También puedes pedirlo por WhatsApp al <a className="underline" href="https://wa.me/34641637576">641 63 75 76</a> o directamente en la barbería, y lo haremos por ti.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">8. Contacto</h2>
             <p className="text-muted-foreground">
               Si tienes preguntas sobre esta política de privacidad, puedes contactarnos directamente en la barbería.
             </p>
           </section>
 
           <p className="text-sm text-muted-foreground mt-8">
-            Última actualización: Enero 2026
+            Última actualización: Diciembre 2026
           </p>
         </div>
       </div>

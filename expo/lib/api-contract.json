@@ -1472,6 +1472,83 @@
       }
     },
     {
+      "name": "getStyleAdvice",
+      "method": "POST",
+      "path": "/api/public/style-advice",
+      "file": "src/routes/api/public/style-advice.ts",
+      "summary": "The style advisor: suggests services, and a free slot when asked, for what the signed-in customer describes.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 600
+          },
+          "preferences": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "description"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "serviceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "slot": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "time": {
+                    "type": "string",
+                    "pattern": "^\\d{2}:\\d{2}$"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "date",
+                  "time",
+                  "label"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "message",
+          "serviceIds",
+          "slot"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "joinGiveaway",
       "method": "POST",
       "path": "/api/public/giveaways",
@@ -1784,6 +1861,34 @@
                   }
                 },
                 "comingSoon": {
+                  "type": "boolean"
+                },
+                "freeServicesPerMonth": {
+                  "type": "number"
+                },
+                "beardsIncluded": {
+                  "type": "number"
+                },
+                "productDiscountPercent": {
+                  "type": "number"
+                },
+                "freeProducts": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "number"
+                    },
+                    "everyMonths": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "everyMonths"
+                  ],
+                  "additionalProperties": false
+                },
+                "imageConsulting": {
                   "type": "boolean"
                 }
               },
@@ -2217,6 +2322,42 @@
       }
     },
     {
+      "name": "reportReview",
+      "method": "POST",
+      "path": "/api/public/review-reports",
+      "file": "src/routes/api/public/review-reports.ts",
+      "summary": "Reports a customer review to the shop: it reaches the shop's inbox as a message from the signed-in person.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reviewId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "reviewId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reported": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "reported"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "requestPasswordReset",
       "method": "POST",
       "path": "/api/public/password-reset",
@@ -2541,11 +2682,13 @@
     "src/routes/api/public/home.ts": "sha256:02e9c480642475faacfe5ecbf11ff1ef661115dc9c39758b68710d346beadfcc",
     "src/routes/api/public/loyalty.ts": "sha256:93956cd7b8f2e825890dbb1b41e88a4fdd4462aef347e4f78eacba47120cb61e",
     "src/routes/api/public/me.ts": "sha256:85a241d0a1b2cba35595ec45c1038a0c2d1cf5509df1d728e50290cd5180b045",
-    "src/routes/api/public/memberships.ts": "sha256:fe1c1b745b08f823fbc134a0109d8c990e85aad357c22d12c7748d2effd780d5",
+    "src/routes/api/public/memberships.ts": "sha256:827da5d9555e23ca9f993edfd9d0f977ba70e6ad39387d660ca70e16170bcf77",
     "src/routes/api/public/password-reset.ts": "sha256:58a329ba554c40fa502d77bd81cc7e2290ddda23c574a5412396a000ef29e218",
     "src/routes/api/public/profile.ts": "sha256:f53788099e99949ba87a4a81ec789c0885d495400246216af2ea1b5ee632042c",
     "src/routes/api/public/ratings.ts": "sha256:bdbdde0cb8e7aeb5954344c806a54a24f08ef7933ace53ac7aebe4c8a89f7220",
+    "src/routes/api/public/review-reports.ts": "sha256:b48cfb72813fc5df32fb6f194d71f2533282689414798eeaf2c11798767827ce",
     "src/routes/api/public/sign-in.ts": "sha256:2a17fb979adf4e92fb2048a86914ad288046a82ec0d0a90616a0a82fa88bf3d3",
+    "src/routes/api/public/style-advice.ts": "sha256:016be2190335f1ae751d835630d16d565b8759ff9a602df43a2d77042fd26ed1",
     "src/routes/api/public/username-check.ts": "sha256:bc7178b0d3911aef41fb74f903cee7741001e5ee1fcb21074292d08e82d47020",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }

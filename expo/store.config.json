@@ -1,0 +1,36 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "DIEGCUTZ: Barbería en Monóvar",
+        "subtitle": "Reserva tu corte en segundos",
+        "description": "Reserva tu cita en DIEGCUTZ, la barbería urbana de Monóvar, sin llamar ni esperar respuesta. Elige día, hora y servicios, y preséntate: el pago se hace en la barbería.\n\nCon la app puedes:\n• Ver los días y las horas libres y reservar en cuatro pasos.\n• Elegir packs, servicios y extras, y aplicar tu cupón.\n• Pedir una recomendación al asesor de estilo.\n• Cambiar o cancelar una cita con 48 horas de antelación.\n• Recibir un recordatorio el día antes y dos horas antes.\n• Llevar tu tarjeta de fidelización con su código QR y canjear tu corte gratis.\n• Ver los planes del club, los sorteos activos y las reseñas de otros clientes.\n• Escribir a la barbería por chat y valorar tus visitas.\n\nUsa la misma cuenta que en diegcutz.es. Puedes eliminar tu cuenta desde tu perfil cuando quieras.",
+        "keywords": [
+          "barbero",
+          "peluquería",
+          "cita",
+          "degradado",
+          "fade",
+          "barba",
+          "fidelización",
+          "sorteos",
+          "club",
+          "hombre",
+          "Alicante"
+        ],
+        "promoText": "Reserva, cambia o cancela tu cita, lleva tu tarjeta de sellos con QR y recibe un recordatorio antes de cada visita.",
+        "privacyPolicyUrl": "https://diegcutz.es/privacy"
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "DIEGCUTZ: Barbería en Monóvar",
+        "shortDescription": "Reserva tu cita en la barbería DIEGCUTZ de Monóvar y lleva tu tarjeta de sellos.",
+        "fullDescription": "DIEGCUTZ es la app de la barbería urbana DIEGCUTZ, en Monóvar (Alicante). Reserva tu cita de barbería en cuatro pasos: elige el día, la hora y los servicios, y paga en la barbería. Tu cuenta es la misma que en diegcutz.es.\n\nReserva de citas\nConsulta los días y las horas libres, elige packs, servicios y extras, añade tu cupón de descuento y confirma. Puedes cambiar o cancelar una cita con 48 horas de antelación y repetir una reserva anterior.\n\nAsesor de estilo\nCuenta qué corte o qué ocasión tienes en mente y el asesor te propone servicios y un hueco libre.\n\nRecordatorios\nActiva los avisos y recibe un recordatorio el día antes y dos horas antes de tu cita.\n\nTarjeta de fidelización\nLleva tu tarjeta de sellos con código QR. En la barbería la escanean para sumar un sello, y al completar diez tienes un corte gratis que puedes reservar desde la app.\n\nClub, sorteos y reseñas\nCompara los planes de membresía del club, participa en los sorteos activos y lee las valoraciones de otros clientes. Después de cada visita puedes dejar la tuya.\n\nChat con la barbería\nEscribe a la barbería desde la app para resolver una duda o pedir un servicio que no aparece en la lista.\n\nTu cuenta\nEdita tu nombre, tu usuario y tu contraseña, y elimina tu cuenta desde tu perfil cuando quieras."
+      }
+    }
+  }
+}

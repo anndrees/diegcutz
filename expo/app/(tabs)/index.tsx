@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Linking, Pressable, RefreshControl, ScrollView, useWindowDimensions, View } from "react-native";
 
 import { ReviewsShowcase } from "@/components/dc/home/Reviews";
+import { StudioMap } from "@/components/dc/home/StudioMap";
 import { Stories } from "@/components/dc/home/Stories";
 import { Ticker } from "@/components/dc/home/Ticker";
 import { ArrowUpRight, ChevronDown, Crown, Gift, MapPin, Scissors } from "@/components/dc/icons";
@@ -258,22 +259,7 @@ export default function HomeScreen() {
       {home && home.reviews.items.length > 0 ? <ReviewsShowcase reviews={home.reviews} /> : null}
 
       <Section title="El estudio">
-        <Pressable
-          accessibilityRole="link"
-          accessibilityLabel="Cómo llegar: Carrer Sant Antoni, 03640 Monóvar, Alicante"
-          className="active:opacity-70"
-          style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 6 }}
-          onPress={() => {
-            tick();
-            void Linking.openURL(MAPS);
-          }}
-        >
-          <MapPin size={14} color={c.mutedForeground} />
-          <Tx size={12.8} color={c.mutedForeground} style={{ flex: 1 }}>
-            Carrer Sant Antoni · 03640 Monóvar, Alicante
-          </Tx>
-          <ArrowUpRight size={16} color={c.primary} />
-        </Pressable>
+        <StudioMap onOpen={() => void Linking.openURL(MAPS)} />
       </Section>
 
       <View style={{ paddingTop: 32, paddingHorizontal: 16, alignItems: "center", gap: 4 }}>
