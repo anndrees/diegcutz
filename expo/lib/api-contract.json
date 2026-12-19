@@ -5002,7 +5002,7 @@
     "src/routes/api/public/account.ts": "sha256:7fc819c2f56d8ded561c09d89e81f00be6430bd6705d6f690dfeda23702b64fd",
     "src/routes/api/public/admin.bookings.$id.ts": "sha256:1cb47d2c866a831859f67bd6657abda1f76b6c955568d32eca51d38c046a2027",
     "src/routes/api/public/admin.broadcast.ts": "sha256:a34dc6b7ddc9b8be2fe97d49c0ce6f87514f558b64657ee385e53c4231bf171a",
-    "src/routes/api/public/admin.catalog.ts": "sha256:901eecf91f01c8638efc6b7469c02ae05f06296f9d85064e362e561a6c7c9cc1",
+    "src/routes/api/public/admin.catalog.ts": "sha256:3fe07dae6cf05a787bfc257ef971488c4defd77c3bb5888660908b28955a3c2c",
     "src/routes/api/public/admin.chats.$id.ts": "sha256:31510aceb48a33c97361a6a187b2e57690682851ca4cee079d4ffbf87ac3fd90",
     "src/routes/api/public/admin.chats.ts": "sha256:88b3350db032ca2fcb415a352e12f5b779d3905c61295f6c666e2e142a5aefb0",
     "src/routes/api/public/admin.client-membership.ts": "sha256:9812146353803e2e814fccd5c93962b852804cc77a5f058023e20b5c630a5eb0",

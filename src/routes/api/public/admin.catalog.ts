@@ -103,7 +103,8 @@ export const Route = createFileRoute("/api/public/admin/catalog")({
             if (error) throw error;
             return { id: input.id };
           }
-          if (input.kind === "service") {
+          // Checked for every row of the services table, whatever kind the phone sent: a pack is in no other pack.
+          {
             const { data: packs } = await supabase.from("services").select("name").eq("service_type", "pack").contains("included_service_ids", [input.id]);
             if (packs?.length) throw apiError(409, `Este servicio está dentro de ${packs.map((p) => p.name).join(", ")}. Quítalo del pack antes de borrarlo.`);
           }

@@ -6,6 +6,7 @@ import { useSyncExternalStore } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { apiStatus } from "@/lib/api-errors";
 import { getMe, signInWithUsername, type GetMeOutput } from "@/lib/api.gen";
+import { sampleDataOn, sampleMe, subscribeSampleData } from "@/lib/sample-data";
 
 type Snapshot = { ready: boolean; session: Session | null; me: GetMeOutput | null };
 
@@ -53,6 +54,9 @@ function subscribe(listener: () => void) {
 
 export function useAccount() {
   const state = useSyncExternalStore(subscribe, () => snapshot, () => snapshot);
+  // Store screenshots show a made-up customer in place of whoever is signed in.
+  const sample = useSyncExternalStore(subscribeSampleData, sampleDataOn, sampleDataOn);
+  if (sample) return { ready: true, signedIn: true, me: sampleMe };
   return { ready: state.ready, signedIn: !!state.session, me: state.me };
 }
 
