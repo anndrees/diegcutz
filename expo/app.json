@@ -44,6 +44,14 @@
           "supportsBackgroundPlayback": false,
           "supportsPictureInPicture": false
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "DIEGCUTZ abre tus fotos para que elijas tu foto de perfil.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
       ]
     ],
     "android": {

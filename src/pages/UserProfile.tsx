@@ -23,6 +23,7 @@ import { MembershipSurvey } from "@/components/membership/MembershipSurvey";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { changeMyContact } from "@/lib/change-contact.functions";
 import { useLoyaltyProgram } from "@/hooks/useLoyaltyProgram";
 
 interface Booking {
@@ -242,11 +243,20 @@ export default function UserProfile() {
       toast({ title: "Error", description: "Por favor completa todos los campos", variant: "destructive" });
       return;
     }
-    const { error } = await supabase.from("profiles").update({
-      full_name: fullName,
-      contact_method: contactMethod,
-      contact_value: contactValue
-    }).eq("id", user.id);
+    // The phone or email also opens the account, so it changes in the sign-in and the profile together.
+    if (contactValue.trim() !== profile?.contact_value || contactMethod !== profile?.contact_method) {
+      try {
+        const changed = await changeMyContact({ data: { method: contactMethod === "email" ? "email" : "phone", value: contactValue.trim() } });
+        if (!changed.ok) {
+          toast({ title: "Error", description: changed.message, variant: "destructive" });
+          return;
+        }
+      } catch {
+        toast({ title: "Error", description: "Revisa el teléfono o el correo e inténtalo de nuevo", variant: "destructive" });
+        return;
+      }
+    }
+    const { error } = await supabase.from("profiles").update({ full_name: fullName }).eq("id", user.id);
     if (error) {
       toast({ title: "Error", description: "No se pudo actualizar el perfil", variant: "destructive" });
     } else {

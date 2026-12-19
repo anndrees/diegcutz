@@ -4,7 +4,7 @@ import { Linking, Pressable, View } from "react-native";
 
 import { DayPicker, TimePicker } from "@/components/dc/booking/pickers";
 import { Field } from "@/components/dc/Field";
-import { Ban, Calendar, ChevronLeft, ChevronRight, MessageCircle, Music, QrCode, RotateCcw, Store, Users, WhatsApp, X } from "@/components/dc/icons";
+import { Ban, Calendar, ChartColumn, ChevronLeft, ChevronRight, Clock, Crown, Gift, Images, Megaphone, MessageCircle, Scissors, Tag, Music, QrCode, RotateCcw, Store, Users, WhatsApp, X } from "@/components/dc/icons";
 import { Pill } from "@/components/dc/Pill";
 import { Label, Panel, Skeleton, Sub } from "@/components/dc/Sub";
 import { Tx } from "@/components/dc/Tx";
@@ -216,6 +216,20 @@ export default function AdminTodayScreen() {
         {link("Clientes", <Users size={20} color={c.foreground} />, "/admin/clientes")}
         {link("Mensajes", <MessageCircle size={20} color={c.foreground} />, "/admin/mensajes", day?.unreadChats)}
         {link("Escanear QR", <QrCode size={20} color={c.primary} />, "/admin/escaner")}
+      </View>
+      <View style={{ flexDirection: "row", gap: 10 }}>
+        {link("Servicios", <Scissors size={20} color={c.foreground} />, "/admin/servicios")}
+        {link("Horarios", <Clock size={20} color={c.foreground} />, "/admin/horarios")}
+        {link("Cupones", <Tag size={20} color={c.foreground} />, "/admin/cupones")}
+      </View>
+      <View style={{ flexDirection: "row", gap: 10 }}>
+        {link("Sorteos", <Gift size={20} color={c.foreground} />, "/admin/sorteos")}
+        {link("Planes", <Crown size={20} color={c.foreground} />, "/admin/planes")}
+        {link("Portada", <Images size={20} color={c.foreground} />, "/admin/portada")}
+      </View>
+      <View style={{ flexDirection: "row", gap: 10 }}>
+        {link("Estadísticas", <ChartColumn size={20} color={c.foreground} />, "/admin/estadisticas")}
+        {link("Enviar aviso", <Megaphone size={20} color={c.foreground} />, "/admin/avisos")}
       </View>
 
       {!day ? (

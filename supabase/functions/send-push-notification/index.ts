@@ -121,6 +121,24 @@ serve(async (req) => {
 
     const { userId, notification, notificationType, userName }: RequestBody = await req.json();
 
+    // Who may send: the shop's scheduled jobs and server (service key), an admin to anyone, a customer only to themself.
+    const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+    if (!token) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+    if (token !== supabaseServiceKey) {
+      const { data: auth, error: authError } = await supabase.auth.getUser(token);
+      if (authError || !auth.user) {
+        return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
+      if (auth.user.id !== userId) {
+        const { data: role } = await supabase.from("user_roles").select("role").eq("user_id", auth.user.id).eq("role", "admin").maybeSingle();
+        if (!role) {
+          return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+        }
+      }
+    }
+
     console.log("Sending push notification to user:", userId);
     console.log("Notification type:", notificationType);
 

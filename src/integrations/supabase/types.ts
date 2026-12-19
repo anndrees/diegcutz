@@ -1497,6 +1497,16 @@ export type Database = {
         }[]
       }
       member_ranking: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_notifications: {
+        Args: { p_limit?: number }
+        Returns: {
+          body: string
+          created_at: string
+          id: string
+          notification_type: string
+          title: string
+        }[]
+      }
       public_giveaways: {
         Args: Record<PropertyKey, never>
         Returns: {

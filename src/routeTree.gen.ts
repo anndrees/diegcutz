@@ -30,6 +30,7 @@ import { Route as AdminClientIdRouteImport } from './routes/admin/client/$id'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicAppLinksRouteImport } from './routes/api/public/app-links'
 import { Route as ApiPublicAvailabilityRouteImport } from './routes/api/public/availability'
+import { Route as ApiPublicAvatarRouteImport } from './routes/api/public/avatar'
 import { Route as ApiPublicBookingCatalogRouteImport } from './routes/api/public/booking-catalog'
 import { Route as ApiPublicBookingQuoteRouteImport } from './routes/api/public/booking-quote'
 import { Route as ApiPublicBookingsRouteImport } from './routes/api/public/bookings'
@@ -38,7 +39,9 @@ import { Route as ApiPublicGiveawaysRouteImport } from './routes/api/public/give
 import { Route as ApiPublicHomeRouteImport } from './routes/api/public/home'
 import { Route as ApiPublicLoyaltyRouteImport } from './routes/api/public/loyalty'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicMembershipSurveyRouteImport } from './routes/api/public/membership-survey'
 import { Route as ApiPublicMembershipsRouteImport } from './routes/api/public/memberships'
+import { Route as ApiPublicNotificationsRouteImport } from './routes/api/public/notifications'
 import { Route as ApiPublicPasswordResetRouteImport } from './routes/api/public/password-reset'
 import { Route as ApiPublicProfileRouteImport } from './routes/api/public/profile'
 import { Route as ApiPublicRatingsRouteImport } from './routes/api/public/ratings'
@@ -47,11 +50,20 @@ import { Route as ApiPublicSignInRouteImport } from './routes/api/public/sign-in
 import { Route as ApiPublicStyleAdviceRouteImport } from './routes/api/public/style-advice'
 import { Route as ApiPublicUsernameCheckRouteImport } from './routes/api/public/username-check'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicAdminBroadcastRouteImport } from './routes/api/public/admin.broadcast'
+import { Route as ApiPublicAdminCatalogRouteImport } from './routes/api/public/admin.catalog'
 import { Route as ApiPublicAdminChatsRouteImport } from './routes/api/public/admin.chats'
+import { Route as ApiPublicAdminClientMembershipRouteImport } from './routes/api/public/admin.client-membership'
 import { Route as ApiPublicAdminClientsRouteImport } from './routes/api/public/admin.clients'
 import { Route as ApiPublicAdminClosureRouteImport } from './routes/api/public/admin.closure'
+import { Route as ApiPublicAdminCouponsRouteImport } from './routes/api/public/admin.coupons'
 import { Route as ApiPublicAdminDayRouteImport } from './routes/api/public/admin.day'
+import { Route as ApiPublicAdminGiveawaysRouteImport } from './routes/api/public/admin.giveaways'
+import { Route as ApiPublicAdminHoursRouteImport } from './routes/api/public/admin.hours'
 import { Route as ApiPublicAdminLoyaltyScanRouteImport } from './routes/api/public/admin.loyalty-scan'
+import { Route as ApiPublicAdminPlansRouteImport } from './routes/api/public/admin.plans'
+import { Route as ApiPublicAdminStatsRouteImport } from './routes/api/public/admin.stats'
+import { Route as ApiPublicAdminStoriesRouteImport } from './routes/api/public/admin.stories'
 import { Route as ApiPublicBookingsIdRouteImport } from './routes/api/public/bookings.$id'
 import { Route as ApiPublicAdminBookingsIdRouteImport } from './routes/api/public/admin.bookings.$id'
 import { Route as ApiPublicAdminChatsIdRouteImport } from './routes/api/public/admin.chats.$id'
@@ -162,6 +174,11 @@ const ApiPublicAvailabilityRoute = ApiPublicAvailabilityRouteImport.update({
   path: '/api/public/availability',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAvatarRoute = ApiPublicAvatarRouteImport.update({
+  id: '/api/public/avatar',
+  path: '/api/public/avatar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicBookingCatalogRoute = ApiPublicBookingCatalogRouteImport.update({
   id: '/api/public/booking-catalog',
   path: '/api/public/booking-catalog',
@@ -202,9 +219,20 @@ const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
   path: '/api/public/me',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMembershipSurveyRoute =
+  ApiPublicMembershipSurveyRouteImport.update({
+    id: '/api/public/membership-survey',
+    path: '/api/public/membership-survey',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicMembershipsRoute = ApiPublicMembershipsRouteImport.update({
   id: '/api/public/memberships',
   path: '/api/public/memberships',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicNotificationsRoute = ApiPublicNotificationsRouteImport.update({
+  id: '/api/public/notifications',
+  path: '/api/public/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicPasswordResetRoute = ApiPublicPasswordResetRouteImport.update({
@@ -247,11 +275,27 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAdminBroadcastRoute = ApiPublicAdminBroadcastRouteImport.update({
+  id: '/api/public/admin/broadcast',
+  path: '/api/public/admin/broadcast',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAdminCatalogRoute = ApiPublicAdminCatalogRouteImport.update({
+  id: '/api/public/admin/catalog',
+  path: '/api/public/admin/catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAdminChatsRoute = ApiPublicAdminChatsRouteImport.update({
   id: '/api/public/admin/chats',
   path: '/api/public/admin/chats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAdminClientMembershipRoute =
+  ApiPublicAdminClientMembershipRouteImport.update({
+    id: '/api/public/admin/client-membership',
+    path: '/api/public/admin/client-membership',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicAdminClientsRoute = ApiPublicAdminClientsRouteImport.update({
   id: '/api/public/admin/clients',
   path: '/api/public/admin/clients',
@@ -262,9 +306,24 @@ const ApiPublicAdminClosureRoute = ApiPublicAdminClosureRouteImport.update({
   path: '/api/public/admin/closure',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAdminCouponsRoute = ApiPublicAdminCouponsRouteImport.update({
+  id: '/api/public/admin/coupons',
+  path: '/api/public/admin/coupons',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAdminDayRoute = ApiPublicAdminDayRouteImport.update({
   id: '/api/public/admin/day',
   path: '/api/public/admin/day',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAdminGiveawaysRoute = ApiPublicAdminGiveawaysRouteImport.update({
+  id: '/api/public/admin/giveaways',
+  path: '/api/public/admin/giveaways',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAdminHoursRoute = ApiPublicAdminHoursRouteImport.update({
+  id: '/api/public/admin/hours',
+  path: '/api/public/admin/hours',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicAdminLoyaltyScanRoute =
@@ -273,6 +332,21 @@ const ApiPublicAdminLoyaltyScanRoute =
     path: '/api/public/admin/loyalty-scan',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicAdminPlansRoute = ApiPublicAdminPlansRouteImport.update({
+  id: '/api/public/admin/plans',
+  path: '/api/public/admin/plans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAdminStatsRoute = ApiPublicAdminStatsRouteImport.update({
+  id: '/api/public/admin/stats',
+  path: '/api/public/admin/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAdminStoriesRoute = ApiPublicAdminStoriesRouteImport.update({
+  id: '/api/public/admin/stories',
+  path: '/api/public/admin/stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicBookingsIdRoute = ApiPublicBookingsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -317,6 +391,7 @@ export interface FileRoutesByFullPath {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/app-links': typeof ApiPublicAppLinksRoute
   '/api/public/availability': typeof ApiPublicAvailabilityRoute
+  '/api/public/avatar': typeof ApiPublicAvatarRoute
   '/api/public/booking-catalog': typeof ApiPublicBookingCatalogRoute
   '/api/public/booking-quote': typeof ApiPublicBookingQuoteRoute
   '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
@@ -325,7 +400,9 @@ export interface FileRoutesByFullPath {
   '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/loyalty': typeof ApiPublicLoyaltyRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/membership-survey': typeof ApiPublicMembershipSurveyRoute
   '/api/public/memberships': typeof ApiPublicMembershipsRoute
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
   '/api/public/password-reset': typeof ApiPublicPasswordResetRoute
   '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/ratings': typeof ApiPublicRatingsRoute
@@ -334,11 +411,20 @@ export interface FileRoutesByFullPath {
   '/api/public/style-advice': typeof ApiPublicStyleAdviceRoute
   '/api/public/username-check': typeof ApiPublicUsernameCheckRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/admin/broadcast': typeof ApiPublicAdminBroadcastRoute
+  '/api/public/admin/catalog': typeof ApiPublicAdminCatalogRoute
   '/api/public/admin/chats': typeof ApiPublicAdminChatsRouteWithChildren
+  '/api/public/admin/client-membership': typeof ApiPublicAdminClientMembershipRoute
   '/api/public/admin/clients': typeof ApiPublicAdminClientsRouteWithChildren
   '/api/public/admin/closure': typeof ApiPublicAdminClosureRoute
+  '/api/public/admin/coupons': typeof ApiPublicAdminCouponsRoute
   '/api/public/admin/day': typeof ApiPublicAdminDayRoute
+  '/api/public/admin/giveaways': typeof ApiPublicAdminGiveawaysRoute
+  '/api/public/admin/hours': typeof ApiPublicAdminHoursRoute
   '/api/public/admin/loyalty-scan': typeof ApiPublicAdminLoyaltyScanRoute
+  '/api/public/admin/plans': typeof ApiPublicAdminPlansRoute
+  '/api/public/admin/stats': typeof ApiPublicAdminStatsRoute
+  '/api/public/admin/stories': typeof ApiPublicAdminStoriesRoute
   '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/admin/bookings/$id': typeof ApiPublicAdminBookingsIdRoute
   '/api/public/admin/chats/$id': typeof ApiPublicAdminChatsIdRoute
@@ -366,6 +452,7 @@ export interface FileRoutesByTo {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/app-links': typeof ApiPublicAppLinksRoute
   '/api/public/availability': typeof ApiPublicAvailabilityRoute
+  '/api/public/avatar': typeof ApiPublicAvatarRoute
   '/api/public/booking-catalog': typeof ApiPublicBookingCatalogRoute
   '/api/public/booking-quote': typeof ApiPublicBookingQuoteRoute
   '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
@@ -374,7 +461,9 @@ export interface FileRoutesByTo {
   '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/loyalty': typeof ApiPublicLoyaltyRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/membership-survey': typeof ApiPublicMembershipSurveyRoute
   '/api/public/memberships': typeof ApiPublicMembershipsRoute
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
   '/api/public/password-reset': typeof ApiPublicPasswordResetRoute
   '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/ratings': typeof ApiPublicRatingsRoute
@@ -383,11 +472,20 @@ export interface FileRoutesByTo {
   '/api/public/style-advice': typeof ApiPublicStyleAdviceRoute
   '/api/public/username-check': typeof ApiPublicUsernameCheckRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/admin/broadcast': typeof ApiPublicAdminBroadcastRoute
+  '/api/public/admin/catalog': typeof ApiPublicAdminCatalogRoute
   '/api/public/admin/chats': typeof ApiPublicAdminChatsRouteWithChildren
+  '/api/public/admin/client-membership': typeof ApiPublicAdminClientMembershipRoute
   '/api/public/admin/clients': typeof ApiPublicAdminClientsRouteWithChildren
   '/api/public/admin/closure': typeof ApiPublicAdminClosureRoute
+  '/api/public/admin/coupons': typeof ApiPublicAdminCouponsRoute
   '/api/public/admin/day': typeof ApiPublicAdminDayRoute
+  '/api/public/admin/giveaways': typeof ApiPublicAdminGiveawaysRoute
+  '/api/public/admin/hours': typeof ApiPublicAdminHoursRoute
   '/api/public/admin/loyalty-scan': typeof ApiPublicAdminLoyaltyScanRoute
+  '/api/public/admin/plans': typeof ApiPublicAdminPlansRoute
+  '/api/public/admin/stats': typeof ApiPublicAdminStatsRoute
+  '/api/public/admin/stories': typeof ApiPublicAdminStoriesRoute
   '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/admin/bookings/$id': typeof ApiPublicAdminBookingsIdRoute
   '/api/public/admin/chats/$id': typeof ApiPublicAdminChatsIdRoute
@@ -416,6 +514,7 @@ export interface FileRoutesById {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/app-links': typeof ApiPublicAppLinksRoute
   '/api/public/availability': typeof ApiPublicAvailabilityRoute
+  '/api/public/avatar': typeof ApiPublicAvatarRoute
   '/api/public/booking-catalog': typeof ApiPublicBookingCatalogRoute
   '/api/public/booking-quote': typeof ApiPublicBookingQuoteRoute
   '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
@@ -424,7 +523,9 @@ export interface FileRoutesById {
   '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/loyalty': typeof ApiPublicLoyaltyRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/membership-survey': typeof ApiPublicMembershipSurveyRoute
   '/api/public/memberships': typeof ApiPublicMembershipsRoute
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
   '/api/public/password-reset': typeof ApiPublicPasswordResetRoute
   '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/ratings': typeof ApiPublicRatingsRoute
@@ -433,11 +534,20 @@ export interface FileRoutesById {
   '/api/public/style-advice': typeof ApiPublicStyleAdviceRoute
   '/api/public/username-check': typeof ApiPublicUsernameCheckRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/admin/broadcast': typeof ApiPublicAdminBroadcastRoute
+  '/api/public/admin/catalog': typeof ApiPublicAdminCatalogRoute
   '/api/public/admin/chats': typeof ApiPublicAdminChatsRouteWithChildren
+  '/api/public/admin/client-membership': typeof ApiPublicAdminClientMembershipRoute
   '/api/public/admin/clients': typeof ApiPublicAdminClientsRouteWithChildren
   '/api/public/admin/closure': typeof ApiPublicAdminClosureRoute
+  '/api/public/admin/coupons': typeof ApiPublicAdminCouponsRoute
   '/api/public/admin/day': typeof ApiPublicAdminDayRoute
+  '/api/public/admin/giveaways': typeof ApiPublicAdminGiveawaysRoute
+  '/api/public/admin/hours': typeof ApiPublicAdminHoursRoute
   '/api/public/admin/loyalty-scan': typeof ApiPublicAdminLoyaltyScanRoute
+  '/api/public/admin/plans': typeof ApiPublicAdminPlansRoute
+  '/api/public/admin/stats': typeof ApiPublicAdminStatsRoute
+  '/api/public/admin/stories': typeof ApiPublicAdminStoriesRoute
   '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/admin/bookings/$id': typeof ApiPublicAdminBookingsIdRoute
   '/api/public/admin/chats/$id': typeof ApiPublicAdminChatsIdRoute
@@ -467,6 +577,7 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/app-links'
     | '/api/public/availability'
+    | '/api/public/avatar'
     | '/api/public/booking-catalog'
     | '/api/public/booking-quote'
     | '/api/public/bookings'
@@ -475,7 +586,9 @@ export interface FileRouteTypes {
     | '/api/public/home'
     | '/api/public/loyalty'
     | '/api/public/me'
+    | '/api/public/membership-survey'
     | '/api/public/memberships'
+    | '/api/public/notifications'
     | '/api/public/password-reset'
     | '/api/public/profile'
     | '/api/public/ratings'
@@ -484,11 +597,20 @@ export interface FileRouteTypes {
     | '/api/public/style-advice'
     | '/api/public/username-check'
     | '/api/public/version'
+    | '/api/public/admin/broadcast'
+    | '/api/public/admin/catalog'
     | '/api/public/admin/chats'
+    | '/api/public/admin/client-membership'
     | '/api/public/admin/clients'
     | '/api/public/admin/closure'
+    | '/api/public/admin/coupons'
     | '/api/public/admin/day'
+    | '/api/public/admin/giveaways'
+    | '/api/public/admin/hours'
     | '/api/public/admin/loyalty-scan'
+    | '/api/public/admin/plans'
+    | '/api/public/admin/stats'
+    | '/api/public/admin/stories'
     | '/api/public/bookings/$id'
     | '/api/public/admin/bookings/$id'
     | '/api/public/admin/chats/$id'
@@ -516,6 +638,7 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/app-links'
     | '/api/public/availability'
+    | '/api/public/avatar'
     | '/api/public/booking-catalog'
     | '/api/public/booking-quote'
     | '/api/public/bookings'
@@ -524,7 +647,9 @@ export interface FileRouteTypes {
     | '/api/public/home'
     | '/api/public/loyalty'
     | '/api/public/me'
+    | '/api/public/membership-survey'
     | '/api/public/memberships'
+    | '/api/public/notifications'
     | '/api/public/password-reset'
     | '/api/public/profile'
     | '/api/public/ratings'
@@ -533,11 +658,20 @@ export interface FileRouteTypes {
     | '/api/public/style-advice'
     | '/api/public/username-check'
     | '/api/public/version'
+    | '/api/public/admin/broadcast'
+    | '/api/public/admin/catalog'
     | '/api/public/admin/chats'
+    | '/api/public/admin/client-membership'
     | '/api/public/admin/clients'
     | '/api/public/admin/closure'
+    | '/api/public/admin/coupons'
     | '/api/public/admin/day'
+    | '/api/public/admin/giveaways'
+    | '/api/public/admin/hours'
     | '/api/public/admin/loyalty-scan'
+    | '/api/public/admin/plans'
+    | '/api/public/admin/stats'
+    | '/api/public/admin/stories'
     | '/api/public/bookings/$id'
     | '/api/public/admin/bookings/$id'
     | '/api/public/admin/chats/$id'
@@ -565,6 +699,7 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/app-links'
     | '/api/public/availability'
+    | '/api/public/avatar'
     | '/api/public/booking-catalog'
     | '/api/public/booking-quote'
     | '/api/public/bookings'
@@ -573,7 +708,9 @@ export interface FileRouteTypes {
     | '/api/public/home'
     | '/api/public/loyalty'
     | '/api/public/me'
+    | '/api/public/membership-survey'
     | '/api/public/memberships'
+    | '/api/public/notifications'
     | '/api/public/password-reset'
     | '/api/public/profile'
     | '/api/public/ratings'
@@ -582,11 +719,20 @@ export interface FileRouteTypes {
     | '/api/public/style-advice'
     | '/api/public/username-check'
     | '/api/public/version'
+    | '/api/public/admin/broadcast'
+    | '/api/public/admin/catalog'
     | '/api/public/admin/chats'
+    | '/api/public/admin/client-membership'
     | '/api/public/admin/clients'
     | '/api/public/admin/closure'
+    | '/api/public/admin/coupons'
     | '/api/public/admin/day'
+    | '/api/public/admin/giveaways'
+    | '/api/public/admin/hours'
     | '/api/public/admin/loyalty-scan'
+    | '/api/public/admin/plans'
+    | '/api/public/admin/stats'
+    | '/api/public/admin/stories'
     | '/api/public/bookings/$id'
     | '/api/public/admin/bookings/$id'
     | '/api/public/admin/chats/$id'
@@ -615,6 +761,7 @@ export interface RootRouteChildren {
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicAppLinksRoute: typeof ApiPublicAppLinksRoute
   ApiPublicAvailabilityRoute: typeof ApiPublicAvailabilityRoute
+  ApiPublicAvatarRoute: typeof ApiPublicAvatarRoute
   ApiPublicBookingCatalogRoute: typeof ApiPublicBookingCatalogRoute
   ApiPublicBookingQuoteRoute: typeof ApiPublicBookingQuoteRoute
   ApiPublicBookingsRoute: typeof ApiPublicBookingsRouteWithChildren
@@ -623,7 +770,9 @@ export interface RootRouteChildren {
   ApiPublicHomeRoute: typeof ApiPublicHomeRoute
   ApiPublicLoyaltyRoute: typeof ApiPublicLoyaltyRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicMembershipSurveyRoute: typeof ApiPublicMembershipSurveyRoute
   ApiPublicMembershipsRoute: typeof ApiPublicMembershipsRoute
+  ApiPublicNotificationsRoute: typeof ApiPublicNotificationsRoute
   ApiPublicPasswordResetRoute: typeof ApiPublicPasswordResetRoute
   ApiPublicProfileRoute: typeof ApiPublicProfileRoute
   ApiPublicRatingsRoute: typeof ApiPublicRatingsRoute
@@ -632,11 +781,20 @@ export interface RootRouteChildren {
   ApiPublicStyleAdviceRoute: typeof ApiPublicStyleAdviceRoute
   ApiPublicUsernameCheckRoute: typeof ApiPublicUsernameCheckRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicAdminBroadcastRoute: typeof ApiPublicAdminBroadcastRoute
+  ApiPublicAdminCatalogRoute: typeof ApiPublicAdminCatalogRoute
   ApiPublicAdminChatsRoute: typeof ApiPublicAdminChatsRouteWithChildren
+  ApiPublicAdminClientMembershipRoute: typeof ApiPublicAdminClientMembershipRoute
   ApiPublicAdminClientsRoute: typeof ApiPublicAdminClientsRouteWithChildren
   ApiPublicAdminClosureRoute: typeof ApiPublicAdminClosureRoute
+  ApiPublicAdminCouponsRoute: typeof ApiPublicAdminCouponsRoute
   ApiPublicAdminDayRoute: typeof ApiPublicAdminDayRoute
+  ApiPublicAdminGiveawaysRoute: typeof ApiPublicAdminGiveawaysRoute
+  ApiPublicAdminHoursRoute: typeof ApiPublicAdminHoursRoute
   ApiPublicAdminLoyaltyScanRoute: typeof ApiPublicAdminLoyaltyScanRoute
+  ApiPublicAdminPlansRoute: typeof ApiPublicAdminPlansRoute
+  ApiPublicAdminStatsRoute: typeof ApiPublicAdminStatsRoute
+  ApiPublicAdminStoriesRoute: typeof ApiPublicAdminStoriesRoute
   ApiPublicAdminBookingsIdRoute: typeof ApiPublicAdminBookingsIdRoute
 }
 
@@ -789,6 +947,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAvailabilityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/avatar': {
+      id: '/api/public/avatar'
+      path: '/api/public/avatar'
+      fullPath: '/api/public/avatar'
+      preLoaderRoute: typeof ApiPublicAvatarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/booking-catalog': {
       id: '/api/public/booking-catalog'
       path: '/api/public/booking-catalog'
@@ -845,11 +1010,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/membership-survey': {
+      id: '/api/public/membership-survey'
+      path: '/api/public/membership-survey'
+      fullPath: '/api/public/membership-survey'
+      preLoaderRoute: typeof ApiPublicMembershipSurveyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/memberships': {
       id: '/api/public/memberships'
       path: '/api/public/memberships'
       fullPath: '/api/public/memberships'
       preLoaderRoute: typeof ApiPublicMembershipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/notifications': {
+      id: '/api/public/notifications'
+      path: '/api/public/notifications'
+      fullPath: '/api/public/notifications'
+      preLoaderRoute: typeof ApiPublicNotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/password-reset': {
@@ -908,11 +1087,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/admin/broadcast': {
+      id: '/api/public/admin/broadcast'
+      path: '/api/public/admin/broadcast'
+      fullPath: '/api/public/admin/broadcast'
+      preLoaderRoute: typeof ApiPublicAdminBroadcastRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/catalog': {
+      id: '/api/public/admin/catalog'
+      path: '/api/public/admin/catalog'
+      fullPath: '/api/public/admin/catalog'
+      preLoaderRoute: typeof ApiPublicAdminCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/admin/chats': {
       id: '/api/public/admin/chats'
       path: '/api/public/admin/chats'
       fullPath: '/api/public/admin/chats'
       preLoaderRoute: typeof ApiPublicAdminChatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/client-membership': {
+      id: '/api/public/admin/client-membership'
+      path: '/api/public/admin/client-membership'
+      fullPath: '/api/public/admin/client-membership'
+      preLoaderRoute: typeof ApiPublicAdminClientMembershipRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/admin/clients': {
@@ -929,6 +1129,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAdminClosureRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/admin/coupons': {
+      id: '/api/public/admin/coupons'
+      path: '/api/public/admin/coupons'
+      fullPath: '/api/public/admin/coupons'
+      preLoaderRoute: typeof ApiPublicAdminCouponsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/admin/day': {
       id: '/api/public/admin/day'
       path: '/api/public/admin/day'
@@ -936,11 +1143,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAdminDayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/admin/giveaways': {
+      id: '/api/public/admin/giveaways'
+      path: '/api/public/admin/giveaways'
+      fullPath: '/api/public/admin/giveaways'
+      preLoaderRoute: typeof ApiPublicAdminGiveawaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/hours': {
+      id: '/api/public/admin/hours'
+      path: '/api/public/admin/hours'
+      fullPath: '/api/public/admin/hours'
+      preLoaderRoute: typeof ApiPublicAdminHoursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/admin/loyalty-scan': {
       id: '/api/public/admin/loyalty-scan'
       path: '/api/public/admin/loyalty-scan'
       fullPath: '/api/public/admin/loyalty-scan'
       preLoaderRoute: typeof ApiPublicAdminLoyaltyScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/plans': {
+      id: '/api/public/admin/plans'
+      path: '/api/public/admin/plans'
+      fullPath: '/api/public/admin/plans'
+      preLoaderRoute: typeof ApiPublicAdminPlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/stats': {
+      id: '/api/public/admin/stats'
+      path: '/api/public/admin/stats'
+      fullPath: '/api/public/admin/stats'
+      preLoaderRoute: typeof ApiPublicAdminStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/stories': {
+      id: '/api/public/admin/stories'
+      path: '/api/public/admin/stories'
+      fullPath: '/api/public/admin/stories'
+      preLoaderRoute: typeof ApiPublicAdminStoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/bookings/$id': {
@@ -1031,6 +1273,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicAppLinksRoute: ApiPublicAppLinksRoute,
   ApiPublicAvailabilityRoute: ApiPublicAvailabilityRoute,
+  ApiPublicAvatarRoute: ApiPublicAvatarRoute,
   ApiPublicBookingCatalogRoute: ApiPublicBookingCatalogRoute,
   ApiPublicBookingQuoteRoute: ApiPublicBookingQuoteRoute,
   ApiPublicBookingsRoute: ApiPublicBookingsRouteWithChildren,
@@ -1039,7 +1282,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicHomeRoute: ApiPublicHomeRoute,
   ApiPublicLoyaltyRoute: ApiPublicLoyaltyRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicMembershipSurveyRoute: ApiPublicMembershipSurveyRoute,
   ApiPublicMembershipsRoute: ApiPublicMembershipsRoute,
+  ApiPublicNotificationsRoute: ApiPublicNotificationsRoute,
   ApiPublicPasswordResetRoute: ApiPublicPasswordResetRoute,
   ApiPublicProfileRoute: ApiPublicProfileRoute,
   ApiPublicRatingsRoute: ApiPublicRatingsRoute,
@@ -1048,11 +1293,20 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicStyleAdviceRoute: ApiPublicStyleAdviceRoute,
   ApiPublicUsernameCheckRoute: ApiPublicUsernameCheckRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicAdminBroadcastRoute: ApiPublicAdminBroadcastRoute,
+  ApiPublicAdminCatalogRoute: ApiPublicAdminCatalogRoute,
   ApiPublicAdminChatsRoute: ApiPublicAdminChatsRouteWithChildren,
+  ApiPublicAdminClientMembershipRoute: ApiPublicAdminClientMembershipRoute,
   ApiPublicAdminClientsRoute: ApiPublicAdminClientsRouteWithChildren,
   ApiPublicAdminClosureRoute: ApiPublicAdminClosureRoute,
+  ApiPublicAdminCouponsRoute: ApiPublicAdminCouponsRoute,
   ApiPublicAdminDayRoute: ApiPublicAdminDayRoute,
+  ApiPublicAdminGiveawaysRoute: ApiPublicAdminGiveawaysRoute,
+  ApiPublicAdminHoursRoute: ApiPublicAdminHoursRoute,
   ApiPublicAdminLoyaltyScanRoute: ApiPublicAdminLoyaltyScanRoute,
+  ApiPublicAdminPlansRoute: ApiPublicAdminPlansRoute,
+  ApiPublicAdminStatsRoute: ApiPublicAdminStatsRoute,
+  ApiPublicAdminStoriesRoute: ApiPublicAdminStoriesRoute,
   ApiPublicAdminBookingsIdRoute: ApiPublicAdminBookingsIdRoute,
 }
 export const routeTree = rootRouteImport

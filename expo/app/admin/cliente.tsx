@@ -2,6 +2,7 @@ import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { Linking, View } from "react-native";
 
+import { ClientMembership } from "@/components/dc/ClientMembership";
 import { Calendar, Crown, Gift, Phone, WhatsApp } from "@/components/dc/icons";
 import { Pill } from "@/components/dc/Pill";
 import { Label, Panel, Skeleton, Sub } from "@/components/dc/Sub";
@@ -100,6 +101,8 @@ export default function AdminClientScreen() {
               </Panel>
             </View>
           </View>
+
+          <ClientMembership clientId={client.id} onChange={load} />
 
           <Panel gap={4}>
             <Label icon={<Calendar size={16} color={c.primary} />}>Próximas citas</Label>

@@ -61,9 +61,23 @@ import User from "lucide-react-native/icons/user";
 import Store from "lucide-react-native/icons/store";
 import Ban from "lucide-react-native/icons/ban";
 import Camera from "lucide-react-native/icons/camera";
+import Plus from "lucide-react-native/icons/plus";
+import ChartColumn from "lucide-react-native/icons/chart-column";
+import Megaphone from "lucide-react-native/icons/megaphone";
+import Images from "lucide-react-native/icons/images";
+import Tag from "lucide-react-native/icons/tag";
+import ImagePlus from "lucide-react-native/icons/image-plus";
+import Inbox from "lucide-react-native/icons/inbox";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 
 export {
+  Plus,
+  ChartColumn,
+  Megaphone,
+  Images,
+  Tag,
+  ImagePlus,
+  Inbox,
   House,
   Gift,
   CalendarPlus,

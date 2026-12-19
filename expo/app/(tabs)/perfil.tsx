@@ -1,6 +1,7 @@
 import { useFocusEffect, useRouter } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { type ReactNode, useCallback, useState } from "react";
+import { Image } from "expo-image";
 import { FlatList, Pressable, View } from "react-native";
 
 import {
@@ -13,6 +14,7 @@ import {
   Clock,
   Crown,
   Gift,
+  Inbox,
   Lock,
   LogIn,
   LogOut,
@@ -31,10 +33,14 @@ import { Screen } from "@/components/dc/Screen";
 import { Label, Skeleton } from "@/components/dc/Sub";
 import { Tx } from "@/components/dc/Tx";
 import { signOut, useAccount } from "@/lib/account";
-import { deleteMyAccount, getAppLinks, getChat, getLoyalty, getProfile, type GetAppLinksOutput, type GetProfileOutput } from "@/lib/api.gen";
+import { deleteMyAccount, getAppLinks, getChat, getLoyalty, getProfile, listNotifications, setAvatar, type GetAppLinksOutput, type GetProfileOutput } from "@/lib/api.gen";
 import { type MyBooking, clearMyBookings, refreshMyBookings, useMyBookings } from "@/lib/bookings";
 import { capitalize, euro, shortDay, dayMonth } from "@/lib/format";
-import { tick } from "@/lib/haptics";
+import { MemberCard } from "@/components/dc/MemberCard";
+import { useToast } from "@/components/ui/Toast";
+import { success, tick } from "@/lib/haptics";
+import { inboxSeenAt, unreadNotices } from "@/lib/inbox";
+import { photos } from "@/lib/photos";
 import { readable } from "@/lib/layout";
 import { useNotificationPermission } from "@/lib/os/notifications";
 import { useRemindersEnabled } from "@/lib/reminders";
@@ -51,6 +57,9 @@ export default function ProfileScreen() {
   const [profile, setProfile] = useState<GetProfileOutput | null>(null);
   const [loyaltyOn, setLoyaltyOn] = useState(true);
   const [unread, setUnread] = useState(0);
+  const [notices, setNotices] = useState(0);
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const toast = useToast();
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -64,6 +73,7 @@ export default function ProfileScreen() {
       getProfile().then(setProfile, () => {});
       getLoyalty().then((l) => setLoyaltyOn(l.enabled), () => {});
       getChat({ peek: true }).then((chat) => setUnread(chat.unread), () => {});
+      Promise.all([listNotifications(), inboxSeenAt()]).then(([inbox, seen]) => setNotices(unreadNotices(inbox.items, seen)), () => {});
     }, [signedIn]),
   );
 
@@ -102,6 +112,25 @@ export default function ProfileScreen() {
       setProblem("No se pudo eliminar la cuenta. Inténtalo de nuevo.");
     } finally {
       setDeleting(false);
+    }
+  };
+
+  const changePhoto = async () => {
+    if (!photos) return toast.show({ message: "Actualiza la app para poder cambiar tu foto." });
+    try {
+      const picked = await photos.launchImageLibraryAsync({ mediaTypes: ["images"], allowsEditing: true, aspect: [1, 1], quality: 0.4, base64: true });
+      const asset = picked.canceled ? null : picked.assets[0];
+      if (!asset?.base64) return;
+      const mime = asset.mimeType === "image/png" || asset.mimeType === "image/webp" ? asset.mimeType : "image/jpeg";
+      setPhotoBusy(true);
+      const { avatarUrl } = await setAvatar({ mime, imageBase64: asset.base64 });
+      setProfile((current) => (current ? { ...current, avatarUrl } : current));
+      success();
+      toast.show({ message: "Foto de perfil actualizada." });
+    } catch {
+      toast.show({ message: "No se pudo cambiar la foto. Prueba con otra más pequeña." });
+    } finally {
+      setPhotoBusy(false);
     }
   };
 
@@ -225,11 +254,26 @@ export default function ProfileScreen() {
             <PageHead kicker="Tu DIEGCUTZ" title="Todo lo tuyo," accent="en orden." lede="Próximas visitas, historial, beneficios y preferencias en una vista clara." />
             <View style={{ paddingHorizontal: 16, paddingTop: 24, gap: 16 }}>
               <View style={[card, { flexDirection: "row", alignItems: "center", gap: 16 }]}>
-                <View style={{ width: 72, height: 72, borderRadius: 36, alignItems: "center", justifyContent: "center", backgroundColor: alpha(c.primary, 0.14) }}>
-                  <Tx font="display" size={24} color={c.primary}>
-                    {initials}
-                  </Tx>
-                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={photos ? "Cambiar foto de perfil" : "Foto de perfil"}
+                  accessibilityState={{ busy: photoBusy }}
+                  disabled={photoBusy}
+                  className="active:opacity-70"
+                  style={{ width: 72, height: 72, borderRadius: 36, alignItems: "center", justifyContent: "center", backgroundColor: alpha(c.primary, 0.14), opacity: photoBusy ? 0.5 : 1 }}
+                  onPress={() => void changePhoto()}
+                >
+                  {profile?.avatarUrl ? (
+                    <Image source={{ uri: profile.avatarUrl }} contentFit="cover" style={{ width: 72, height: 72, borderRadius: 36 }} accessibilityIgnoresInvertColors />
+                  ) : (
+                    <Tx font="display" size={24} color={c.primary}>
+                      {initials}
+                    </Tx>
+                  )}
+                  <View style={{ position: "absolute", right: -2, bottom: -2, width: 26, height: 26, borderRadius: 13, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: c.card, backgroundColor: c.foreground }}>
+                    <Pencil size={12} color={c.background} />
+                  </View>
+                </Pressable>
                 <View style={{ flex: 1 }}>
                   <Tx font="displayMedium" size={11.2} ls={0.14} upper color={c.primary}>
                     Cliente DIEGCUTZ
@@ -277,6 +321,8 @@ export default function ProfileScreen() {
                 </View>
                 <ArrowUpRight size={18} color={c.background} />
               </Pressable>
+
+              {profile?.membership ? <MemberCard membership={profile.membership} onAnswered={() => getProfile().then(setProfile, () => {})} /> : null}
 
               <View style={[card, { gap: 12 }]}>
                 <Label icon={<Bell size={16} color={c.primary} />}>Avisos</Label>
@@ -394,6 +440,7 @@ export default function ProfileScreen() {
             ) : null}
             <View style={[card, { paddingVertical: 6 }]}>
               {row("Mensajes con la barbería", <MessageCircle size={18} color={c.foreground} />, go("/chat"), true, unread)}
+              {row("Avisos de la barbería", <Inbox size={18} color={c.foreground} />, go("/avisos"), false, notices)}
               {me?.isAdmin ? row("Administración", <Settings size={18} color={c.primary} />, go("/admin"), false) : null}
               {row("Privacidad", <Shield size={18} color={c.foreground} />, go("/privacidad"), false)}
               {row("Condiciones", <ArrowUpRight size={18} color={c.foreground} />, () => (links?.termsUrl ? void WebBrowser.openBrowserAsync(links.termsUrl) : undefined), false)}

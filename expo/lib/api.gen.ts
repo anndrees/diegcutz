@@ -87,6 +87,32 @@ export function cancelBooking(input: CancelBookingInput): Promise<CancelBookingO
   return api.delete<CancelBookingOutput>(`/api/public/bookings/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"cancelled":{"enum":[true]}}}) as CancelBookingOutput);
 }
 
+export interface ChangeAdminClientMembershipInput {
+  clientId: string;
+  action: "activate" | "renew" | "pause" | "resume" | "cancel";
+  planId?: string;
+}
+export interface ChangeAdminClientMembershipOutput {
+  plans: {
+    id: string;
+    name: string;
+    price: number;
+  }[];
+  active: {
+    planId: string;
+    planName: string;
+    startDate: string;
+    endDate: string;
+    paused: boolean;
+    freeServicesRemaining: number;
+    beardsRemaining: number;
+  } | null;
+}
+/** For the shop's admins: starts a 30-day club plan for a customer, renews it, pauses or resumes it, or cancels it. */
+export function changeAdminClientMembership(input: ChangeAdminClientMembershipInput): Promise<ChangeAdminClientMembershipOutput> {
+  return api.post<ChangeAdminClientMembershipOutput>(`/api/public/admin/client-membership`, input);
+}
+
 export interface CheckUsernameInput {
   username: string;
 }
@@ -126,12 +152,90 @@ export function createBooking(input: CreateBookingInput): Promise<CreateBookingO
   return api.post<CreateBookingOutput>(`/api/public/bookings`, input);
 }
 
+export interface DeleteAdminCatalogItemInput {
+  id: string;
+  kind: "service" | "pack" | "addon";
+}
+export interface DeleteAdminCatalogItemOutput {
+  id: string;
+}
+/** For the shop's admins: removes a service, pack or extra. A service that a pack includes cannot be removed. */
+export function deleteAdminCatalogItem(input: DeleteAdminCatalogItemInput): Promise<DeleteAdminCatalogItemOutput> {
+  return api.delete<DeleteAdminCatalogItemOutput>(`/api/public/admin/catalog` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface DeleteAdminCouponInput {
+  id: string;
+}
+export interface DeleteAdminCouponOutput {
+  id: string;
+}
+/** For the shop's admins: removes a discount code. */
+export function deleteAdminCoupon(input: DeleteAdminCouponInput): Promise<DeleteAdminCouponOutput> {
+  return api.delete<DeleteAdminCouponOutput>(`/api/public/admin/coupons` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface DeleteAdminGiveawayInput {
+  id: string;
+}
+export interface DeleteAdminGiveawayOutput {
+  id: string;
+}
+/** For the shop's admins: removes a giveaway and its entries. */
+export function deleteAdminGiveaway(input: DeleteAdminGiveawayInput): Promise<DeleteAdminGiveawayOutput> {
+  return api.delete<DeleteAdminGiveawayOutput>(`/api/public/admin/giveaways` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface DeleteAdminHomeItemInput {
+  id: string;
+  kind: "story" | "line";
+}
+export interface DeleteAdminHomeItemOutput {
+  id: string;
+}
+/** For the shop's admins: removes a story or a line of the moving band from the home screen. */
+export function deleteAdminHomeItem(input: DeleteAdminHomeItemInput): Promise<DeleteAdminHomeItemOutput> {
+  return api.delete<DeleteAdminHomeItemOutput>(`/api/public/admin/stories` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface DeleteAdminSpecialDayInput {
+  id: string;
+}
+export interface DeleteAdminSpecialDayOutput {
+  id: string;
+}
+/** For the shop's admins: removes a dated exception, so that date follows the weekly hours again. */
+export function deleteAdminSpecialDay(input: DeleteAdminSpecialDayInput): Promise<DeleteAdminSpecialDayOutput> {
+  return api.delete<DeleteAdminSpecialDayOutput>(`/api/public/admin/hours` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface DeleteMyAccountOutput {
   deleted: true | "__unknown__";
 }
 /** Deletes the signed-in customer's account with its bookings, ratings and loyalty. */
 export function deleteMyAccount(): Promise<DeleteMyAccountOutput> {
   return api.delete<DeleteMyAccountOutput>(`/api/public/account`).then((data) => _knownEnums(data, {"props":{"deleted":{"enum":[true]}}}) as DeleteMyAccountOutput);
+}
+
+export interface DrawAdminGiveawayWinnerInput {
+  id: string;
+}
+export interface DrawAdminGiveawayWinnerOutput {
+  id: string;
+  title: string;
+  prize: string;
+  description: string;
+  requirements: string;
+  endDate: string;
+  finished: boolean;
+  winnerName: string | null;
+  winnerUsername: string | null;
+  instagramUrl: string | null;
+  participants: number;
+}
+/** For the shop's admins: picks a winner at random among the people who joined and closes the giveaway. */
+export function drawAdminGiveawayWinner(input: DrawAdminGiveawayWinnerInput): Promise<DrawAdminGiveawayWinnerOutput> {
+  return api.put<DrawAdminGiveawayWinnerOutput>(`/api/public/admin/giveaways`, input);
 }
 
 export interface FinishPasswordChangeOutput {
@@ -197,6 +301,30 @@ export function getAdminClient(input: GetAdminClientInput): Promise<GetAdminClie
   return api.get<GetAdminClientOutput>(`/api/public/admin/clients/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface GetAdminClientMembershipInput {
+  clientId: string;
+}
+export interface GetAdminClientMembershipOutput {
+  plans: {
+    id: string;
+    name: string;
+    price: number;
+  }[];
+  active: {
+    planId: string;
+    planName: string;
+    startDate: string;
+    endDate: string;
+    paused: boolean;
+    freeServicesRemaining: number;
+    beardsRemaining: number;
+  } | null;
+}
+/** For the shop's admins: the club plans on offer and the one a customer has now. */
+export function getAdminClientMembership(input: GetAdminClientMembershipInput): Promise<GetAdminClientMembershipOutput> {
+  return api.get<GetAdminClientMembershipOutput>(`/api/public/admin/client-membership` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface GetAdminDayInput {
   date?: string;
 }
@@ -225,6 +353,69 @@ export interface GetAdminDayOutput {
 /** For the shop's admins: one day's appointments with who booked them, and the day's figures. */
 export function getAdminDay(input: GetAdminDayInput = {}): Promise<GetAdminDayOutput> {
   return api.get<GetAdminDayOutput>(`/api/public/admin/day` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface GetAdminHoursOutput {
+  week: {
+    day: number;
+    closed: boolean;
+    /**
+     * @maxItems 4
+     */
+    ranges: {
+      start: string;
+      end: string;
+    }[];
+  }[];
+  special: {
+    id: string;
+    date: string;
+    closed: boolean;
+    /**
+     * @maxItems 4
+     */
+    ranges: {
+      start: string;
+      end: string;
+    }[];
+    note: string;
+  }[];
+}
+/** For the shop's admins: the weekly opening hours and the dated exceptions still to come. */
+export function getAdminHours(): Promise<GetAdminHoursOutput> {
+  return api.get<GetAdminHoursOutput>(`/api/public/admin/hours`);
+}
+
+export interface GetAdminStatsInput {
+  month?: string;
+}
+export interface GetAdminStatsOutput {
+  month: string;
+  current: {
+    bookings: number;
+    cancelled: number;
+    revenue: number;
+    averageTicket: number;
+  };
+  previous: {
+    bookings: number;
+    cancelled: number;
+    revenue: number;
+    averageTicket: number;
+  };
+  topServices: {
+    name: string;
+    count: number;
+  }[];
+  byWeekday: number[];
+  newClients: number;
+  totalClients: number;
+  activeMembers: number;
+  averageRating: number | null;
+}
+/** For the shop's admins: one month's appointments and income against the month before, with the busiest services and weekdays. */
+export function getAdminStats(input: GetAdminStatsInput = {}): Promise<GetAdminStatsOutput> {
+  return api.get<GetAdminStatsOutput>(`/api/public/admin/stats` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
 export interface GetAppLinksOutput {
@@ -379,6 +570,16 @@ export interface GetProfileOutput {
   username: string;
   contactMethod: string;
   contactValue: string;
+  avatarUrl?: string | null;
+  membership?: {
+    name: string;
+    endDate: string;
+    paused: boolean;
+    freeServicesRemaining: number;
+    beardsRemaining: number;
+    benefits: string[];
+    surveyDue: boolean;
+  } | null;
   achievements: {
     id: string;
     name: string;
@@ -421,6 +622,38 @@ export function joinGiveaway(input: JoinGiveawayInput): Promise<JoinGiveawayOutp
   return api.post<JoinGiveawayOutput>(`/api/public/giveaways`, input).then((data) => _knownEnums(data, {"props":{"joined":{"enum":[true]}}}) as JoinGiveawayOutput);
 }
 
+export interface ListAdminBroadcastsOutput {
+  sent: {
+    id: string;
+    title: string;
+    body: string;
+    toEveryone: boolean;
+    recipient: string | null;
+    delivered: number;
+    createdAt: string;
+  }[];
+}
+/** For the shop's admins: the last notices sent to customers, to one or to everyone. */
+export function listAdminBroadcasts(): Promise<ListAdminBroadcastsOutput> {
+  return api.get<ListAdminBroadcastsOutput>(`/api/public/admin/broadcast`);
+}
+
+export interface ListAdminCatalogOutput {
+  items: {
+    id: string;
+    kind: "service" | "pack" | "addon" | "__unknown__";
+    name: string;
+    price: number;
+    description: string;
+    comingSoon: boolean;
+    includedServiceIds: string[];
+  }[];
+}
+/** For the shop's admins: every service, pack and extra, including the ones not on sale yet. */
+export function listAdminCatalog(): Promise<ListAdminCatalogOutput> {
+  return api.get<ListAdminCatalogOutput>(`/api/public/admin/catalog`).then((data) => _knownEnums(data, {"props":{"items":{"items":{"props":{"kind":{"enum":["service","pack","addon"]}}}}}}) as ListAdminCatalogOutput);
+}
+
 export interface ListAdminChatsOutput {
   chats: {
     id: string;
@@ -454,6 +687,80 @@ export interface ListAdminClientsOutput {
 /** For the shop's admins: customers by name or username, newest first. */
 export function listAdminClients(input: ListAdminClientsInput = {}): Promise<ListAdminClientsOutput> {
   return api.get<ListAdminClientsOutput>(`/api/public/admin/clients` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ListAdminCouponsOutput {
+  coupons: {
+    id: string;
+    code: string;
+    description: string;
+    discountType: "percentage" | "fixed" | "__unknown__";
+    discountValue: number;
+    minPurchase: number;
+    maxUses: number | null;
+    uses: number;
+    endDate: string | null;
+    active: boolean;
+  }[];
+}
+/** For the shop's admins: every discount code with how many times it has been used. */
+export function listAdminCoupons(): Promise<ListAdminCouponsOutput> {
+  return api.get<ListAdminCouponsOutput>(`/api/public/admin/coupons`).then((data) => _knownEnums(data, {"props":{"coupons":{"items":{"props":{"discountType":{"enum":["percentage","fixed"]}}}}}}) as ListAdminCouponsOutput);
+}
+
+export interface ListAdminGiveawaysOutput {
+  giveaways: {
+    id: string;
+    title: string;
+    prize: string;
+    description: string;
+    requirements: string;
+    endDate: string;
+    finished: boolean;
+    winnerName: string | null;
+    winnerUsername: string | null;
+    instagramUrl: string | null;
+    participants: number;
+  }[];
+}
+/** For the shop's admins: every giveaway with how many people joined and who won. */
+export function listAdminGiveaways(): Promise<ListAdminGiveawaysOutput> {
+  return api.get<ListAdminGiveawaysOutput>(`/api/public/admin/giveaways`);
+}
+
+export interface ListAdminPlansOutput {
+  plans: {
+    id: string;
+    name: string;
+    price: number;
+    active: boolean;
+    comingSoon: boolean;
+    members: number;
+  }[];
+}
+/** For the shop's admins: every club plan, on sale or not, with how many members it has now. */
+export function listAdminPlans(): Promise<ListAdminPlansOutput> {
+  return api.get<ListAdminPlansOutput>(`/api/public/admin/plans`);
+}
+
+export interface ListAdminStoriesOutput {
+  stories: {
+    id: string;
+    url: string;
+    video: boolean;
+    createdAt: string;
+    expiresAt: string | null;
+    linkLabel: string | null;
+  }[];
+  lines: {
+    id: string;
+    text: string;
+    active: boolean;
+  }[];
+}
+/** For the shop's admins: the stories on the home screen and the lines of its moving band. */
+export function listAdminStories(): Promise<ListAdminStoriesOutput> {
+  return api.get<ListAdminStoriesOutput>(`/api/public/admin/stories`);
 }
 
 export interface ListGiveawaysOutput {
@@ -527,6 +834,27 @@ export interface ListMyBookingsOutput {
 /** The signed-in customer's appointments: the ones to come, soonest first, and the past ones, newest first. */
 export function listMyBookings(): Promise<ListMyBookingsOutput> {
   return api.get<ListMyBookingsOutput>(`/api/public/bookings`);
+}
+
+export interface ListNotificationsOutput {
+  items: {
+    id: string;
+    kind: string;
+    title: string;
+    body: string;
+    createdAt: string;
+  }[];
+  preferences: {
+    bookingReminders: boolean;
+    bookingConfirmations: boolean;
+    chatMessages: boolean;
+    giveaways: boolean;
+    promotions: boolean;
+  };
+}
+/** The signed-in customer's own notices from the shop, newest first, and which kinds they want. */
+export function listNotifications(): Promise<ListNotificationsOutput> {
+  return api.get<ListNotificationsOutput>(`/api/public/notifications`);
 }
 
 export interface QuoteBookingInput {
@@ -631,6 +959,163 @@ export function rescheduleBooking(input: RescheduleBookingInput): Promise<Resche
   return api.patch<RescheduleBookingOutput>(`/api/public/bookings/${encodeURIComponent(String(id))}`, rest);
 }
 
+export interface SaveAdminBandLineInput {
+  id?: string;
+  text: string;
+  active?: boolean;
+}
+export interface SaveAdminBandLineOutput {
+  id: string;
+  text: string;
+  active: boolean;
+}
+/** For the shop's admins: adds a line to the home screen's moving band, or changes one when an id is sent. */
+export function saveAdminBandLine(input: SaveAdminBandLineInput): Promise<SaveAdminBandLineOutput> {
+  return api.post<SaveAdminBandLineOutput>(`/api/public/admin/stories`, input);
+}
+
+export interface SaveAdminCatalogItemInput {
+  id?: string;
+  kind: "service" | "pack" | "addon";
+  name: string;
+  price: number;
+  description?: string;
+  comingSoon?: boolean;
+  /**
+   * @maxItems 20
+   */
+  includedServiceIds?: string[];
+}
+export interface SaveAdminCatalogItemOutput {
+  id: string;
+  kind: "service" | "pack" | "addon" | "__unknown__";
+  name: string;
+  price: number;
+  description: string;
+  comingSoon: boolean;
+  includedServiceIds: string[];
+}
+/** For the shop's admins: creates a service, pack or extra, or changes one when an id is sent. */
+export function saveAdminCatalogItem(input: SaveAdminCatalogItemInput): Promise<SaveAdminCatalogItemOutput> {
+  return api.post<SaveAdminCatalogItemOutput>(`/api/public/admin/catalog`, input).then((data) => _knownEnums(data, {"props":{"kind":{"enum":["service","pack","addon"]}}}) as SaveAdminCatalogItemOutput);
+}
+
+export interface SaveAdminCouponInput {
+  id?: string;
+  code: string;
+  description?: string;
+  discountType: "percentage" | "fixed";
+  discountValue: number;
+  minPurchase?: number;
+  maxUses?: number | null;
+  endDate?: string | null;
+  active?: boolean;
+}
+export interface SaveAdminCouponOutput {
+  id: string;
+  code: string;
+  description: string;
+  discountType: "percentage" | "fixed" | "__unknown__";
+  discountValue: number;
+  minPurchase: number;
+  maxUses: number | null;
+  uses: number;
+  endDate: string | null;
+  active: boolean;
+}
+/** For the shop's admins: creates a discount code, or changes one when an id is sent. */
+export function saveAdminCoupon(input: SaveAdminCouponInput): Promise<SaveAdminCouponOutput> {
+  return api.post<SaveAdminCouponOutput>(`/api/public/admin/coupons`, input).then((data) => _knownEnums(data, {"props":{"discountType":{"enum":["percentage","fixed"]}}}) as SaveAdminCouponOutput);
+}
+
+export interface SaveAdminGiveawayInput {
+  id?: string;
+  title: string;
+  prize: string;
+  description?: string;
+  requirements?: string;
+  endDate: string;
+  instagramUrl?: string | null;
+}
+export interface SaveAdminGiveawayOutput {
+  id: string;
+  title: string;
+  prize: string;
+  description: string;
+  requirements: string;
+  endDate: string;
+  finished: boolean;
+  winnerName: string | null;
+  winnerUsername: string | null;
+  instagramUrl: string | null;
+  participants: number;
+}
+/** For the shop's admins: opens a giveaway and tells every customer, or changes one when an id is sent. */
+export function saveAdminGiveaway(input: SaveAdminGiveawayInput): Promise<SaveAdminGiveawayOutput> {
+  return api.post<SaveAdminGiveawayOutput>(`/api/public/admin/giveaways`, input);
+}
+
+export interface SaveAdminPlanInput {
+  id: string;
+  name: string;
+  price: number;
+  active: boolean;
+  comingSoon: boolean;
+}
+export interface SaveAdminPlanOutput {
+  id: string;
+  name: string;
+  price: number;
+  active: boolean;
+  comingSoon: boolean;
+}
+/** For the shop's admins: changes a club plan's name or monthly price, or whether it is on sale. */
+export function saveAdminPlan(input: SaveAdminPlanInput): Promise<SaveAdminPlanOutput> {
+  return api.post<SaveAdminPlanOutput>(`/api/public/admin/plans`, input);
+}
+
+export interface SaveAdminSpecialDayInput {
+  date: string;
+  closed: boolean;
+  /**
+   * @maxItems 4
+   */
+  ranges: {
+    start: string;
+    end: string;
+  }[];
+  note?: string;
+}
+export interface SaveAdminSpecialDayOutput {
+  id: string;
+  date: string;
+  closed: boolean;
+  /**
+   * @maxItems 4
+   */
+  ranges: {
+    start: string;
+    end: string;
+  }[];
+  note: string;
+}
+/** For the shop's admins: gives one date its own hours or closes it, replacing what that date had. */
+export function saveAdminSpecialDay(input: SaveAdminSpecialDayInput): Promise<SaveAdminSpecialDayOutput> {
+  return api.post<SaveAdminSpecialDayOutput>(`/api/public/admin/hours`, input);
+}
+
+export interface SendAdminBroadcastInput {
+  title: string;
+  body: string;
+}
+export interface SendAdminBroadcastOutput {
+  delivered: number;
+}
+/** For the shop's admins: sends a notice to every customer; it reaches browsers with notifications on and every customer's inbox in the app. */
+export function sendAdminBroadcast(input: SendAdminBroadcastInput): Promise<SendAdminBroadcastOutput> {
+  return api.post<SendAdminBroadcastOutput>(`/api/public/admin/broadcast`, input);
+}
+
 export interface SendChatMessageInput {
   message: string;
 }
@@ -658,6 +1143,45 @@ export function setAdminClosure(input: SetAdminClosureInput): Promise<SetAdminCl
   return api.put<SetAdminClosureOutput>(`/api/public/admin/closure`, input);
 }
 
+export interface SetAdminWeekdayInput {
+  day: number;
+  closed: boolean;
+  /**
+   * @maxItems 4
+   */
+  ranges: {
+    start: string;
+    end: string;
+  }[];
+}
+export interface SetAdminWeekdayOutput {
+  day: number;
+  closed: boolean;
+  /**
+   * @maxItems 4
+   */
+  ranges: {
+    start: string;
+    end: string;
+  }[];
+}
+/** For the shop's admins: sets one weekday's opening hours, or closes it. */
+export function setAdminWeekday(input: SetAdminWeekdayInput): Promise<SetAdminWeekdayOutput> {
+  return api.put<SetAdminWeekdayOutput>(`/api/public/admin/hours`, input);
+}
+
+export interface SetAvatarInput {
+  mime: "image/jpeg" | "image/png" | "image/webp";
+  imageBase64: string;
+}
+export interface SetAvatarOutput {
+  avatarUrl: string;
+}
+/** Replaces the signed-in customer's profile photo with the picture sent. */
+export function setAvatar(input: SetAvatarInput): Promise<SetAvatarOutput> {
+  return api.post<SetAvatarOutput>(`/api/public/avatar`, input);
+}
+
 export interface SignInWithUsernameInput {
   username: string;
   password: string;
@@ -671,15 +1195,57 @@ export function signInWithUsername(input: SignInWithUsernameInput): Promise<Sign
   return api.post<SignInWithUsernameOutput>(`/api/public/sign-in`, input);
 }
 
+export interface SubmitMembershipSurveyInput {
+  rating: number;
+  comment?: string;
+}
+export interface SubmitMembershipSurveyOutput {
+  done: true | "__unknown__";
+}
+/** A club member's rating of their plan, with an optional comment. */
+export function submitMembershipSurvey(input: SubmitMembershipSurveyInput): Promise<SubmitMembershipSurveyOutput> {
+  return api.post<SubmitMembershipSurveyOutput>(`/api/public/membership-survey`, input).then((data) => _knownEnums(data, {"props":{"done":{"enum":[true]}}}) as SubmitMembershipSurveyOutput);
+}
+
+export interface UpdateNotificationPreferencesInput {
+  bookingReminders?: boolean;
+  bookingConfirmations?: boolean;
+  chatMessages?: boolean;
+  giveaways?: boolean;
+  promotions?: boolean;
+}
+export interface UpdateNotificationPreferencesOutput {
+  bookingReminders: boolean;
+  bookingConfirmations: boolean;
+  chatMessages: boolean;
+  giveaways: boolean;
+  promotions: boolean;
+}
+/** Turns kinds of notices from the shop on or off for the signed-in customer. */
+export function updateNotificationPreferences(input: UpdateNotificationPreferencesInput = {}): Promise<UpdateNotificationPreferencesOutput> {
+  return api.patch<UpdateNotificationPreferencesOutput>(`/api/public/notifications`, input);
+}
+
 export interface UpdateProfileInput {
   fullName?: string;
   username?: string;
+  contact?:
+    | {
+        method: "phone";
+        value: string;
+      }
+    | {
+        method: "email";
+        value: string;
+      };
 }
 export interface UpdateProfileOutput {
   fullName: string;
   username: string;
+  contactMethod?: string;
+  contactValue?: string;
 }
-/** Changes the signed-in customer's name or username. */
+/** Changes the signed-in customer's name, username or the phone or email the shop reaches them on. */
 export function updateProfile(input: UpdateProfileInput = {}): Promise<UpdateProfileOutput> {
   return api.patch<UpdateProfileOutput>(`/api/public/profile`, input);
 }
