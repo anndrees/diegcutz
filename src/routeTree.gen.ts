@@ -33,7 +33,10 @@ import { Route as ApiPublicAvailabilityRouteImport } from './routes/api/public/a
 import { Route as ApiPublicBookingCatalogRouteImport } from './routes/api/public/booking-catalog'
 import { Route as ApiPublicBookingQuoteRouteImport } from './routes/api/public/booking-quote'
 import { Route as ApiPublicBookingsRouteImport } from './routes/api/public/bookings'
+import { Route as ApiPublicGiveawaysRouteImport } from './routes/api/public/giveaways'
+import { Route as ApiPublicHomeRouteImport } from './routes/api/public/home'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicMembershipsRouteImport } from './routes/api/public/memberships'
 import { Route as ApiPublicSignInRouteImport } from './routes/api/public/sign-in'
 import { Route as ApiPublicUsernameCheckRouteImport } from './routes/api/public/username-check'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
@@ -158,9 +161,24 @@ const ApiPublicBookingsRoute = ApiPublicBookingsRouteImport.update({
   path: '/api/public/bookings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicGiveawaysRoute = ApiPublicGiveawaysRouteImport.update({
+  id: '/api/public/giveaways',
+  path: '/api/public/giveaways',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHomeRoute = ApiPublicHomeRouteImport.update({
+  id: '/api/public/home',
+  path: '/api/public/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
   id: '/api/public/me',
   path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMembershipsRoute = ApiPublicMembershipsRouteImport.update({
+  id: '/api/public/memberships',
+  path: '/api/public/memberships',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicSignInRoute = ApiPublicSignInRouteImport.update({
@@ -204,7 +222,10 @@ export interface FileRoutesByFullPath {
   '/api/public/booking-catalog': typeof ApiPublicBookingCatalogRoute
   '/api/public/booking-quote': typeof ApiPublicBookingQuoteRoute
   '/api/public/bookings': typeof ApiPublicBookingsRoute
+  '/api/public/giveaways': typeof ApiPublicGiveawaysRoute
+  '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/memberships': typeof ApiPublicMembershipsRoute
   '/api/public/sign-in': typeof ApiPublicSignInRoute
   '/api/public/username-check': typeof ApiPublicUsernameCheckRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -234,7 +255,10 @@ export interface FileRoutesByTo {
   '/api/public/booking-catalog': typeof ApiPublicBookingCatalogRoute
   '/api/public/booking-quote': typeof ApiPublicBookingQuoteRoute
   '/api/public/bookings': typeof ApiPublicBookingsRoute
+  '/api/public/giveaways': typeof ApiPublicGiveawaysRoute
+  '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/memberships': typeof ApiPublicMembershipsRoute
   '/api/public/sign-in': typeof ApiPublicSignInRoute
   '/api/public/username-check': typeof ApiPublicUsernameCheckRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -265,7 +289,10 @@ export interface FileRoutesById {
   '/api/public/booking-catalog': typeof ApiPublicBookingCatalogRoute
   '/api/public/booking-quote': typeof ApiPublicBookingQuoteRoute
   '/api/public/bookings': typeof ApiPublicBookingsRoute
+  '/api/public/giveaways': typeof ApiPublicGiveawaysRoute
+  '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/memberships': typeof ApiPublicMembershipsRoute
   '/api/public/sign-in': typeof ApiPublicSignInRoute
   '/api/public/username-check': typeof ApiPublicUsernameCheckRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -297,7 +324,10 @@ export interface FileRouteTypes {
     | '/api/public/booking-catalog'
     | '/api/public/booking-quote'
     | '/api/public/bookings'
+    | '/api/public/giveaways'
+    | '/api/public/home'
     | '/api/public/me'
+    | '/api/public/memberships'
     | '/api/public/sign-in'
     | '/api/public/username-check'
     | '/api/public/version'
@@ -327,7 +357,10 @@ export interface FileRouteTypes {
     | '/api/public/booking-catalog'
     | '/api/public/booking-quote'
     | '/api/public/bookings'
+    | '/api/public/giveaways'
+    | '/api/public/home'
     | '/api/public/me'
+    | '/api/public/memberships'
     | '/api/public/sign-in'
     | '/api/public/username-check'
     | '/api/public/version'
@@ -357,7 +390,10 @@ export interface FileRouteTypes {
     | '/api/public/booking-catalog'
     | '/api/public/booking-quote'
     | '/api/public/bookings'
+    | '/api/public/giveaways'
+    | '/api/public/home'
     | '/api/public/me'
+    | '/api/public/memberships'
     | '/api/public/sign-in'
     | '/api/public/username-check'
     | '/api/public/version'
@@ -388,7 +424,10 @@ export interface RootRouteChildren {
   ApiPublicBookingCatalogRoute: typeof ApiPublicBookingCatalogRoute
   ApiPublicBookingQuoteRoute: typeof ApiPublicBookingQuoteRoute
   ApiPublicBookingsRoute: typeof ApiPublicBookingsRoute
+  ApiPublicGiveawaysRoute: typeof ApiPublicGiveawaysRoute
+  ApiPublicHomeRoute: typeof ApiPublicHomeRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicMembershipsRoute: typeof ApiPublicMembershipsRoute
   ApiPublicSignInRoute: typeof ApiPublicSignInRoute
   ApiPublicUsernameCheckRoute: typeof ApiPublicUsernameCheckRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
@@ -564,11 +603,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBookingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/giveaways': {
+      id: '/api/public/giveaways'
+      path: '/api/public/giveaways'
+      fullPath: '/api/public/giveaways'
+      preLoaderRoute: typeof ApiPublicGiveawaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/home': {
+      id: '/api/public/home'
+      path: '/api/public/home'
+      fullPath: '/api/public/home'
+      preLoaderRoute: typeof ApiPublicHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/me': {
       id: '/api/public/me'
       path: '/api/public/me'
       fullPath: '/api/public/me'
       preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/memberships': {
+      id: '/api/public/memberships'
+      path: '/api/public/memberships'
+      fullPath: '/api/public/memberships'
+      preLoaderRoute: typeof ApiPublicMembershipsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/sign-in': {
@@ -620,7 +680,10 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicBookingCatalogRoute: ApiPublicBookingCatalogRoute,
   ApiPublicBookingQuoteRoute: ApiPublicBookingQuoteRoute,
   ApiPublicBookingsRoute: ApiPublicBookingsRoute,
+  ApiPublicGiveawaysRoute: ApiPublicGiveawaysRoute,
+  ApiPublicHomeRoute: ApiPublicHomeRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicMembershipsRoute: ApiPublicMembershipsRoute,
   ApiPublicSignInRoute: ApiPublicSignInRoute,
   ApiPublicUsernameCheckRoute: ApiPublicUsernameCheckRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,

@@ -1,17 +1,16 @@
 import { Redirect, useRouter } from "expo-router";
-import { SymbolView } from "expo-symbols";
 import { useEffect } from "react";
 import { View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSpring } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Action } from "@/components/dc/Action";
-import { T } from "@/components/dc/T";
+import { Check } from "@/components/dc/icons";
+import { Pill } from "@/components/dc/Pill";
+import { Tx } from "@/components/dc/Tx";
 import { useDraft } from "@/lib/booking-draft";
-import { capitalize, longDate, price } from "@/lib/format";
+import { capitalize, euro, longDate } from "@/lib/format";
 import { tempo, useReduceMotion } from "@/lib/motion";
-import { symbolProps } from "@/lib/symbols";
-import { fonts, space, useThemeColors } from "@/lib/theme";
+import { alpha, useThemeColors } from "@/lib/theme";
 
 export default function DoneScreen() {
   const router = useRouter();
@@ -35,37 +34,34 @@ export default function DoneScreen() {
   if (!confirmed) return <Redirect href="/" />;
 
   return (
-    <View
-      className="flex-1 bg-foreground"
-      style={{ paddingTop: insets.top + space.pause, paddingBottom: insets.bottom + space.margin, paddingHorizontal: space.margin }}
-    >
-      <View className="flex-1 justify-center">
-        <View className="h-[120px] justify-center">
+    <View style={{ flex: 1, backgroundColor: colors.foreground, paddingTop: insets.top + 48, paddingBottom: insets.bottom + 20, paddingHorizontal: 20 }}>
+      <View style={{ flex: 1, justifyContent: "center" }}>
+        <View style={{ height: 120, justifyContent: "center" }}>
           <Animated.View
             accessibilityElementsHidden
             importantForAccessibility="no"
             style={[{ position: "absolute", backgroundColor: colors.primary, height: 10, top: 55, left: -80, right: -80 }, cutStyle]}
           />
           <Animated.View style={checkStyle}>
-            <View className="h-[96px] w-[96px] items-center justify-center rounded-full" style={{ backgroundColor: colors.success }}>
-              <SymbolView {...symbolProps("checkmark")} size={60} tintColor={colors.card} />
+            <View style={{ width: 96, height: 96, borderRadius: 48, alignItems: "center", justifyContent: "center", backgroundColor: colors.success }}>
+              <Check size={56} color={colors.card} strokeWidth={3} />
             </View>
           </Animated.View>
         </View>
-        <T kind="display" accessibilityRole="header" className="mt-group text-card" style={{ fontSize: 56, lineHeight: 66, letterSpacing: -2 }}>
-          Todo listo.
-        </T>
-        <T className="mt-item text-card" style={{ fontFamily: fonts.serifItalic, fontSize: 28, lineHeight: 34 }}>
+        <Tx accessibilityRole="header" font="brand" size={46} lh={1.05} ls={-0.02} upper color={colors.background} style={{ marginTop: 32 }}>
+          Todo listo
+        </Tx>
+        <Tx font="serifItalic" size={30} lh={1.2} color={colors.primary} style={{ marginTop: 10 }}>
           Nos vemos pronto.
-        </T>
-        <T className="mt-group text-card">
-          {capitalize(longDate(confirmed.date))} a las {confirmed.time}
-        </T>
-        <T kind="small" className="mt-inline" style={{ color: colors.border }}>
-          {price(confirmed.total)} · Se paga en la barbería
-        </T>
+        </Tx>
+        <Tx font="bodyBold" size={17} color={colors.background} style={{ marginTop: 32 }}>
+          {capitalize(longDate(confirmed.date))} a las {confirmed.time.slice(0, 5)}
+        </Tx>
+        <Tx size={14} color={alpha(colors.background, 0.65)} style={{ marginTop: 4 }}>
+          {euro(confirmed.total)} · El pago se realizará en la barbería
+        </Tx>
       </View>
-      <Action label="Volver al inicio" onPress={() => router.dismissTo("/")} />
+      <Pill label="Volver al inicio" height={52} onPress={() => router.dismissTo("/")} />
     </View>
   );
 }

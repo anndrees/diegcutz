@@ -1,9 +1,11 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
-import { Archivo_800ExtraBold } from "@expo-google-fonts/archivo/800ExtraBold";
 import { DMSans_400Regular } from "@expo-google-fonts/dm-sans/400Regular";
+import { DMSans_500Medium } from "@expo-google-fonts/dm-sans/500Medium";
 import { DMSans_600SemiBold } from "@expo-google-fonts/dm-sans/600SemiBold";
+import { DMSans_700Bold } from "@expo-google-fonts/dm-sans/700Bold";
+import { InstrumentSerif_400Regular } from "@expo-google-fonts/instrument-serif/400Regular";
 import { InstrumentSerif_400Regular_Italic } from "@expo-google-fonts/instrument-serif/400Regular_Italic";
 import Constants from "expo-constants";
 import { useFonts } from "expo-font";
@@ -23,7 +25,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { fonts, navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
+import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -65,9 +67,16 @@ export default function RootLayout() {
   const entranceReady = useEntranceReady();
   const colors = useThemeColors();
   const [fontsReady, fontsFailed] = useFonts({
-    Archivo_800ExtraBold,
+    "ArchivoDC-Brand": require("../assets/fonts/ArchivoDC-Brand.ttf"),
+    "ArchivoDC-Black": require("../assets/fonts/ArchivoDC-Black.ttf"),
+    "ArchivoDC-Display": require("../assets/fonts/ArchivoDC-Display.ttf"),
+    "ArchivoDC-Bold": require("../assets/fonts/ArchivoDC-Bold.ttf"),
+    "ArchivoDC-Medium": require("../assets/fonts/ArchivoDC-Medium.ttf"),
     DMSans_400Regular,
+    DMSans_500Medium,
     DMSans_600SemiBold,
+    DMSans_700Bold,
+    InstrumentSerif_400Regular,
     InstrumentSerif_400Regular_Italic,
   });
 
@@ -103,22 +112,13 @@ export default function RootLayout() {
                     <Stack
                       screenOptions={{
                         headerShown: false,
-                        headerShadowVisible: false,
-                        headerBackButtonDisplayMode: "minimal",
-                        headerTintColor: colors.foreground,
-                        headerStyle: { backgroundColor: colors.background },
-                        headerTitleStyle: { fontFamily: fonts.display },
                         contentStyle: { backgroundColor: colors.background },
                         ...platformStackOptions,
                       }}
                     >
-                      <Stack.Screen name="index" options={{ title: "Inicio" }} />
-                      <Stack.Screen name="reservar/index" options={{ headerShown: true, title: "Reservar" }} />
-                      <Stack.Screen name="reservar/fecha" options={{ headerShown: true, title: "Día y hora" }} />
-                      <Stack.Screen name="reservar/confirmar" options={{ headerShown: true, title: "Tu reserva" }} />
-                      <Stack.Screen name="reservar/listo" options={{ gestureEnabled: false }} />
-                      <Stack.Screen name="acceso" options={{ headerShown: true, title: "Tu cuenta" }} />
-                      <Stack.Screen name="cuenta" options={{ headerShown: true, title: "Cuenta" }} />
+                      <Stack.Screen name="(tabs)" />
+                      <Stack.Screen name="acceso" />
+                      <Stack.Screen name="listo" options={{ gestureEnabled: false }} />
                     </Stack>
                   </LovableApiGate>
                 </ExpandHost>

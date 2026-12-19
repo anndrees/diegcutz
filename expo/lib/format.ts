@@ -25,3 +25,15 @@ export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.
 export function price(amount: number): string {
   return `${Number.isInteger(amount) ? amount : amount.toFixed(2).replace(".", ",")} €`;
 }
+
+/** "2.5€", "8€": prices as the website writes them. */
+export const euro = (amount: number) => `${Math.round(amount * 100) / 100}€`;
+
+const SHORT_DAYS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"] as const;
+export const shortDay = (key: string) => {
+  const { year, month, day } = parseKey(key);
+  return SHORT_DAYS[new Date(year, month, day).getDay()] ?? "";
+};
+export const shortMonth = (key: string) => (MONTHS[parseKey(key).month] ?? "").slice(0, 3);
+/** "21 Dic" */
+export const dayMonth = (key: string) => `${parseKey(key).day} ${capitalize(shortMonth(key))}`;

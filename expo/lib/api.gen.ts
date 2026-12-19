@@ -141,6 +141,47 @@ export function getBookingCatalog(): Promise<GetBookingCatalogOutput> {
   return api.get<GetBookingCatalogOutput>(`/api/public/booking-catalog`);
 }
 
+export interface GetHomeOutput {
+  igEnabled: boolean;
+  stories: {
+    key: string;
+    name: string;
+    items: {
+      id: string;
+      url: string;
+      video: boolean;
+      linkUrl: string | null;
+      linkLabel: string | null;
+    }[];
+  }[];
+  marquee: string[];
+  giveaway: {
+    title: string;
+    prize: string;
+  } | null;
+  week: {
+    day: string;
+    today: boolean;
+    closed: boolean;
+    text: string;
+  }[];
+  reviews: {
+    average: number;
+    count: number;
+    items: {
+      id: string;
+      rating: number;
+      comment: string | null;
+      username: string | null;
+      date: string;
+    }[];
+  };
+}
+/** The home screen: stories, notices, the active giveaway, this week's opening hours and reviews. */
+export function getHome(): Promise<GetHomeOutput> {
+  return api.get<GetHomeOutput>(`/api/public/home`);
+}
+
 export interface GetMeOutput {
   fullName: string;
   username: string;
@@ -153,6 +194,53 @@ export interface GetMeOutput {
 /** The signed-in customer: name, booking restriction and membership discount. */
 export function getMe(): Promise<GetMeOutput> {
   return api.get<GetMeOutput>(`/api/public/me`);
+}
+
+export interface JoinGiveawayInput {
+  giveawayId: string;
+}
+export interface JoinGiveawayOutput {
+  joined: true | "__unknown__";
+}
+/** Enters the signed-in person in a giveaway that is running now. */
+export function joinGiveaway(input: JoinGiveawayInput): Promise<JoinGiveawayOutput> {
+  return api.post<JoinGiveawayOutput>(`/api/public/giveaways`, input).then((data) => _knownEnums(data, {"props":{"joined":{"enum":[true]}}}) as JoinGiveawayOutput);
+}
+
+export interface ListGiveawaysOutput {
+  giveaways: {
+    id: string;
+    title: string;
+    description: string | null;
+    requirements: string | null;
+    prize: string;
+    startDate: string;
+    endDate: string;
+    state: "active" | "upcoming" | "finished" | "__unknown__";
+    winnerUsername: string | null;
+    instagramUrl: string | null;
+    participants: number;
+    joined: boolean;
+  }[];
+}
+/** Every giveaway, newest first, with how many people joined and whether the caller did. */
+export function listGiveaways(): Promise<ListGiveawaysOutput> {
+  return api.get<ListGiveawaysOutput>(`/api/public/giveaways`).then((data) => _knownEnums(data, {"props":{"giveaways":{"items":{"props":{"state":{"enum":["active","upcoming","finished"]}}}}}}) as ListGiveawaysOutput);
+}
+
+export interface ListMembershipsOutput {
+  plans: {
+    id: string;
+    name: string;
+    price: number;
+    benefits: string[];
+    comingSoon: boolean;
+  }[];
+  activePlanId: string | null;
+}
+/** The club's plans in order, and which one the caller has. */
+export function listMemberships(): Promise<ListMembershipsOutput> {
+  return api.get<ListMembershipsOutput>(`/api/public/memberships`);
 }
 
 export interface ListMyBookingsOutput {

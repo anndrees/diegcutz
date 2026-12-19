@@ -1,18 +1,18 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, type TextInputInstance, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Action } from "@/components/dc/Action";
-import { T } from "@/components/dc/T";
-import { SegmentedControl } from "@/components/native/SegmentedControl";
-import { Input } from "@/components/ui/Input";
+import { Ground } from "@/components/dc/Ground";
+import { ChevronLeft, LogIn } from "@/components/dc/icons";
+import { Pill } from "@/components/dc/Pill";
+import { Tx } from "@/components/dc/Tx";
 import { cleanUsername, register, signInWithCredentials, useAccount, usernameProblem } from "@/lib/account";
 import { apiMessage, apiStatus } from "@/lib/api-errors";
 import { checkUsername } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { keyboardScrollProps } from "@/lib/motion";
-import { fonts, space, useThemeColors } from "@/lib/theme";
+import { alpha, fonts, useThemeColors } from "@/lib/theme";
 
 type Mode = "entrar" | "crear";
 
@@ -38,12 +38,30 @@ export default function AccessScreen() {
   // Once signed in, the person goes on with what they were doing.
   useEffect(() => {
     if (!signedIn) return;
-    if (next === "reserva") router.replace("/reservar/confirmar");
-    else if (router.canGoBack()) router.back();
+    if (router.canGoBack()) router.back();
     else router.replace("/");
   }, [signedIn, next, router]);
 
-  const field = { style: { fontFamily: fonts.body }, placeholderTextColor: colors.mutedForeground, className: "bg-card" } as const;
+  const c = colors;
+  const field = {
+    style: {
+      minHeight: 46,
+      paddingHorizontal: 18,
+      borderRadius: 23,
+      borderWidth: 1,
+      borderColor: alpha(c.foreground, 0.25),
+      backgroundColor: c.card,
+      color: c.foreground,
+      fontFamily: fonts.body,
+      fontSize: 16,
+    },
+    placeholderTextColor: c.mutedForeground,
+  } as const;
+  const label = (text: string) => (
+    <Tx font="bodyMedium" size={14} style={{ marginBottom: -4 }}>
+      {text}
+    </Tx>
+  );
 
   const checkName = async () => {
     setNameState(null);
@@ -92,138 +110,186 @@ export default function AccessScreen() {
     }
   };
 
+  const segment = <V extends string>(options: { label: string; value: V }[], value: V, onChange: (v: V) => void) => (
+    <View accessibilityRole="tablist" style={{ flexDirection: "row", padding: 5, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: alpha(c.foreground, 0.04) }}>
+      {options.map((o) => (
+        <Pressable
+          key={o.value}
+          accessibilityRole="tab"
+          aria-selected={value === o.value}
+          className="active:opacity-70"
+          style={{ flex: 1, minHeight: 44, alignItems: "center", justifyContent: "center", borderRadius: 999, backgroundColor: value === o.value ? c.primary : "transparent" }}
+          onPress={() => onChange(o.value)}
+        >
+          <Tx font="bodyMedium" size={13} color={value === o.value ? c.primaryForeground : c.mutedForeground}>
+            {o.label}
+          </Tx>
+        </Pressable>
+      ))}
+    </View>
+  );
+
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-      <ScrollView
-        className="flex-1 bg-background"
-        {...keyboardScrollProps}
-        contentContainerStyle={[
-          readable,
-          { paddingHorizontal: space.margin, paddingTop: space.inset, paddingBottom: insets.bottom + space.group, gap: space.item },
-        ]}
-      >
-        <T kind="display" accessibilityRole="header">
-          {mode === "entrar" ? "Hola de nuevo." : "Crea tu cuenta."}
-        </T>
-        <T kind="small" className="mb-stack">
-          {next === "reserva" ? "Tu reserva te espera: solo falta saber quién eres." : "La misma cuenta que en diegcutz.es."}
-        </T>
-        <SegmentedControl<Mode>
-          options={[
-            { label: "Entrar", value: "entrar" },
-            { label: "Crear cuenta", value: "crear" },
-          ]}
-          value={mode}
-          onChange={(value) => {
-            setMode(value);
-            setProblem(null);
-          }}
-        />
+      <View className="flex-1 bg-background">
+        <Ground />
+        <ScrollView
+          {...keyboardScrollProps}
+          contentContainerStyle={[readable, { paddingHorizontal: 16, paddingTop: insets.top + 8, paddingBottom: insets.bottom + 32, gap: 14 }]}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 52, paddingHorizontal: 8, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.card }}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Volver"
+              className="active:opacity-60"
+              style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
+              onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}
+            >
+              <ChevronLeft size={22} color={c.foreground} />
+            </Pressable>
+            <View>
+              <Tx font="brand" size={13} lh={1.2} ls={0.04}>
+                DIEGCUTZ
+              </Tx>
+              <Tx size={8.5} lh={1.3} ls={0.2} upper color={c.mutedForeground}>
+                Monóvar
+              </Tx>
+            </View>
+          </View>
 
-        {mode === "crear" ? (
-          <Input
-            {...field}
-            accessibilityLabel="Nombre y apellidos"
-            placeholder="Nombre y apellidos"
-            autoComplete="name"
-            textContentType="name"
-            autoCapitalize="words"
-            value={fullName}
-            onChangeText={setFullName}
-          />
-        ) : null}
-        <Input
-          {...field}
-          accessibilityLabel="Nombre de usuario"
-          placeholder="Nombre de usuario"
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete={mode === "entrar" ? "username" : "username-new"}
-          textContentType="username"
-          value={username}
-          onChangeText={(value) => {
-            setUsername(cleanUsername(value));
-            setNameState(null);
-          }}
-          onBlur={() => void checkName()}
-          returnKeyType="next"
-          onSubmitEditing={() => (mode === "entrar" ? passwordRef.current?.focus() : undefined)}
-        />
-        {mode === "crear" && username ? (
-          <T kind="small" className={nameState === "taken" || usernameProblem(username) ? "text-destructive" : ""}>
-            {usernameProblem(username) ?? (nameState === "taken" ? "Ya está en uso. Prueba con otro." : nameState === "free" ? "Disponible." : "Minúsculas, números, punto y guion bajo.")}
-          </T>
-        ) : null}
-        {mode === "crear" ? (
-          <>
-            <SegmentedControl<"phone" | "email">
-              options={[
-                { label: "Teléfono", value: "phone" },
-                { label: "Correo", value: "email" },
-              ]}
-              value={contactType}
-              onChange={(value) => {
-                setContactType(value);
-                setContact("");
-              }}
-            />
-            <Input
+          <Tx font="displayMedium" size={11.8} lh={1.2} ls={0.14} upper color={c.primary} style={{ marginTop: 12 }}>
+            Área cliente
+          </Tx>
+          <Tx accessibilityRole="header" font="display" size={30} lh={1.1} ls={-0.025} style={{ marginBottom: 12 }}>
+            Entra o crea tu cuenta.
+          </Tx>
+
+          {segment<Mode>(
+            [
+              { label: "Iniciar Sesión", value: "entrar" },
+              { label: "Registrarse", value: "crear" },
+            ],
+            mode,
+            (value) => {
+              setMode(value);
+              setProblem(null);
+            },
+          )}
+
+          <View style={{ borderRadius: 22, borderWidth: 1, borderColor: c.border, backgroundColor: c.card, padding: 24, gap: 14 }}>
+            <View>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+                <LogIn size={24} color={c.primary} />
+                <Tx font="display" size={24} lh={1.2} ls={-0.025}>
+                  {mode === "entrar" ? "Iniciar Sesión" : "Registrarse"}
+                </Tx>
+              </View>
+              <Tx size={15} color={c.mutedForeground} style={{ marginTop: 6 }}>
+                {mode === "entrar"
+                  ? next === "reserva"
+                    ? "Tu reserva te espera: solo falta saber quién eres."
+                    : "Ingresa con tu usuario y contraseña"
+                  : "Crea tu cuenta para reservar"}
+              </Tx>
+            </View>
+
+            {mode === "crear" ? (
+              <>
+                {label("Nombre y apellidos")}
+                <TextInput {...field} accessibilityLabel="Nombre y apellidos" placeholder="Tu nombre" autoComplete="name" textContentType="name" autoCapitalize="words" value={fullName} onChangeText={setFullName} />
+              </>
+            ) : null}
+            {label("Nombre de usuario")}
+            <TextInput
               {...field}
-              accessibilityLabel={contactType === "phone" ? "Teléfono" : "Correo electrónico"}
-              placeholder={contactType === "phone" ? "Teléfono" : "Correo electrónico"}
-              keyboardType={contactType === "phone" ? "phone-pad" : "email-address"}
-              autoComplete={contactType === "phone" ? "tel" : "email"}
-              textContentType={contactType === "phone" ? "telephoneNumber" : "emailAddress"}
+              accessibilityLabel="Nombre de usuario"
+              placeholder="usuario"
               autoCapitalize="none"
               autoCorrect={false}
-              value={contact}
-              onChangeText={setContact}
+              autoComplete={mode === "entrar" ? "username" : "username-new"}
+              textContentType="username"
+              value={username}
+              onChangeText={(value) => {
+                setUsername(cleanUsername(value));
+                setNameState(null);
+              }}
+              onBlur={() => void checkName()}
+              returnKeyType="next"
+              onSubmitEditing={() => (mode === "entrar" ? passwordRef.current?.focus() : undefined)}
             />
-          </>
-        ) : null}
-        <Input
-          {...field}
-          ref={passwordRef}
-          accessibilityLabel="Contraseña"
-          placeholder="Contraseña"
-          secureTextEntry
-          autoCapitalize="none"
-          autoComplete={mode === "entrar" ? "current-password" : "new-password"}
-          textContentType={mode === "entrar" ? "password" : "newPassword"}
-          value={password}
-          onChangeText={setPassword}
-          returnKeyType={mode === "entrar" ? "go" : "next"}
-          onSubmitEditing={() => (mode === "entrar" ? void submit() : undefined)}
-        />
-        {mode === "crear" ? (
-          <Input
-            {...field}
-            accessibilityLabel="Repite la contraseña"
-            placeholder="Repite la contraseña"
-            secureTextEntry
-            autoCapitalize="none"
-            autoComplete="new-password"
-            textContentType="newPassword"
-            value={repeat}
-            onChangeText={setRepeat}
-          />
-        ) : null}
+            {mode === "crear" && username ? (
+              <Tx size={13} color={nameState === "taken" || usernameProblem(username) ? c.destructive : c.mutedForeground} style={{ marginTop: -6 }}>
+                {usernameProblem(username) ?? (nameState === "taken" ? "Ya está en uso. Prueba con otro." : nameState === "free" ? "Disponible." : "Minúsculas, números, punto y guion bajo.")}
+              </Tx>
+            ) : null}
+            {mode === "crear" ? (
+              <>
+                {segment<"phone" | "email">(
+                  [
+                    { label: "Teléfono", value: "phone" },
+                    { label: "Correo", value: "email" },
+                  ],
+                  contactType,
+                  (value) => {
+                    setContactType(value);
+                    setContact("");
+                  },
+                )}
+                <TextInput
+                  {...field}
+                  accessibilityLabel={contactType === "phone" ? "Teléfono" : "Correo electrónico"}
+                  placeholder={contactType === "phone" ? "Teléfono" : "Correo electrónico"}
+                  keyboardType={contactType === "phone" ? "phone-pad" : "email-address"}
+                  autoComplete={contactType === "phone" ? "tel" : "email"}
+                  textContentType={contactType === "phone" ? "telephoneNumber" : "emailAddress"}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  value={contact}
+                  onChangeText={setContact}
+                />
+              </>
+            ) : null}
+            {label("Contraseña")}
+            <TextInput
+              {...field}
+              ref={passwordRef}
+              accessibilityLabel="Contraseña"
+              placeholder="••••••"
+              secureTextEntry
+              autoCapitalize="none"
+              autoComplete={mode === "entrar" ? "current-password" : "new-password"}
+              textContentType={mode === "entrar" ? "password" : "newPassword"}
+              value={password}
+              onChangeText={setPassword}
+              returnKeyType={mode === "entrar" ? "go" : "next"}
+              onSubmitEditing={() => (mode === "entrar" ? void submit() : undefined)}
+            />
+            {mode === "crear" ? (
+              <>
+                {label("Repite la contraseña")}
+                <TextInput {...field} accessibilityLabel="Repite la contraseña" placeholder="••••••" secureTextEntry autoCapitalize="none" autoComplete="new-password" textContentType="newPassword" value={repeat} onChangeText={setRepeat} />
+              </>
+            ) : null}
 
-        {notice ? <T accessibilityLiveRegion="polite">{notice}</T> : null}
-        {problem ? (
-          <T accessibilityLiveRegion="polite" className="text-destructive">
-            {problem}
-          </T>
-        ) : null}
-        <View className="mt-stack">
-          <Action label={mode === "entrar" ? "Entrar" : "Crear cuenta"} busy={busy} onPress={() => void submit()} />
-        </View>
-        {mode === "entrar" ? (
-          <T kind="small" className="mt-stack">
-            ¿Has olvidado la contraseña? De momento se recupera desde diegcutz.es.
-          </T>
-        ) : null}
-      </ScrollView>
+            {notice ? (
+              <Tx accessibilityLiveRegion="polite" size={14}>
+                {notice}
+              </Tx>
+            ) : null}
+            {problem ? (
+              <Tx accessibilityLiveRegion="polite" size={14} color={c.destructive}>
+                {problem}
+              </Tx>
+            ) : null}
+            <Pill label={mode === "entrar" ? "Iniciar sesión" : "Crear cuenta"} busy={busy} style={{ marginTop: 4 }} onPress={() => void submit()} />
+            {mode === "entrar" ? (
+              <Tx size={14} color={c.mutedForeground} style={{ textAlign: "center", marginTop: 8 }}>
+                ¿Has olvidado tu contraseña? De momento se recupera desde diegcutz.es.
+              </Tx>
+            ) : null}
+          </View>
+        </ScrollView>
+      </View>
     </KeyboardAvoidingView>
   );
 }

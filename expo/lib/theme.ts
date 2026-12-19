@@ -14,11 +14,23 @@ export const hairline = StyleSheet.hairlineWidth;
 // DIEGCUTZ: a barbershop poster that opens on the appointment. Paper, ink and signal red; Archivo 800 display,
 // Instrument Serif italic for the red word, DM Sans for text. One light appearance, like the website.
 export const fonts = {
-  display: "Archivo_800ExtraBold",
+  // Archivo cut at the widths the website uses: the wide 900 of the wordmark, the 800 of headings, 700 for names.
+  brand: "ArchivoDC-Brand",
+  black: "ArchivoDC-Black",
+  display: "ArchivoDC-Display",
+  displayBold: "ArchivoDC-Bold",
+  displayMedium: "ArchivoDC-Medium",
+  serif: "InstrumentSerif_400Regular",
   serifItalic: "InstrumentSerif_400Regular_Italic",
   body: "DMSans_400Regular",
+  bodyMedium: "DMSans_500Medium",
   bodyStrong: "DMSans_600SemiBold",
+  bodyBold: "DMSans_700Bold",
 } as const;
+
+/** A theme color at an opacity, as the website's `hsl(var(--ink) / .12)`. */
+export const alpha = (hex: string, opacity: number) =>
+  `${hex}${Math.round(Math.max(0, Math.min(1, opacity)) * 255).toString(16).padStart(2, "0")}`;
 
 export const palette = {
   light: {
@@ -33,7 +45,9 @@ export const palette = {
     muted: "#e0ddd7",
     mutedForeground: "#605c57",
     destructive: "#b81e1e",
-    success: "#1f9d55",
+    success: "#27a352",
+    few: "#f59e0b",
+    warning: "#e6ac05",
     destructiveForeground: "#f7f6f2",
     border: "#d1cec9",
     input: "#e0ddd7",
@@ -50,7 +64,9 @@ export const palette = {
     muted: "#e0ddd7",
     mutedForeground: "#605c57",
     destructive: "#b81e1e",
-    success: "#1f9d55",
+    success: "#27a352",
+    few: "#f59e0b",
+    warning: "#e6ac05",
     destructiveForeground: "#f7f6f2",
     border: "#d1cec9",
     input: "#e0ddd7",
