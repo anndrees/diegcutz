@@ -1,5 +1,6 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
+import { Image } from "expo-image";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -147,6 +148,7 @@ export default function AccessScreen() {
             >
               <ChevronLeft size={22} color={c.foreground} />
             </Pressable>
+            <Image source={require("../assets/icon.png")} style={{ width: 34, height: 34, borderRadius: 8 }} accessibilityIgnoresInvertColors />
             <View>
               <Tx font="brand" size={13} lh={1.2} ls={0.04}>
                 DIEGCUTZ

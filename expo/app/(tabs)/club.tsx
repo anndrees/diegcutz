@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Check, Crown, Info, MessageCircle, TriangleAlert } from "@/components/dc/icons";
 import { PageHead } from "@/components/dc/PageHead";
 import { Pill } from "@/components/dc/Pill";
+import { Screen } from "@/components/dc/Screen";
 import { Tx } from "@/components/dc/Tx";
 import { getAppLinks, listMemberships, type ListMembershipsOutput } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
@@ -49,7 +50,7 @@ export default function ClubScreen() {
     `https://wa.me/34641637576?text=${encodeURIComponent(`¡Hola! Me interesa la membresía "${plan.name}" (${plan.price}€/mes). ¿Cómo puedo adquirirla?`)}`;
 
   return (
-    <>
+    <Screen>
       <ScrollView contentContainerStyle={[readable, { paddingBottom: 32 }]}>
         <PageHead kicker="Membresías" title="Tu rutina," accent="mejor resuelta." lede="Planes flexibles para mantener tu estilo sin pensar cada vez desde cero." />
         <View style={{ paddingHorizontal: 16, paddingTop: 48, gap: 16 }}>
@@ -200,6 +201,6 @@ export default function ClubScreen() {
           </Pressable>
         </Pressable>
       </Modal>
-    </>
+    </Screen>
   );
 }

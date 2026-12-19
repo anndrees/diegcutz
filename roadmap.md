@@ -157,10 +157,12 @@
 - [x] Conexión con las cuentas de la web preparada (se activa al inicio del siguiente mensaje).
 - [x] Inicio de sesión y registro con las mismas cuentas (usuario y contraseña; teléfono o correo).
 - [x] Reserva dentro de la app: servicios, packs y extras, día y hora, cupón, playlist, confirmación y pantalla «Todo listo».
-- [x] Próxima cita en el inicio; cuenta con cierre de sesión y borrado de cuenta.
+- [x] Próxima cita y cuenta (cierre de sesión y borrado) en la pestaña Perfil.
+- [x] Rehacer la app como la versión móvil de la web: cabecera DIEGCUTZ, barra inferior de cinco secciones, inicio (historias, avisos, accesos, horario, reseñas), reserva en cuatro pasos, sorteos, club y acceso.
+- [ ] Igualar lo que aún difiere de la web móvil: fotos dentro de las letras DIEGCUTZ, mapa del estudio, historias en vídeo y con textos, asesor de estilo con IA y comparador de planes.
 - [ ] Probar con una cuenta real un inicio de sesión y una reserva (espera: el usuario; no se crean cuentas ni citas de prueba en la base real).
 - [ ] Corte gratis de fidelización, servicio gratis de membresía y cambio obligatorio de contraseña temporal en la app.
 - [ ] Recuperar contraseña y entrar con Google desde la app (Google exige además «Entrar con Apple» en iPhone).
-- [ ] Mis citas, fidelización y QR, club, sorteos, perfil, chat y avisos.
+- [ ] Mis citas, fidelización y QR, perfil completo, chat y avisos.
 - [ ] Administración en la app.
 - [ ] Pantalla de privacidad propia de la app y ficha de las tiendas (al preparar la publicación).

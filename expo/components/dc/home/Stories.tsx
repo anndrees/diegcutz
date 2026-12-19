@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { useEffect, useRef, useState } from "react";
-import { Animated, Easing, Linking, Modal, Pressable, ScrollView, View } from "react-native";
+import { Animated, Easing, Linking, Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { GetHomeOutput } from "@/lib/api.gen";
@@ -53,7 +53,7 @@ export function Stories({ groups, onBook }: { groups: Group[]; onBook: () => voi
         height: RING,
         borderRadius: RING / 2,
         padding: 2.5,
-        backgroundColor: isSeen ? alpha(c.foreground, 0.2) : undefined,
+        backgroundColor: isSeen ? alpha(c.foreground, 0.2) : c.primary,
         experimental_backgroundImage: isSeen ? undefined : `linear-gradient(135deg, ${c.primary}, ${c.foreground}, ${c.primary})`,
       }}
     >
@@ -101,7 +101,7 @@ export function Stories({ groups, onBook }: { groups: Group[]; onBook: () => voi
               setAt({ g: gi, i: 0 });
             }}
           >
-            {ring(g.key, <Image source={g.items[0]?.url} style={{ width: "100%", height: "100%" }} contentFit="cover" />, seen.includes(g.key))}
+            {ring(g.key, <Image source={g.items[0]?.url} style={StyleSheet.absoluteFill} contentFit="cover" />, seen.includes(g.key))}
             <Tx font="bodyStrong" size={10.5} lh={1.3} numberOfLines={1} style={{ maxWidth: 74 }}>
               {g.name}
             </Tx>

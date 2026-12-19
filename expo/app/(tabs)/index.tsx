@@ -8,6 +8,7 @@ import { Stories } from "@/components/dc/home/Stories";
 import { Ticker } from "@/components/dc/home/Ticker";
 import { ArrowUpRight, ChevronDown, Crown, Gift, MapPin, Scissors } from "@/components/dc/icons";
 import { Pill } from "@/components/dc/Pill";
+import { Screen } from "@/components/dc/Screen";
 import { Tx } from "@/components/dc/Tx";
 import { useAccount } from "@/lib/account";
 import { getAppLinks, type GetAppLinksOutput } from "@/lib/api.gen";
@@ -95,6 +96,7 @@ export default function HomeScreen() {
   const column = Math.min(width, READABLE_WIDTH);
 
   return (
+    <Screen>
     <ScrollView
       contentContainerStyle={[readable, { paddingBottom: 24 }]}
       refreshControl={<RefreshControl refreshing={false} onRefresh={loadHome} tintColor={c.primary} />}
@@ -116,7 +118,7 @@ export default function HomeScreen() {
       <Stories groups={home?.stories ?? []} onBook={() => go("/reservar")} />
 
       <View style={{ margin: 16, borderRadius: 28.8, backgroundColor: c.foreground, paddingTop: 30, paddingHorizontal: 16, paddingBottom: 18, overflow: "hidden" }}>
-        <Tx accessibilityLabel="DIEGCUTZ" font="brand" size={(column - 64) * 0.168} lh={1.2} ls={-0.02} color={c.background} numberOfLines={1} style={{ textAlign: "center" }}>
+        <Tx accessibilityLabel="DIEGCUTZ" font="brand" size={(column - 64) / 6.7} lh={1.2} ls={-0.02} color={c.background} numberOfLines={1} style={{ textAlign: "center" }}>
           DIEGCUTZ
         </Tx>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 13, marginTop: 22 }}>
@@ -300,5 +302,6 @@ export default function HomeScreen() {
         </Tx>
       </View>
     </ScrollView>
+    </Screen>
   );
 }

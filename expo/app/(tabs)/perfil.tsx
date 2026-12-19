@@ -6,6 +6,7 @@ import { Pressable, ScrollView, View } from "react-native";
 import { ArrowUpRight, CalendarDays, Crown, LogIn, LogOut, Trash2 } from "@/components/dc/icons";
 import { PageHead } from "@/components/dc/PageHead";
 import { Pill } from "@/components/dc/Pill";
+import { Screen } from "@/components/dc/Screen";
 import { Tx } from "@/components/dc/Tx";
 import { signOut, useAccount } from "@/lib/account";
 import { deleteMyAccount, getAppLinks, listMyBookings, type GetAppLinksOutput, type ListMyBookingsOutput } from "@/lib/api.gen";
@@ -39,12 +40,14 @@ export default function ProfileScreen() {
 
   if (ready && !signedIn) {
     return (
+      <Screen>
       <ScrollView contentContainerStyle={[readable, { paddingBottom: 32 }]}>
         <PageHead kicker="Área cliente" title="Entra o crea" accent="tu cuenta." lede="Tus citas, tu club y tus sorteos, con la misma cuenta que en diegcutz.es." />
         <View style={{ padding: 16, paddingTop: 32 }}>
           <Pill label="Iniciar sesión / Registrarse" height={52} icon={<LogIn size={18} color={c.primaryForeground} />} onPress={() => router.push("/acceso")} />
         </View>
       </ScrollView>
+      </Screen>
     );
   }
 
@@ -63,6 +66,7 @@ export default function ProfileScreen() {
   };
 
   return (
+    <Screen>
     <ScrollView contentContainerStyle={[readable, { paddingBottom: 32 }]}>
       <PageHead kicker="Área cliente" title={me?.fullName.trim().split(/\s+/)[0] ?? "Tu perfil"} accent={me ? `@${me.username}` : " "} />
       <View style={{ paddingHorizontal: 16, paddingTop: 24, gap: 16 }}>
@@ -181,5 +185,6 @@ export default function ProfileScreen() {
         ) : null}
       </View>
     </ScrollView>
+    </Screen>
   );
 }

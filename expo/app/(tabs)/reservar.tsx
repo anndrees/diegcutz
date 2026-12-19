@@ -7,6 +7,7 @@ import { DayPicker, TimePicker } from "@/components/dc/booking/pickers";
 import { ConfirmStep, selectionLines, ServicesStep } from "@/components/dc/booking/steps";
 import { Check, ChevronDown, ChevronLeft, ChevronRight } from "@/components/dc/icons";
 import { Pill } from "@/components/dc/Pill";
+import { Screen } from "@/components/dc/Screen";
 import { Tx } from "@/components/dc/Tx";
 import { useToast } from "@/components/ui/Toast";
 import { useAccount } from "@/lib/account";
@@ -145,6 +146,7 @@ export default function BookingScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Screen>
       <ScrollView
         ref={scroll}
         {...keyboardScrollProps}
@@ -350,6 +352,7 @@ export default function BookingScreen() {
           </View>
         </View>
       ) : null}
+  </Screen>
     </KeyboardAvoidingView>
   );
 }

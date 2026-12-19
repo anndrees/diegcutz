@@ -6,6 +6,7 @@ import { Calendar, CircleCheck, Clock, Gift, Trophy, Users } from "@/components/
 import { Instagram } from "@/components/dc/icons";
 import { PageHead } from "@/components/dc/PageHead";
 import { Pill } from "@/components/dc/Pill";
+import { Screen } from "@/components/dc/Screen";
 import { Tx } from "@/components/dc/Tx";
 import { useToast } from "@/components/ui/Toast";
 import { useAccount } from "@/lib/account";
@@ -61,6 +62,7 @@ export default function GiveawaysScreen() {
   const sorted = list ? [...list.filter((g) => g.state !== "finished"), ...list.filter((g) => g.state === "finished")] : [];
 
   return (
+    <Screen>
     <FlatList
       data={sorted}
       keyExtractor={(g) => g.id}
@@ -194,5 +196,6 @@ export default function GiveawaysScreen() {
         )
       }
     />
+    </Screen>
   );
 }
