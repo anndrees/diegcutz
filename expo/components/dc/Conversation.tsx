@@ -137,6 +137,7 @@ export function Conversation({
               placeholder="Escribe un mensaje…"
               placeholderTextColor={c.mutedForeground}
               multiline
+              rows={1}
               maxLength={1000}
               value={text}
               onChangeText={setText}
