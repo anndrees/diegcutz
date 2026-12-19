@@ -1497,6 +1497,45 @@ export type Database = {
         }[]
       }
       member_ranking: { Args: Record<PropertyKey, never>; Returns: Json }
+      public_giveaways: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          description: string
+          end_date: string
+          has_winner: boolean
+          id: string
+          instagram_url: string
+          is_finished: boolean
+          joined: boolean
+          participants: number
+          prize: string
+          requirements: string
+          start_date: string
+          title: string
+          winner_username: string
+        }[]
+      }
+      public_review: {
+        Args: { p_review_id: string }
+        Returns: {
+          comment: string
+          id: string
+          rating: number
+          username: string
+        }[]
+      }
+      public_reviews: {
+        Args: { p_commented?: boolean; p_limit?: number; p_newest?: boolean }
+        Returns: {
+          comment: string
+          created_at: string
+          id: string
+          rating: number
+          services: string[]
+          total: number
+          username: string
+        }[]
+      }
       redeem_free_cut: { Args: Record<PropertyKey, never>; Returns: boolean }
       request_password_reset: {
         Args: { p_identifier: string }

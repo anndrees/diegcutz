@@ -125,10 +125,10 @@ const TvMode = () => {
       supabase.rpc("tv_snapshot", { p_today: today }),
       supabase.from("services").select("id, name, price, service_type"),
       supabase.from("memberships").select("id, name, emoji, price, description").eq("is_active", true).eq("is_coming_soon", false).order("sort_order"),
-      supabase.from("giveaways").select("id, title, prize, end_date").eq("is_finished", false).order("end_date"),
+      supabase.rpc("public_giveaways"),
       supabase.from("business_hours").select("*").order("day_of_week"),
       supabase.from("app_settings").select("value").eq("key", "tv_settings").maybeSingle(),
-      supabase.from("ratings").select("id, rating, comment, created_at").order("created_at", { ascending: false }).limit(10),
+      supabase.rpc("public_reviews", { p_limit: 10, p_newest: true }),
       supabase.from("special_hours").select("id, date, is_closed, time_ranges, note").gte("date", today).order("date").limit(6),
     ]);
     const tv = (snap.data || {}) as any;
@@ -144,7 +144,7 @@ const TvMode = () => {
     setServices(allSvc.filter((x: Service) => x.service_type === "service"));
     setPacks(allSvc.filter((x: Service) => x.service_type === "pack"));
     setMemberships((m.data as any) || []);
-    setGiveaways((g.data as any) || []);
+    setGiveaways((g.data ?? []).filter((x) => !x.is_finished).sort((a, b) => a.end_date.localeCompare(b.end_date)));
     setHours((h.data as any) || []);
     if (settings.data?.value) {
       const v = settings.data.value as any as TvSettings;

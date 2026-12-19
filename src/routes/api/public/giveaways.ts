@@ -3,8 +3,8 @@ import { z } from "zod/v4";
 
 import { apiError, apiGet, apiHandlers, apiPost } from "@/lib/api-route";
 
-const isOpen = (g: { is_finished: boolean | null; winner_id: string | null; start_date: string; end_date: string }, now: number) =>
-  !g.is_finished && !g.winner_id && new Date(g.start_date).getTime() <= now && new Date(g.end_date).getTime() >= now;
+const isOpen = (g: { is_finished: boolean | null; has_winner: boolean | null; start_date: string; end_date: string }, now: number) =>
+  !g.is_finished && !g.has_winner && new Date(g.start_date).getTime() <= now && new Date(g.end_date).getTime() >= now;
 
 export const Route = createFileRoute("/api/public/giveaways")({
   server: {
@@ -32,22 +32,13 @@ export const Route = createFileRoute("/api/public/giveaways")({
           ),
         }),
         handler: async ({ supabase, userId }) => {
-          const { data } = await supabase.from("giveaways").select("*").order("start_date", { ascending: false });
+          // The table itself is private: this reads the public columns, the count and the caller's own entry.
+          const { data, error } = await supabase.rpc("public_giveaways");
+          if (error) throw error;
           const rows = data ?? [];
           const now = Date.now();
-          const [counts, mine] = await Promise.all([
-            Promise.all(
-              rows.map((g) =>
-                supabase.from("giveaway_participants").select("id", { count: "exact", head: true }).eq("giveaway_id", g.id),
-              ),
-            ),
-            userId
-              ? supabase.from("giveaway_participants").select("giveaway_id").eq("user_id", userId)
-              : Promise.resolve({ data: [] as { giveaway_id: string }[] }),
-          ]);
-          const joined = new Set((mine.data ?? []).map((p) => p.giveaway_id));
           return {
-            giveaways: rows.map((g, i) => ({
+            giveaways: rows.map((g) => ({
               id: g.id,
               title: g.title,
               description: g.description,
@@ -55,11 +46,11 @@ export const Route = createFileRoute("/api/public/giveaways")({
               prize: g.prize,
               startDate: g.start_date,
               endDate: g.end_date,
-              state: isOpen(g, now) ? ("active" as const) : !g.is_finished && !g.winner_id && new Date(g.start_date).getTime() > now ? ("upcoming" as const) : ("finished" as const),
+              state: isOpen(g, now) ? ("active" as const) : !g.is_finished && !g.has_winner && new Date(g.start_date).getTime() > now ? ("upcoming" as const) : ("finished" as const),
               winnerUsername: g.winner_username,
               instagramUrl: g.instagram_url,
-              participants: counts[i]?.count ?? 0,
-              joined: joined.has(g.id),
+              participants: Number(g.participants) || 0,
+              joined: !!userId && g.joined,
             })),
           };
         },
@@ -70,7 +61,8 @@ export const Route = createFileRoute("/api/public/giveaways")({
         input: z.object({ giveawayId: z.uuid() }),
         output: z.object({ joined: z.literal(true) }),
         handler: async ({ supabase, userId, input }) => {
-          const { data: g } = await supabase.from("giveaways").select("is_finished,winner_id,start_date,end_date").eq("id", input.giveawayId).maybeSingle();
+          const { data: all } = await supabase.rpc("public_giveaways");
+          const g = (all ?? []).find((row) => row.id === input.giveawayId);
           if (!g || !isOpen(g, Date.now())) throw apiError(400, "Este sorteo no está abierto.");
           const { error } = await supabase.from("giveaway_participants").insert({ giveaway_id: input.giveawayId, user_id: userId });
           // Already in: the same answer as joining.

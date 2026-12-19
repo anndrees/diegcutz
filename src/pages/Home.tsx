@@ -147,13 +147,14 @@ export default function Home() {
     Promise.all([
       supabase.from("business_hours").select("*").order("day_of_week"),
       supabase.from("special_hours").select("*").gte("date", today.toISOString().split("T")[0]).lte("date", later.toISOString().split("T")[0]).order("date"),
-      supabase.from("giveaways").select("id,title,prize,end_date").eq("is_finished", false).lte("start_date", now).gte("end_date", now).order("end_date").limit(1).maybeSingle(),
+      supabase.rpc("public_giveaways"),
       supabase.from("marquee_items").select("id,text,color").eq("is_active", true).order("sort_order"),
       supabase.from("app_settings").select("key,value").in("key", ["home_hero_image_url", "home_hero_slides", "instagram_feed_enabled"]),
     ]).then(([hours, specials, gw, mq, settings]) => {
       if (hours.data) setBusinessHours(hours.data.map(d => ({ ...d, time_ranges: Array.isArray(d.time_ranges) ? d.time_ranges as TimeRange[] : [] })));
       if (specials.data) setSpecialHours(specials.data.map(d => ({ ...d, time_ranges: Array.isArray(d.time_ranges) ? d.time_ranges as TimeRange[] : [] })));
-      if (gw.data) setGiveaway(gw.data as Giveaway);
+      const running = (gw.data ?? []).filter(g => !g.is_finished && new Date(g.start_date).getTime() <= Date.now() && new Date(g.end_date).getTime() >= Date.now()).sort((a, b) => a.end_date.localeCompare(b.end_date))[0];
+      if (running) setGiveaway({ id: running.id, title: running.title, prize: running.prize, end_date: running.end_date });
       setMarquee((mq.data as MarqueeItem[] | null) || []);
       settings.data?.forEach(s => {
         if (s.key === "home_hero_image_url" && typeof s.value === "string") setHeroImage(s.value);

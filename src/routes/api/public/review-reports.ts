@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
 import { apiError, apiHandlers, apiPost } from "@/lib/api-route";
-import { loadReviewAuthors } from "@/lib/review-authors.server";
 
 export const Route = createFileRoute("/api/public/review-reports")({
   server: {
@@ -13,15 +12,12 @@ export const Route = createFileRoute("/api/public/review-reports")({
         input: z.object({ reviewId: z.uuid() }),
         output: z.object({ reported: z.literal(true) }),
         handler: async ({ input, supabase, userId }) => {
-          const { data: review, error: reviewError } = await supabase
-            .from("ratings")
-            .select("id, rating, comment")
-            .eq("id", input.reviewId)
-            .maybeSingle();
+          // Other people's reviews are private rows: this returns only what the public review shows.
+          const { data: found, error: reviewError } = await supabase.rpc("public_review", { p_review_id: input.reviewId });
           if (reviewError) throw reviewError;
+          const review = found?.[0];
           if (!review) throw apiError(404, "Reseña no encontrada");
-          const authors = await loadReviewAuthors(supabase, [review.id]);
-          const author = authors.get(review.id) ?? "cliente";
+          const author = review.username ?? "cliente";
           let { data: conversation } = await supabase.from("chat_conversations").select("id").eq("user_id", userId).order("created_at").limit(1).maybeSingle();
           if (!conversation) {
             const created = await supabase.from("chat_conversations").insert({ user_id: userId }).select("id").single();

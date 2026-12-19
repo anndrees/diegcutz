@@ -141,24 +141,16 @@ export const LiveTestimonials = () => {
   }, []);
 
   const loadRatings = async () => {
-    const { data, error } = await supabase
-      .from("ratings")
-      .select(`
-        id,
-        rating,
-        comment,
-        created_at,
-        profile:profiles(username, full_name)
-      `)
-      .not("comment", "is", null)
-      .order("created_at", { ascending: false })
-      .limit(30);
+    const { data, error } = await supabase.rpc("public_reviews", { p_limit: 30, p_newest: true, p_commented: true });
 
     if (!error && data) {
-      const formattedRatings = data.map(r => ({
-        ...r,
-        profile: Array.isArray(r.profile) ? r.profile[0] : r.profile,
-      })) as Rating[];
+      const formattedRatings: Rating[] = data.map(r => ({
+        id: r.id,
+        rating: r.rating,
+        comment: r.comment,
+        created_at: r.created_at,
+        profile: r.username ? { username: r.username, full_name: r.username } : null,
+      }));
       setRatings(formattedRatings);
     }
   };

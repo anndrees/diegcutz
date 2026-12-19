@@ -40,36 +40,12 @@ const Giveaways = () => {
   }, [user]);
 
   const loadGiveaways = async () => {
-    const { data } = await supabase
-      .from("giveaways")
-      .select("*")
-      .order("start_date", { ascending: false });
+    const { data } = await supabase.rpc("public_giveaways");
 
     if (data) {
-      setGiveaways(data as Giveaway[]);
-
-      // Load participant counts
-      const counts: Record<string, number> = {};
-      for (const g of data) {
-        const { count } = await supabase
-          .from("giveaway_participants")
-          .select("*", { count: "exact", head: true })
-          .eq("giveaway_id", g.id);
-        counts[g.id] = count || 0;
-      }
-      setParticipantCounts(counts);
-    }
-
-    // Load user participations
-    if (user) {
-      const { data: participations } = await supabase
-        .from("giveaway_participants")
-        .select("giveaway_id")
-        .eq("user_id", user.id);
-
-      if (participations) {
-        setUserParticipations(participations.map(p => p.giveaway_id));
-      }
+      setGiveaways(data.map(g => ({ ...g, winner_id: g.has_winner ? g.id : null, winner_name: null })));
+      setParticipantCounts(Object.fromEntries(data.map(g => [g.id, Number(g.participants) || 0])));
+      setUserParticipations(data.filter(g => g.joined).map(g => g.id));
     }
 
     setLoading(false);

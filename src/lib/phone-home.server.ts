@@ -4,7 +4,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { shopNow } from "@/lib/booking-rules";
 import { openingWeek, type HoursRow, type SpecialRow } from "@/lib/opening-week";
-import { loadReviewAuthors } from "@/lib/review-authors.server";
 
 type Client = SupabaseClient<Database>;
 type Loose = { from: (table: string) => any };
@@ -15,29 +14,15 @@ const ranges = (value: unknown) => (Array.isArray(value) ? (value as { start: st
 
 export async function loadHome(supabase: Client) {
   const now = shopNow();
-  const nowIso = new Date().toISOString();
   const loose = supabase as unknown as Loose;
   const [hours, specials, giveaway, marquee, settings, stories, ratings] = await Promise.all([
     supabase.from("business_hours").select("day_of_week,is_closed,is_24h,time_ranges").order("day_of_week"),
     supabase.from("special_hours").select("date,is_closed,time_ranges").gte("date", now.date).order("date").limit(40),
-    supabase
-      .from("giveaways")
-      .select("title,prize")
-      .eq("is_finished", false)
-      .lte("start_date", nowIso)
-      .gte("end_date", nowIso)
-      .order("end_date")
-      .limit(1)
-      .maybeSingle(),
+    supabase.rpc("public_giveaways"),
     supabase.from("marquee_items").select("id,text").eq("is_active", true).order("sort_order"),
     supabase.from("app_settings").select("key,value").in("key", ["home_hero_slides", "instagram_feed_enabled"]),
     loose.from("home_stories").select("*").order("created_at", { ascending: true }),
-    supabase
-      .from("ratings")
-      .select("id, rating, comment, created_at")
-      .order("rating", { ascending: false })
-      .order("created_at", { ascending: false })
-      .limit(30),
+    supabase.rpc("public_reviews", { p_limit: 30 }),
   ]);
 
   let igEnabled = true;
@@ -62,18 +47,19 @@ export async function loadHome(supabase: Client) {
     .filter((s) => s.url);
 
   if (ratings.error) throw ratings.error;
-  const authors = await loadReviewAuthors(supabase, (ratings.data ?? []).map((r) => r.id));
+  const running = (giveaway.data ?? [])
+    .filter((g) => !g.is_finished && new Date(g.start_date).getTime() <= Date.now() && new Date(g.end_date).getTime() >= Date.now())
+    .sort((a, b) => a.end_date.localeCompare(b.end_date))[0];
   const list = (ratings.data ?? []).map((r) => {
     return {
       id: String(r.id),
       rating: Number(r.rating) || 0,
       comment: r.comment?.trim() || null,
-      username: authors.get(r.id) ?? null,
+      username: r.username ?? null,
       date: String(r.created_at).slice(0, 10),
     };
   });
-  const { count } = await supabase.from("ratings").select("id", { count: "exact", head: true });
-  const total = count ?? list.length;
+  const total = Number(ratings.data?.[0]?.total) || list.length;
 
   return {
     igEnabled,
@@ -82,7 +68,7 @@ export async function loadHome(supabase: Client) {
       { key: "novedades", name: "Novedades", items: news },
     ].filter((g) => g.items.length > 0),
     marquee: (marquee.data ?? []).map((m) => m.text).filter(Boolean),
-    giveaway: giveaway.data ? { title: giveaway.data.title, prize: giveaway.data.prize } : null,
+    giveaway: running ? { title: running.title, prize: running.prize } : null,
     week: openingWeek(
       (hours.data ?? []).map<HoursRow>((h) => ({ dow: h.day_of_week, closed: h.is_closed, allDay: !!h.is_24h, ranges: ranges(h.time_ranges) })),
       (specials.data ?? []).map<SpecialRow>((s) => ({ date: s.date, closed: s.is_closed, ranges: ranges(s.time_ranges) })),
