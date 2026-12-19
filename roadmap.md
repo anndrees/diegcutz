@@ -2,7 +2,8 @@
 
 ## Revisión final y publicación autorizada
 - [x] Corregir reubicación de citas durante cierre y autores públicos de reseñas, sin abrir los perfiles privados; 26 pruebas pasan y ocultación comprobada en vista rápida con reseñas reales.
-- [ ] Publicar la web con autorización de Andrés y comprobar la versión pública.
+- [x] Solicitar publicación de la web con autorización de Andrés; despliegue programado para diegcutz.es.
+- [ ] Comprobar la versión pública cuando termine el despliegue (espera: publicación en curso).
 
 ## Rediseño del aviso de cierre temporal
 - [x] Renovar aviso con composición editorial a pantalla completa, logo y acción para seguir viendo la web
@@ -170,7 +171,7 @@
 - [x] Para las tiendas: política de privacidad dentro de la app y en la web, denuncia y ocultación de reseñas, borrado de cuenta con su conversación, ficha de App Store y Google Play, icono adaptable de Android.
 - [ ] Probar con una cuenta real: acceso, reserva, cancelación, chat y panel de administración (espera: el usuario; la sesión de prueba no está disponible con este Supabase y no se crean datos falsos en la base real).
 - [ ] Probar en un iPhone y un Android: la cámara del escáner, los vídeos de las historias y los recordatorios solo existen en el teléfono (espera: instalación por el usuario).
-- [ ] Publicar la web antes de subir la app a las tiendas: la app instalada usa la versión publicada (autorizado por Andrés, en curso).
+- [x] Solicitar publicación de la web antes de subir la app a las tiendas, autorizado por Andrés; despliegue programado, finalización pendiente de comprobar.
 - [ ] Fotos dentro de las letras DIEGCUTZ del inicio (requiere comprobarlo en un teléfono real).
 - [ ] Avisos enviados desde la barbería al teléfono (mensajes del chat, sorteos, promociones); hoy solo hay recordatorios de cita locales.
 - [ ] Entrar con Google en la app: App Store exige ofrecer también «Entrar con Apple», que no se puede montar con este Supabase.
