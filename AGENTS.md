@@ -47,3 +47,6 @@
 - Customer changes to an appointment (48-hour notice, free-cut pricing) are decided in src/lib/booking-rules.ts on the server and covered by tests; the phone only reflects the answer.
 - Optional native modules (camera, video) load through a guard in expo/lib with a .web.ts sibling, so builds installed before the module was added keep launching.
 - Phone reminders are local notifications derived from the shared upcoming-appointments store (expo/lib/bookings.ts); screens refresh that store instead of keeping their own copy.
+- A customer's phone or email changes only through src/lib/contact-change.server.ts, which moves the sign-in and the profile together; sign-in resolves the contact from the profile, so changing one alone locks the account out.
+- The phone app's notices are an inbox read through the my_notifications database function, and send-push-notification accepts only the service key, an admin, or a customer notifying themself; remote push to installed apps needs a Firebase connection first.
+- Phone management screens share expo/components/dc/admin.tsx (loading, rows, switches, in-place delete confirmation); club periods, draws and month figures are pure modules in src/lib (membership-rules.ts, shop-stats.ts) with tests.

@@ -91,6 +91,7 @@ export function MemberCard({ membership, onAnswered }: { membership: Membership;
                 accessibilityRole="radio"
                 accessibilityLabel={`${value} de 5`}
                 accessibilityState={{ checked: rating === value }}
+                aria-checked={rating === value}
                 className="active:opacity-60"
                 style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
                 onPress={() => {

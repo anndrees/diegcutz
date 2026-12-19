@@ -112,6 +112,7 @@ export function Toggle({ label, detail, value, onChange, disabled }: { label: st
       accessibilityRole="switch"
       accessibilityLabel={label}
       accessibilityState={{ checked: value, disabled: !!disabled }}
+      aria-checked={value}
       disabled={disabled}
       className="active:opacity-70"
       style={{ minHeight: 48, flexDirection: "row", alignItems: "center", gap: 12, opacity: disabled ? 0.5 : 1 }}
@@ -130,7 +131,7 @@ export function Toggle({ label, detail, value, onChange, disabled }: { label: st
           </Tx>
         ) : null}
       </View>
-      <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <Switch value={value} disabled={disabled} trackColor={{ false: alpha(c.foreground, 0.2), true: c.primary }} thumbColor={c.card} ios_backgroundColor={alpha(c.foreground, 0.2)} />
       </View>
     </Pressable>
@@ -154,6 +155,7 @@ export function Choices<T extends string>({ label, options, value, onChange }: {
               accessibilityRole="radio"
               accessibilityLabel={option.label}
               accessibilityState={{ checked: on }}
+              aria-checked={on}
               className="active:opacity-70"
               style={{ minHeight: 44, minWidth: 44, paddingHorizontal: 16, borderRadius: 22, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: on ? c.foreground : alpha(c.foreground, 0.2), backgroundColor: on ? c.foreground : c.card }}
               onPress={() => {

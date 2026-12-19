@@ -1,6 +1,7 @@
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 
+import { Choices } from "@/components/dc/admin";
 import { Field } from "@/components/dc/Field";
 import { Pill } from "@/components/dc/Pill";
 import { Panel, Sub } from "@/components/dc/Sub";
@@ -8,7 +9,7 @@ import { Tx } from "@/components/dc/Tx";
 import { useToast } from "@/components/ui/Toast";
 import { changePassword, cleanUsername, refreshMe, signOut, useAccount, usernameProblem } from "@/lib/account";
 import { apiMessage, apiStatus } from "@/lib/api-errors";
-import { checkUsername, finishPasswordChange, updateProfile } from "@/lib/api.gen";
+import { checkUsername, finishPasswordChange, getProfile, updateProfile } from "@/lib/api.gen";
 import { success } from "@/lib/haptics";
 import { useThemeColors } from "@/lib/theme";
 
@@ -31,6 +32,9 @@ export default function AccountScreen() {
   const [fullName, setFullName] = useState("");
   const [username, setUsername] = useState("");
   const [nameState, setNameState] = useState<"free" | "taken" | null>(null);
+  const [method, setMethod] = useState<"phone" | "email">("phone");
+  const [contact, setContact] = useState("");
+  const [saved, setSaved] = useState<{ method: string; value: string } | null>(null);
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [repeat, setRepeat] = useState("");
@@ -43,6 +47,19 @@ export default function AccountScreen() {
     setUsername(me.username);
   }, [me]);
 
+  // The phone or email the shop reaches the customer on is edited with the name, as on the website.
+  useEffect(() => {
+    if (mode !== "perfil" || !signedIn) return;
+    getProfile().then(
+      (profile) => {
+        setSaved({ method: profile.contactMethod, value: profile.contactValue });
+        setMethod(profile.contactMethod === "email" ? "email" : "phone");
+        setContact(profile.contactValue);
+      },
+      () => {},
+    );
+  }, [mode, signedIn]);
+
   if (ready && !signedIn) return <Redirect href="/acceso" />;
 
   const done = (message: string) => {
@@ -52,11 +69,14 @@ export default function AccountScreen() {
     else router.replace("/");
   };
 
+  const contactChanged = !!saved && (contact.trim() !== saved.value || method !== (saved.method === "email" ? "email" : "phone"));
   const save = async () => {
     setProblem(null);
     const invalid =
       mode === "perfil"
-        ? !fullName.trim() && "Escribe tu nombre."
+        ? (!fullName.trim() && "Escribe tu nombre.") ||
+          (contactChanged && method === "phone" && !/^\+?[\d\s]{9,17}$/.test(contact.trim()) && "Escribe un teléfono válido.") ||
+          (contactChanged && method === "email" && !/^\S+@\S+\.\S+$/.test(contact.trim()) && "Escribe un correo válido.")
         : mode === "usuario"
           ? usernameProblem(username) || (nameState === "taken" && "Ese nombre de usuario ya está en uso.")
           : (mode === "clave" && !current && "Escribe tu contraseña actual.") ||
@@ -66,7 +86,7 @@ export default function AccountScreen() {
     setBusy(true);
     try {
       if (mode === "perfil") {
-        await updateProfile({ fullName: fullName.trim() });
+        await updateProfile({ fullName: fullName.trim(), ...(contactChanged ? { contact: { method, value: contact.trim() } } : {}) });
         await refreshMe();
         done("Perfil actualizado correctamente.");
       } else if (mode === "usuario") {
@@ -84,7 +104,7 @@ export default function AccountScreen() {
     } catch (error) {
       const status = apiStatus(error);
       if (mode === "clave" && (status === 401 || status === 403)) setProblem("La contraseña actual es incorrecta.");
-      else if (status === 409 && apiMessage(error)) setProblem(apiMessage(error));
+      else if ((status === 409 || status === 400) && apiMessage(error)) setProblem(apiMessage(error));
       else setProblem(mode === "perfil" ? "No se pudo actualizar el perfil." : mode === "usuario" ? "No se pudo cambiar el nombre de usuario." : "No se pudo cambiar la contraseña.");
     } finally {
       setBusy(false);
@@ -101,7 +121,36 @@ export default function AccountScreen() {
           </Tx>
         ) : null}
         {mode === "perfil" ? (
-          <Field label="Nombre completo" autoComplete="name" textContentType="name" autoCapitalize="words" value={fullName} onChangeText={setFullName} />
+          <>
+            <Field label="Nombre completo" autoComplete="name" textContentType="name" autoCapitalize="words" value={fullName} onChangeText={setFullName} />
+            {saved ? (
+              <>
+                <Choices
+                  label="Método de contacto"
+                  options={[
+                    { value: "phone", label: "Teléfono" },
+                    { value: "email", label: "Email" },
+                  ]}
+                  value={method}
+                  onChange={(next) => {
+                    setMethod(next);
+                    setContact(next === (saved.method === "email" ? "email" : "phone") ? saved.value : "");
+                  }}
+                />
+                <Field
+                  label={method === "email" ? "Email" : "Teléfono"}
+                  keyboardType={method === "email" ? "email-address" : "phone-pad"}
+                  autoComplete={method === "email" ? "email" : "tel"}
+                  textContentType={method === "email" ? "emailAddress" : "telephoneNumber"}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  value={contact}
+                  onChangeText={setContact}
+                  hint={contactChanged ? "Con este dato entrarás también en tu cuenta." : null}
+                />
+              </>
+            ) : null}
+          </>
         ) : mode === "usuario" ? (
           <Field
             label="Nuevo nombre de usuario"

@@ -5,6 +5,7 @@ import { Linking, Pressable, RefreshControl, ScrollView, useWindowDimensions, Vi
 
 import { ReviewsShowcase } from "@/components/dc/home/Reviews";
 import { StudioMap } from "@/components/dc/home/StudioMap";
+import { LetterPhotos } from "@/components/dc/home/LetterPhotos";
 import { Stories } from "@/components/dc/home/Stories";
 import { Ticker } from "@/components/dc/home/Ticker";
 import { ArrowUpRight, ChevronDown, Crown, Gift, MapPin, Scissors } from "@/components/dc/icons";
@@ -119,9 +120,11 @@ export default function HomeScreen() {
       <Stories groups={home?.stories ?? []} onBook={() => go("/reservar")} />
 
       <View style={{ margin: 16, borderRadius: 28.8, backgroundColor: c.foreground, paddingTop: 30, paddingHorizontal: 16, paddingBottom: 18, overflow: "hidden" }}>
-        <Tx accessibilityLabel="DIEGCUTZ" font="brand" size={(column - 64) / 6.7} lh={1.2} ls={-0.02} color={c.background} numberOfLines={1} style={{ textAlign: "center" }}>
-          DIEGCUTZ
-        </Tx>
+        <LetterPhotos
+          width={column - 64}
+          color={c.background}
+          images={(home?.stories ?? []).flatMap((group) => group.items.filter((item) => !item.video).map((item) => item.url)).slice(0, 8)}
+        />
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 13, marginTop: 22 }}>
           <Tx size={13.6} lh={1.35} color={alpha(c.background, 0.75)} style={{ flex: 1 }}>
             Barbería urbana en Monóvar. Precisión sin prisas.

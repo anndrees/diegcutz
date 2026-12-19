@@ -3,7 +3,7 @@
 ## Revisión final y publicación autorizada
 - [x] Corregir reubicación de citas durante cierre y autores públicos de reseñas, sin abrir los perfiles privados; 26 pruebas pasan y ocultación comprobada en vista rápida con reseñas reales.
 - [x] Solicitar publicación de la web con autorización de Andrés; despliegue programado para diegcutz.es.
-- [ ] Comprobar la versión pública cuando termine el despliegue (espera: publicación en curso).
+- [x] Versión pública comprobada: diegcutz.es sirve la versión nueva (páginas y operaciones de la app responden).
 
 ## Rediseño del aviso de cierre temporal
 - [x] Renovar aviso con composición editorial a pantalla completa, logo y acción para seguir viendo la web
@@ -14,7 +14,7 @@
 - [x] Sustituir el antiguo /sw.js por limpieza de sus cachés y retirar el guardado de la web
 - [x] Mantener instalación y separar notificaciones del guardado de páginas; no modificar datos ni preferencias
 - [x] Verificar copia antigua blanca y recuperación en navegador, carga/recarga real, manifest y worker de avisos; 12 pruebas pasan
-- [ ] Publicar y comprobar actualización de clientes en diegcutz.es; pendiente de autorización para publicar
+- [x] Publicado; diegcutz.es sirve el /sw.js de limpieza. Actualización en teléfonos de clientes no observada directamente.
 - [ ] Probar entrega de avisos con cuenta real tras reactivarlos; Supabase externo no facilita sesión de prueba
 
 ## Acceso admin con sesión habitual
@@ -142,8 +142,8 @@
 - [x] Funciones de contraseña, borrado, fusión, QR y avisos masivos solo para admin verificado (borrado: también el propio usuario)
 - [x] Panel /admin con cuenta real + rol admin; eliminada la contraseña escrita en el código
 - [ ] Asignar rol admin a la cuenta de Diego (espera: correo de Diego)
-- [ ] Endurecer reglas de acceso (RLS `true` en 26 tablas) a dueño/admin; huecos de reserva sin exponer datos de clientes
-- [ ] Proteger send-push-notification y send-booking-email contra abuso
+- [x] Reglas de acceso endurecidas: solo quedan lecturas públicas en datos de catálogo (servicios, horarios, planes, historias, ajustes), a propósito.
+- [x] Envío de avisos limitado a la barbería, un admin o el propio cliente (comprobado desde fuera: 401 sin sesión); el correo de reserva exige sesión.
 
 ## Feedback de reserva confirmada
 - [x] Animación a pantalla completa: tijeras que cortan, franja roja, check verde y «¡Todo listo.»
@@ -158,6 +158,7 @@
 - [ ] Trasladar el asesor de estilo (permanece operativo en su ubicación anterior; requiere una siguiente petición).
 
 ## App móvil nativa (carpeta expo/)
+- Los juegos no van en la app (decisión de Andrés); siguen solo en la web.
 - [x] Crear la app con la identidad DIEGCUTZ (papel, tinta, rojo; Archivo, Instrument Serif, DM Sans), icono DC y pantalla de inicio.
 - [x] Conexión con las cuentas de la web preparada (se activa al inicio del siguiente mensaje).
 - [x] Inicio de sesión y registro con las mismas cuentas (usuario y contraseña; teléfono o correo).
@@ -172,8 +173,9 @@
 - [ ] Probar con una cuenta real: acceso, reserva, cancelación, chat y panel de administración (espera: el usuario; la sesión de prueba no está disponible con este Supabase y no se crean datos falsos en la base real).
 - [ ] Probar en un iPhone y un Android: la cámara del escáner, los vídeos de las historias y los recordatorios solo existen en el teléfono (espera: instalación por el usuario).
 - [x] Solicitar publicación de la web antes de subir la app a las tiendas, autorizado por Andrés; despliegue programado, finalización pendiente de comprobar.
-- [ ] Fotos dentro de las letras DIEGCUTZ del inicio (requiere comprobarlo en un teléfono real).
-- [ ] Avisos enviados desde la barbería al teléfono (mensajes del chat, sorteos, promociones); hoy solo hay recordatorios de cita locales.
+- [x] Fotos dentro de las letras DIEGCUTZ del inicio (vista rápida comprobada; falta verlo en un teléfono real).
+- [x] Buzón de avisos de la barbería en la app, con preferencias por tipo.
+- [ ] Avisos que suenan con la app cerrada (espera: Andrés debe crear un proyecto de Firebase y conectarlo; además exige claves de Apple y de Google).
 - [ ] Entrar con Google en la app: App Store exige ofrecer también «Entrar con Apple», que no se puede montar con este Supabase.
-- [ ] Resto de la administración en la app (servicios, horarios, cupones, membresías, sorteos, historias, estadísticas, avisos masivos); sigue disponible en la web.
-- [ ] Foto de perfil, cambio de teléfono o correo, encuesta y detalle de la membresía en el perfil de la app.
+- [x] Resto de la administración en la app: servicios, packs y extras, horarios y días especiales, cupones, sorteos con ganador, planes y membresía por cliente, portada (retirar historias, cinta de frases), estadísticas y avisos a todos. Crear historias y editar ventajas de planes sigue en la web.
+- [x] Foto de perfil, cambio de teléfono o correo (también corregido en la web: ahora cambia el acceso a la vez), encuesta y detalle de la membresía en el perfil de la app.
