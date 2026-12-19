@@ -43,3 +43,7 @@
 - The phone app reads and writes only through zod-declared operations under src/routes/api/public (generated client in expo/lib/api.gen.ts); its Supabase client is for the session only, so installed builds survive schema changes.
 - Phone bookings are priced and slot-checked on the server from src/lib/booking-rules.ts in the shop's time zone; the phone sends ids, never prices, so a modified app cannot change what a booking costs.
 - Phone sign-in by username resolves the contact on the server and returns only the session; contact values never reach the phone.
+- The phone's management screens live under expo/app/admin and call admin.* operations that re-check the admin role in the database through src/lib/phone-admin.server.ts; the isAdmin flag the phone receives only decides what is shown.
+- Customer changes to an appointment (48-hour notice, free-cut pricing) are decided in src/lib/booking-rules.ts on the server and covered by tests; the phone only reflects the answer.
+- Optional native modules (camera, video) load through a guard in expo/lib with a .web.ts sibling, so builds installed before the module was added keep launching.
+- Phone reminders are local notifications derived from the shared upcoming-appointments store (expo/lib/bookings.ts); screens refresh that store instead of keeping their own copy.

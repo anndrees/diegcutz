@@ -159,10 +159,16 @@
 - [x] Reserva dentro de la app: servicios, packs y extras, día y hora, cupón, playlist, confirmación y pantalla «Todo listo».
 - [x] Próxima cita y cuenta (cierre de sesión y borrado) en la pestaña Perfil.
 - [x] Rehacer la app como la versión móvil de la web: cabecera DIEGCUTZ, barra inferior de cinco secciones, inicio (historias, avisos, accesos, horario, reseñas), reserva en cuatro pasos, sorteos, club y acceso.
-- [ ] Igualar lo que aún difiere de la web móvil: fotos dentro de las letras DIEGCUTZ, mapa del estudio, historias en vídeo y con textos, asesor de estilo con IA y comparador de planes.
-- [ ] Probar con una cuenta real un inicio de sesión y una reserva (espera: el usuario; no se crean cuentas ni citas de prueba en la base real).
-- [ ] Corte gratis de fidelización, servicio gratis de membresía y cambio obligatorio de contraseña temporal en la app.
-- [ ] Recuperar contraseña y entrar con Google desde la app (Google exige además «Entrar con Apple» en iPhone).
-- [ ] Mis citas, fidelización y QR, perfil completo, chat y avisos.
-- [ ] Administración en la app.
-- [ ] Pantalla de privacidad propia de la app y ficha de las tiendas (al preparar la publicación).
+- [x] Mis citas (cancelar y reubicar con 48 h, valorar, repetir), fidelización con QR, perfil (nombre, usuario, contraseña, logros), chat y recordatorios de cita en el teléfono.
+- [x] Corte gratis de fidelización, recuperar contraseña y cambio obligatorio de contraseña temporal.
+- [x] Mapa del estudio, historias en vídeo, asesor de estilo con IA y comparador de planes.
+- [x] Administración básica en la app: día y cifras, cancelar y reubicar citas, clientes y ficha, mensajes, escáner de QR y cierre temporal.
+- [x] Para las tiendas: política de privacidad dentro de la app y en la web, denuncia y ocultación de reseñas, borrado de cuenta con su conversación, ficha de App Store y Google Play, icono adaptable de Android.
+- [ ] Probar con una cuenta real: acceso, reserva, cancelación, chat y panel de administración (espera: el usuario; la sesión de prueba no está disponible con este Supabase y no se crean datos falsos en la base real).
+- [ ] Probar en un iPhone y un Android: la cámara del escáner, los vídeos de las historias y los recordatorios solo existen en el teléfono (espera: instalación por el usuario).
+- [ ] Publicar la web antes de subir la app a las tiendas: la app instalada usa la versión publicada (espera: autorización del usuario).
+- [ ] Fotos dentro de las letras DIEGCUTZ del inicio (requiere comprobarlo en un teléfono real).
+- [ ] Avisos enviados desde la barbería al teléfono (mensajes del chat, sorteos, promociones); hoy solo hay recordatorios de cita locales.
+- [ ] Entrar con Google en la app: App Store exige ofrecer también «Entrar con Apple», que no se puede montar con este Supabase.
+- [ ] Resto de la administración en la app (servicios, horarios, cupones, membresías, sorteos, historias, estadísticas, avisos masivos); sigue disponible en la web.
+- [ ] Foto de perfil, cambio de teléfono o correo, encuesta y detalle de la membresía en el perfil de la app.
