@@ -4,7 +4,7 @@ import { z } from "zod/v4";
 import { Booking, DateKey, SlotTime, toBooking } from "@/lib/api-schemas/booking";
 import { apiDelete, apiError, apiHandlers, apiPatch, type ApiContext } from "@/lib/api-route";
 import { CHANGE_NOTICE_HOURS, canChangeBooking, shopNow } from "@/lib/booking-rules";
-import { loadAvailability } from "@/lib/phone-booking.server";
+import { loadAvailability, loadClosure } from "@/lib/phone-booking.server";
 
 const LATE = `Solo puedes cambiar o cancelar una cita con al menos ${CHANGE_NOTICE_HOURS} horas de antelación. Escríbenos y lo vemos.`;
 
@@ -32,6 +32,8 @@ export const Route = createFileRoute("/api/public/bookings/$id")({
         output: Booking,
         handler: async ({ input, supabase, userId }) => {
           await changeable({ supabase, userId }, input.id);
+          const closure = await loadClosure(supabase);
+          if (closure.active) throw apiError(423, closure.reason);
           const days = await loadAvailability(supabase);
           const slot = days.find((d) => d.date === input.date)?.slots.find((s) => s.time === input.time);
           if (!slot) throw apiError(400, "Ese día u hora no se puede reservar");

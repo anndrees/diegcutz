@@ -1502,6 +1502,13 @@ export type Database = {
         Args: { p_identifier: string }
         Returns: undefined
       }
+      review_author_names: {
+        Args: { p_review_ids: string[] }
+        Returns: {
+          review_id: string
+          username: string
+        }[]
+      }
       tv_snapshot: { Args: { p_today: string }; Returns: Json }
       username_taken: {
         Args: { p_exclude?: string; p_username: string }

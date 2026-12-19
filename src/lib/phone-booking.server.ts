@@ -39,7 +39,8 @@ export async function loadCatalog(supabase: Db) {
 }
 
 export async function loadClosure(supabase: Db): Promise<{ active: boolean; reason: string }> {
-  const { data } = await supabase.from("app_settings").select("value").eq("key", "temporary_closure").maybeSingle();
+  const { data, error } = await supabase.from("app_settings").select("value").eq("key", "temporary_closure").maybeSingle();
+  if (error) throw error;
   const value = (data?.value ?? {}) as { active?: unknown; reason?: unknown };
   return { active: value.active === true, reason: typeof value.reason === "string" ? value.reason : "" };
 }

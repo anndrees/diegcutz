@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { shopNow } from "@/lib/booking-rules";
 import { openingWeek, type HoursRow, type SpecialRow } from "@/lib/opening-week";
+import { loadReviewAuthors } from "@/lib/review-authors.server";
 
 type Client = SupabaseClient<Database>;
 type Loose = { from: (table: string) => any };
@@ -33,7 +34,7 @@ export async function loadHome(supabase: Client) {
     loose.from("home_stories").select("*").order("created_at", { ascending: true }),
     supabase
       .from("ratings")
-      .select("id, rating, comment, created_at, profile:profiles(username)")
+      .select("id, rating, comment, created_at")
       .order("rating", { ascending: false })
       .order("created_at", { ascending: false })
       .limit(30),
@@ -60,13 +61,14 @@ export async function loadHome(supabase: Client) {
     }))
     .filter((s) => s.url);
 
+  if (ratings.error) throw ratings.error;
+  const authors = await loadReviewAuthors(supabase, (ratings.data ?? []).map((r) => r.id));
   const list = (ratings.data ?? []).map((r) => {
-    const profile = Array.isArray(r.profile) ? r.profile[0] : r.profile;
     return {
       id: String(r.id),
       rating: Number(r.rating) || 0,
       comment: r.comment?.trim() || null,
-      username: profile?.username ?? null,
+      username: authors.get(r.id) ?? null,
       date: String(r.created_at).slice(0, 10),
     };
   });
