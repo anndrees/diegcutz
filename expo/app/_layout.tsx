@@ -22,6 +22,7 @@ import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-pre
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
 import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
+import { AccountDuties } from "../components/dc/AccountDuties";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
@@ -109,6 +110,7 @@ export default function RootLayout() {
                 <StatusBar style="dark" />
                 <ExpandHost>
                   <LovableApiGate>
+                    <AccountDuties />
                     <Stack
                       screenOptions={{
                         headerShown: false,
@@ -119,6 +121,13 @@ export default function RootLayout() {
                       <Stack.Screen name="(tabs)" />
                       <Stack.Screen name="acceso" />
                       <Stack.Screen name="listo" options={{ gestureEnabled: false }} />
+                      <Stack.Screen name="cita" />
+                      <Stack.Screen name="fidelidad" />
+                      <Stack.Screen name="cuenta" />
+                      <Stack.Screen name="chat" />
+                      <Stack.Screen name="recuperar" />
+                      <Stack.Screen name="privacidad" />
+                      <Stack.Screen name="admin" />
                     </Stack>
                   </LovableApiGate>
                 </ExpandHost>

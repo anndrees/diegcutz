@@ -3,6 +3,171 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "adminCancelBooking",
+      "method": "DELETE",
+      "path": "/api/public/admin/bookings/$id",
+      "file": "src/routes/api/public/admin.bookings.$id.ts",
+      "summary": "For the shop's admins: cancels any appointment and frees its slot.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "cancelled": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "cancelled"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adminRescheduleBooking",
+      "method": "PATCH",
+      "path": "/api/public/admin/bookings/$id",
+      "file": "src/routes/api/public/admin.bookings.$id.ts",
+      "summary": "For the shop's admins: moves any appointment to another day and hour, with no notice period.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$"
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "time"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "time": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "time"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adminScanLoyalty",
+      "method": "POST",
+      "path": "/api/public/admin/loyalty-scan",
+      "file": "src/routes/api/public/admin.loyalty-scan.ts",
+      "summary": "For the shop's admins: adds a stamp to the customer whose loyalty card was scanned.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "totalVisits": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "fullName",
+          "username",
+          "totalVisits"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cancelBooking",
+      "method": "DELETE",
+      "path": "/api/public/bookings/$id",
+      "file": "src/routes/api/public/bookings.$id.ts",
+      "summary": "Cancels the signed-in customer's appointment, with 48 hours' notice; the slot is free again.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "cancelled": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "cancelled"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "checkUsername",
       "method": "GET",
       "path": "/api/public/username-check",
@@ -89,6 +254,9 @@
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
             }
           },
+          "freeCut": {
+            "type": "boolean"
+          },
           "couponCode": {
             "type": "string",
             "maxLength": 60
@@ -159,6 +327,406 @@
         },
         "required": [
           "deleted"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "finishPasswordChange",
+      "method": "POST",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "summary": "Marks the temporary password the shop gave as replaced, after the customer set their own.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "done": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "done"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getAdminChat",
+      "method": "GET",
+      "path": "/api/public/admin/chats/$id",
+      "file": "src/routes/api/public/admin.chats.$id.ts",
+      "summary": "For the shop's admins: one customer conversation, oldest message first; reading it marks it read.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string",
+                  "enum": [
+                    "customer",
+                    "shop"
+                  ]
+                },
+                "sentAt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "text",
+                "from",
+                "sentAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "fullName",
+          "username",
+          "messages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getAdminClient",
+      "method": "GET",
+      "path": "/api/public/admin/clients/$id",
+      "file": "src/routes/api/public/admin.clients.$id.ts",
+      "summary": "For the shop's admins: one customer's details, loyalty, membership and appointments.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "contactMethod": {
+            "type": "string"
+          },
+          "contact": {
+            "type": "string"
+          },
+          "memberSince": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "banned": {
+            "type": "boolean"
+          },
+          "stamps": {
+            "type": "number"
+          },
+          "totalVisits": {
+            "type": "number"
+          },
+          "freeCuts": {
+            "type": "number"
+          },
+          "membershipName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "upcoming": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "time": {
+                  "type": "string",
+                  "pattern": "^\\d{2}:\\d{2}$"
+                },
+                "services": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "total": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "time",
+                "services",
+                "total"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "past": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "time": {
+                  "type": "string",
+                  "pattern": "^\\d{2}:\\d{2}$"
+                },
+                "services": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "total": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "time",
+                "services",
+                "total"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "fullName",
+          "username",
+          "contactMethod",
+          "contact",
+          "memberSince",
+          "banned",
+          "stamps",
+          "totalVisits",
+          "freeCuts",
+          "membershipName",
+          "upcoming",
+          "past"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getAdminDay",
+      "method": "GET",
+      "path": "/api/public/admin/day",
+      "file": "src/routes/api/public/admin.day.ts",
+      "summary": "For the shop's admins: one day's appointments with who booked them, and the day's figures.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "today": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "closure": {
+            "type": "object",
+            "properties": {
+              "active": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "active",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          "unreadChats": {
+            "type": "number"
+          },
+          "count": {
+            "type": "number"
+          },
+          "revenue": {
+            "type": "number"
+          },
+          "bookings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "clientName": {
+                  "type": "string"
+                },
+                "clientContact": {
+                  "type": "string"
+                },
+                "userId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "services": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "total": {
+                  "type": "number"
+                },
+                "cancelled": {
+                  "type": "boolean"
+                },
+                "playlistUrl": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "time",
+                "clientName",
+                "clientContact",
+                "userId",
+                "services",
+                "total",
+                "cancelled",
+                "playlistUrl"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "date",
+          "today",
+          "closure",
+          "unreadChats",
+          "count",
+          "revenue",
+          "bookings"
         ],
         "additionalProperties": false
       }
@@ -434,6 +1002,70 @@
       }
     },
     {
+      "name": "getChat",
+      "method": "GET",
+      "path": "/api/public/chat",
+      "file": "src/routes/api/public/chat.ts",
+      "summary": "The signed-in customer's conversation with the shop, oldest message first; reading it marks it read.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "peek": {
+            "type": "boolean"
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string",
+                  "enum": [
+                    "customer",
+                    "shop"
+                  ]
+                },
+                "sentAt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "text",
+                "from",
+                "sentAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "unread": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "messages",
+          "unread"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getHome",
       "method": "GET",
       "path": "/api/public/home",
@@ -644,6 +1276,58 @@
       }
     },
     {
+      "name": "getLoyalty",
+      "method": "GET",
+      "path": "/api/public/loyalty",
+      "file": "src/routes/api/public/loyalty.ts",
+      "summary": "The signed-in customer's loyalty card: stamps, free cuts and the code the shop scans.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "stamps": {
+            "type": "number"
+          },
+          "totalVisits": {
+            "type": "number"
+          },
+          "freeCuts": {
+            "type": "number"
+          },
+          "qrToken": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "freeCutServices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "enabled",
+          "stamps",
+          "totalVisits",
+          "freeCuts",
+          "qrToken",
+          "freeCutServices"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getMe",
       "method": "GET",
       "path": "/api/public/me",
@@ -695,6 +1379,12 @@
                 "type": "null"
               }
             ]
+          },
+          "mustChangePassword": {
+            "type": "boolean"
+          },
+          "isAdmin": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -702,6 +1392,81 @@
           "username",
           "restrictedUntil",
           "membership"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getProfile",
+      "method": "GET",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "summary": "The signed-in customer's own details and every achievement, earned or not.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "contactMethod": {
+            "type": "string"
+          },
+          "contactValue": {
+            "type": "string"
+          },
+          "achievements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "awardedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "description",
+                "icon",
+                "awardedAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "fullName",
+          "username",
+          "contactMethod",
+          "contactValue",
+          "achievements"
         ],
         "additionalProperties": false
       }
@@ -738,6 +1503,135 @@
         },
         "required": [
           "joined"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listAdminChats",
+      "method": "GET",
+      "path": "/api/public/admin/chats",
+      "file": "src/routes/api/public/admin.chats.ts",
+      "summary": "For the shop's admins: customer conversations, the latest first.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "chats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "fullName": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": "string"
+                },
+                "lastMessage": {
+                  "type": "string"
+                },
+                "lastAt": {
+                  "type": "string"
+                },
+                "unread": {
+                  "type": "boolean"
+                },
+                "archived": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "fullName",
+                "username",
+                "lastMessage",
+                "lastAt",
+                "unread",
+                "archived"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "chats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listAdminClients",
+      "method": "GET",
+      "path": "/api/public/admin/clients",
+      "file": "src/routes/api/public/admin.clients.ts",
+      "summary": "For the shop's admins: customers by name or username, newest first.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "maxLength": 60
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "clients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "fullName": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": "string"
+                },
+                "contact": {
+                  "type": "string"
+                },
+                "banned": {
+                  "type": "boolean"
+                },
+                "restricted": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "fullName",
+                "username",
+                "contact",
+                "banned",
+                "restricted"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "total",
+          "clients"
         ],
         "additionalProperties": false
       }
@@ -928,7 +1822,7 @@
       "method": "GET",
       "path": "/api/public/bookings",
       "file": "src/routes/api/public/bookings.ts",
-      "summary": "The signed-in customer's appointments from today on, soonest first.",
+      "summary": "The signed-in customer's appointments: the ones to come, soonest first, and the past ones, newest first.",
       "public": false,
       "input": null,
       "output": {
@@ -961,6 +1855,35 @@
                 },
                 "total": {
                   "type": "number"
+                },
+                "canChange": {
+                  "type": "boolean"
+                },
+                "serviceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rating": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ratingComment": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -968,14 +1891,90 @@
                 "date",
                 "time",
                 "services",
-                "total"
+                "total",
+                "canChange",
+                "serviceIds",
+                "rating",
+                "ratingComment"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "past": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "time": {
+                  "type": "string",
+                  "pattern": "^\\d{2}:\\d{2}$"
+                },
+                "services": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "total": {
+                  "type": "number"
+                },
+                "canChange": {
+                  "type": "boolean"
+                },
+                "serviceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rating": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ratingComment": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "time",
+                "services",
+                "total",
+                "canChange",
+                "serviceIds",
+                "rating",
+                "ratingComment"
               ],
               "additionalProperties": false
             }
           }
         },
         "required": [
-          "upcoming"
+          "upcoming",
+          "past"
         ],
         "additionalProperties": false
       }
@@ -1022,6 +2021,9 @@
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
             }
+          },
+          "freeCut": {
+            "type": "boolean"
           },
           "couponCode": {
             "type": "string",
@@ -1111,6 +2113,309 @@
       }
     },
     {
+      "name": "rateBooking",
+      "method": "POST",
+      "path": "/api/public/ratings",
+      "file": "src/routes/api/public/ratings.ts",
+      "summary": "Rates one of the signed-in customer's past appointments, once.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "bookingId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "bookingId",
+          "rating"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "rating": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "rating"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "replyAdminChat",
+      "method": "POST",
+      "path": "/api/public/admin/chats/$id",
+      "file": "src/routes/api/public/admin.chats.$id.ts",
+      "summary": "For the shop's admins: answers a customer in their conversation and tells them.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "id",
+          "message"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "shop"
+            ]
+          },
+          "sentAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "from",
+          "sentAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "requestPasswordReset",
+      "method": "POST",
+      "path": "/api/public/password-reset",
+      "file": "src/routes/api/public/password-reset.ts",
+      "summary": "Asks the shop for a new password for a username or phone. The answer never says whether the account exists.",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "identifier"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "requested": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "requested"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rescheduleBooking",
+      "method": "PATCH",
+      "path": "/api/public/bookings/$id",
+      "file": "src/routes/api/public/bookings.$id.ts",
+      "summary": "Moves the signed-in customer's appointment to another free slot, with 48 hours' notice.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$"
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "time"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$"
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "time",
+          "services",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sendChatMessage",
+      "method": "POST",
+      "path": "/api/public/chat",
+      "file": "src/routes/api/public/chat.ts",
+      "summary": "Sends the shop a message from the signed-in customer.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "shop"
+            ]
+          },
+          "sentAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "from",
+          "sentAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "setAdminClosure",
+      "method": "PUT",
+      "path": "/api/public/admin/closure",
+      "file": "src/routes/api/public/admin.closure.ts",
+      "summary": "For the shop's admins: opens or closes booking for everyone, with the reason customers read.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "reason": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "active"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "active",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "signInWithUsername",
       "method": "POST",
       "path": "/api/public/sign-in",
@@ -1154,31 +2459,92 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "updateProfile",
+      "method": "PATCH",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "summary": "Changes the signed-in customer's name or username.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "username": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 30,
+            "pattern": "^[a-z0-9_.]+$"
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fullName",
+          "username"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "sources": {
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/account-deletion.server.ts": "sha256:7b35daa5fd9bd7118e0986d2a94b42a5fd71ac6cf15ba06e4da1c61a11183244",
+    "src/lib/admin-caller.server.ts": "sha256:4d39ee4c16d9513d60ebe2c3b4ff7fc6a565449c2dbc6aae99c68c32b696c6e4",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/booking.ts": "sha256:0b9b63f49d41a6e3056c2fc000904f6b2af3bbce0dde0779b5c2c63907adc172",
+    "src/lib/api-schemas/booking.ts": "sha256:e517a22c88ef25b281e4cb8041b685aef4426410cffb2bf74daf425725c29095",
+    "src/lib/api-schemas/chat.ts": "sha256:db7439b550a9d20772f2168f317aa1438adfa6cf856c89842877dbe4a467c794",
     "src/lib/booking-email.server.ts": "sha256:f230c5fc472cc5068cb14d6f8d8d4f8a58eae5a1467e3f3b54a9d044deab239a",
-    "src/lib/booking-rules.ts": "sha256:4b37c77d372fba8391753c546c34aadfceaf7986fb31f356a187845866437016",
+    "src/lib/booking-rules.ts": "sha256:5850259354a9f304aabbcab2e3848f257869851cca215202c494623144219770",
+    "src/lib/loyalty-scan.server.ts": "sha256:a17aed117b28aa0067c6a3faabd4cd1aa40cc4c54d9eafa946ea9305386cad36",
     "src/lib/opening-week.ts": "sha256:40911880d416f5af9628abe54be6e21121109fa875f70021c821bae3a811bbbe",
+    "src/lib/phone-admin.server.ts": "sha256:a997ab2a4b181a6cfe3a71042a5ba2bad02dd6c4bc001ae50956bf2729bb4802",
     "src/lib/phone-booking.server.ts": "sha256:a8fdf5cdb1a00ac0d5cc61f9ad5d0675deae156b46725452b01d9e4d6bfb32db",
     "src/lib/phone-home.server.ts": "sha256:b73d309023fc351010b5737b6f7d10dce3f17ea47cae7eeb72ea6d4f6c0a5432",
-    "src/lib/phone-quote.server.ts": "sha256:c478ae33ac884f407186c22fe900c9bf9b3059fca1416b7dd646d7f42773542f",
+    "src/lib/phone-quote.server.ts": "sha256:4681d7bdf1e395a7257a89a8c88b65eeb1fd7f46cda37c62efe33786425c3799",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/routes/api/public/account.ts": "sha256:7fc819c2f56d8ded561c09d89e81f00be6430bd6705d6f690dfeda23702b64fd",
+    "src/routes/api/public/admin.bookings.$id.ts": "sha256:1cb47d2c866a831859f67bd6657abda1f76b6c955568d32eca51d38c046a2027",
+    "src/routes/api/public/admin.chats.$id.ts": "sha256:31510aceb48a33c97361a6a187b2e57690682851ca4cee079d4ffbf87ac3fd90",
+    "src/routes/api/public/admin.chats.ts": "sha256:88b3350db032ca2fcb415a352e12f5b779d3905c61295f6c666e2e142a5aefb0",
+    "src/routes/api/public/admin.clients.$id.ts": "sha256:5a17b0f2e814be4d9e55e729483e99fdeb8254f92df79f9be7c344360f0af118",
+    "src/routes/api/public/admin.clients.ts": "sha256:b573c764b8f8645142e2e642a6db50a42c9a0a14b9837c1d7b3157819669010a",
+    "src/routes/api/public/admin.closure.ts": "sha256:0b578d44594a4e8c25d370b1f9f991136b62c8958d22f986e4efeec3c7f20d51",
+    "src/routes/api/public/admin.day.ts": "sha256:235508be43fc2c6312df80efaf6d99ecbdd68ed4c9a9c9f3aa52a8cd1292c5e8",
+    "src/routes/api/public/admin.loyalty-scan.ts": "sha256:9ec5ce9a528466e4a385c67a96e020c37aff1ff859a1b5915bfd32283c7e5f72",
     "src/routes/api/public/app-links.ts": "sha256:70ada5b005be861b5dc0e4b0e755d1b4fbb67ecb8e71328aad8d160490bcd773",
     "src/routes/api/public/availability.ts": "sha256:ba28664286df7e863a0633cace171cc2591fe9713d07993a9509d68fdb8160a8",
     "src/routes/api/public/booking-catalog.ts": "sha256:e7a1305d5399621ee2894fdf19f95a5d2255fae58804243c841becc6d1d8fa5b",
     "src/routes/api/public/booking-quote.ts": "sha256:2a0fc4742a311d717c85d7549f7aff6b236b244f19699c8a79070190e987b68f",
-    "src/routes/api/public/bookings.ts": "sha256:14172dc64be9d7058cc3c3f91ec8e694c2ce9a677ce550dfb241885a03d255f4",
+    "src/routes/api/public/bookings.$id.ts": "sha256:1fa106a0bb963333c386d752c8043df9e0a65390732dacd5efce0c23caedb8fa",
+    "src/routes/api/public/bookings.ts": "sha256:4cb227d493e2eb7dcf513ce1ff1606161da1b798bd13296bbf66fa41ebdb2bbb",
+    "src/routes/api/public/chat.ts": "sha256:ba49bb54db8a9949b19962e2d06d9eeb7536c7741c1d5df055e2e06c9cec4ecf",
     "src/routes/api/public/giveaways.ts": "sha256:1ebfa029036c273bd0f5cba77a259adfa54ae439eb18f9801aa872e6210e68fc",
     "src/routes/api/public/home.ts": "sha256:02e9c480642475faacfe5ecbf11ff1ef661115dc9c39758b68710d346beadfcc",
-    "src/routes/api/public/me.ts": "sha256:9a4cd87f78e9cd007d49c551eebd9255bca4d33f9829bee84c67a22a0890d436",
+    "src/routes/api/public/loyalty.ts": "sha256:93956cd7b8f2e825890dbb1b41e88a4fdd4462aef347e4f78eacba47120cb61e",
+    "src/routes/api/public/me.ts": "sha256:85a241d0a1b2cba35595ec45c1038a0c2d1cf5509df1d728e50290cd5180b045",
     "src/routes/api/public/memberships.ts": "sha256:fe1c1b745b08f823fbc134a0109d8c990e85aad357c22d12c7748d2effd780d5",
+    "src/routes/api/public/password-reset.ts": "sha256:58a329ba554c40fa502d77bd81cc7e2290ddda23c574a5412396a000ef29e218",
+    "src/routes/api/public/profile.ts": "sha256:f53788099e99949ba87a4a81ec789c0885d495400246216af2ea1b5ee632042c",
+    "src/routes/api/public/ratings.ts": "sha256:bdbdde0cb8e7aeb5954344c806a54a24f08ef7933ace53ac7aebe4c8a89f7220",
     "src/routes/api/public/sign-in.ts": "sha256:2a17fb979adf4e92fb2048a86914ad288046a82ec0d0a90616a0a82fa88bf3d3",
     "src/routes/api/public/username-check.ts": "sha256:bc7178b0d3911aef41fb74f903cee7741001e5ee1fcb21074292d08e82d47020",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"

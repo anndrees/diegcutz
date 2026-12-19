@@ -12,6 +12,7 @@ import { Tx } from "@/components/dc/Tx";
 import { useToast } from "@/components/ui/Toast";
 import { useAccount } from "@/lib/account";
 import { apiMessage, apiStatus } from "@/lib/api-errors";
+import { refreshMyBookings } from "@/lib/bookings";
 import {
   createBooking,
   getAvailability,
@@ -64,7 +65,7 @@ export default function BookingScreen() {
   // Other people book too: days and hours are read again each time the screen comes back.
   useFocusEffect(load);
 
-  const hasServices = !!draft.packId || draft.serviceIds.length > 0;
+  const hasServices = draft.freeCut || !!draft.packId || draft.serviceIds.length > 0;
   const reached = !draft.date ? 0 : !draft.time ? 1 : !hasServices ? 2 : 3;
   const at = Math.min(step, reached);
   const goTo = (next: number) => {
@@ -74,12 +75,12 @@ export default function BookingScreen() {
     scroll.current?.scrollTo({ y: 0, animated: false });
   };
 
-  const selection = { packId: draft.packId, serviceIds: draft.serviceIds, addonIds: draft.addonIds };
-  const selectionKey = JSON.stringify(selection);
+  const selection = { packId: draft.freeCut ? null : draft.packId, serviceIds: draft.serviceIds, addonIds: draft.addonIds };
+  const selectionKey = JSON.stringify([selection, draft.freeCut]);
   const loadQuote = useCallback(
     (couponCode: string) => {
       setChecking(true);
-      return quoteBooking({ ...selection, ...(couponCode ? { couponCode } : {}) })
+      return quoteBooking({ ...selection, ...(draft.freeCut ? { freeCut: true } : couponCode ? { couponCode } : {}) })
         .then((next) => {
           setQuote(next);
           setDraft({ couponCode: next.coupon?.valid ? next.coupon.code : "" });
@@ -115,10 +116,11 @@ export default function BookingScreen() {
         date: draft.date,
         time: draft.time,
         ...selection,
-        ...(draft.couponCode ? { couponCode: draft.couponCode } : {}),
+        ...(draft.freeCut ? { freeCut: true } : draft.couponCode ? { couponCode: draft.couponCode } : {}),
         ...(playlist ? { playlistUrl: playlist } : {}),
       });
       success();
+      void refreshMyBookings();
       finishDraft(booking);
       setStep(0);
       setCode("");

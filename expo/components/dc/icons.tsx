@@ -31,6 +31,36 @@ import Calendar from "lucide-react-native/icons/calendar";
 import Trash2 from "lucide-react-native/icons/trash-2";
 import MessageCircle from "lucide-react-native/icons/message-circle";
 import Info from "lucide-react-native/icons/info";
+import Pencil from "lucide-react-native/icons/pencil";
+import AtSign from "lucide-react-native/icons/at-sign";
+import Lock from "lucide-react-native/icons/lock";
+import Shield from "lucide-react-native/icons/shield";
+import RotateCcw from "lucide-react-native/icons/rotate-ccw";
+import Send from "lucide-react-native/icons/send";
+import Bell from "lucide-react-native/icons/bell";
+import QrCode from "lucide-react-native/icons/qr-code";
+import Search from "lucide-react-native/icons/search";
+import Phone from "lucide-react-native/icons/phone";
+import Package from "lucide-react-native/icons/package";
+import Award from "lucide-react-native/icons/award";
+import Medal from "lucide-react-native/icons/medal";
+import Heart from "lucide-react-native/icons/heart";
+import Gem from "lucide-react-native/icons/gem";
+import Baby from "lucide-react-native/icons/baby";
+import Repeat from "lucide-react-native/icons/repeat";
+import Clover from "lucide-react-native/icons/clover";
+import Sunrise from "lucide-react-native/icons/sunrise";
+import Badge from "lucide-react-native/icons/badge";
+import Share2 from "lucide-react-native/icons/share-2";
+import MessageSquare from "lucide-react-native/icons/message-square";
+import Zap from "lucide-react-native/icons/zap";
+import Flame from "lucide-react-native/icons/flame";
+import Target from "lucide-react-native/icons/target";
+import Settings from "lucide-react-native/icons/settings";
+import User from "lucide-react-native/icons/user";
+import Store from "lucide-react-native/icons/store";
+import Ban from "lucide-react-native/icons/ban";
+import Camera from "lucide-react-native/icons/camera";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 
 export {
@@ -66,6 +96,36 @@ export {
   Trash2,
   MessageCircle,
   Info,
+  Pencil,
+  AtSign,
+  Lock,
+  Shield,
+  RotateCcw,
+  Send,
+  Bell,
+  QrCode,
+  Search,
+  Phone,
+  Package,
+  Award,
+  Medal,
+  Heart,
+  Gem,
+  Baby,
+  Repeat,
+  Clover,
+  Sunrise,
+  Badge,
+  Share2,
+  MessageSquare,
+  Zap,
+  Flame,
+  Target,
+  Settings,
+  User,
+  Store,
+  Ban,
+  Camera,
 };
 
 type GlyphProps = { size?: number; color: string };
@@ -90,4 +150,16 @@ export function WhatsApp({ size = 24, color }: GlyphProps) {
       <Path d={WHATSAPP} fill={color} />
     </Svg>
   );
+}
+
+/** The icon an achievement was given on the website, by its stored name. */
+const ACHIEVEMENT_ICONS = {
+  trophy: Trophy, award: Award, medal: Medal, crown: Crown, star: Star, heart: Heart, gem: Gem, sparkles: Sparkles,
+  baby: Baby, repeat: Repeat, clover: Clover, sunrise: Sunrise, moon: Moon, "calendar-days": CalendarDays, music: Music,
+  badge: Badge, "share-2": Share2, "message-square-star": MessageSquare, zap: Zap, flame: Flame, target: Target,
+} as const;
+
+export function AchievementIcon({ icon, size = 20, color }: { icon: string; size?: number; color: string }) {
+  const Icon = (ACHIEVEMENT_ICONS as Record<string, typeof Trophy>)[icon] ?? Trophy;
+  return <Icon size={size} color={color} />;
 }

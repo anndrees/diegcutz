@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
-import { Booking, DateKey, SelectionInput, SlotTime, toBooking } from "@/lib/api-schemas/booking";
+import { Booking, DateKey, MyBooking, SelectionInput, SlotTime, toBooking } from "@/lib/api-schemas/booking";
 import { apiError, apiGet, apiHandlers, apiPost } from "@/lib/api-route";
-import { isUpcomingBooking, shopNow } from "@/lib/booking-rules";
+import { canChangeBooking, isUpcomingBooking, shopNow } from "@/lib/booking-rules";
 import { loadAvailability } from "@/lib/phone-booking.server";
 import { quoteSelection } from "@/lib/phone-quote.server";
 
@@ -19,19 +19,34 @@ export const Route = createFileRoute("/api/public/bookings")({
     handlers: apiHandlers(
       apiGet({
         name: "listMyBookings",
-        summary: "The signed-in customer's appointments from today on, soonest first.",
-        output: z.object({ upcoming: z.array(Booking) }),
+        summary: "The signed-in customer's appointments: the ones to come, soonest first, and the past ones, newest first.",
+        output: z.object({ upcoming: z.array(MyBooking), past: z.array(MyBooking) }),
         handler: async ({ supabase, userId }) => {
           const now = shopNow();
           const { data, error } = await supabase
             .from("bookings")
-            .select("id, booking_date, booking_time, services, total_price, is_cancelled")
+            .select("id, booking_date, booking_time, services, total_price, is_cancelled, service_ids")
             .eq("user_id", userId)
-            .gte("booking_date", now.date)
             .order("booking_date")
             .order("booking_time");
           if (error) throw error;
-          return { upcoming: data.filter((b) => !b.is_cancelled && isUpcomingBooking(b, now)).map(toBooking) };
+          const live = data.filter((b) => !b.is_cancelled);
+          const ratings = live.length
+            ? (await supabase.from("ratings").select("booking_id, rating, comment").in("booking_id", live.map((b) => b.id))).data ?? []
+            : [];
+          const mine = live.map((b) => {
+            const rating = ratings.find((r) => r.booking_id === b.id);
+            const upcoming = isUpcomingBooking(b, now);
+            return {
+              ...toBooking(b),
+              upcoming,
+              canChange: upcoming && canChangeBooking(b, now),
+              serviceIds: Array.isArray(b.service_ids) ? b.service_ids.map(String) : [],
+              rating: rating?.rating ?? null,
+              ratingComment: rating?.comment ?? null,
+            };
+          });
+          return { upcoming: mine.filter((b) => b.upcoming), past: mine.filter((b) => !b.upcoming).reverse().slice(0, 60) };
         },
       }),
       apiPost({
@@ -56,6 +71,11 @@ export const Route = createFileRoute("/api/public/bookings")({
           if (profile.is_banned) throw apiError(403, profile.ban_reason || "Tu cuenta ha sido suspendida.");
           if (profile.is_restricted && profile.restriction_ends_at && new Date(profile.restriction_ends_at) > new Date()) {
             throw apiError(403, "Tu cuenta está temporalmente restringida y no puede reservar todavía.");
+          }
+
+          if (input.freeCut) {
+            const { data: loyalty } = await supabase.from("loyalty_rewards").select("free_cuts_available").eq("user_id", userId).maybeSingle();
+            if (!loyalty || loyalty.free_cuts_available < 1) throw apiError(400, "No tienes cortes gratis disponibles.");
           }
 
           const quote = await quoteSelection(supabase, userId, input);
@@ -92,6 +112,15 @@ export const Route = createFileRoute("/api/public/bookings")({
             }
             if (error.code === "23505") throw apiError(409, "Esa hora acaba de ocuparse");
             throw error;
+          }
+
+          if (input.freeCut) {
+            // The free cut is spent only once the appointment exists; a cut already spent elsewhere undoes it.
+            const { data: redeemed } = await supabase.rpc("redeem_free_cut");
+            if (!redeemed) {
+              await supabase.from("bookings").update({ is_cancelled: true, cancelled_at: new Date().toISOString(), cancelled_by: "client" }).eq("id", data.id);
+              throw apiError(400, "No tienes cortes gratis disponibles.");
+            }
           }
 
           if (quote.coupon?.id) {

@@ -35,6 +35,17 @@ export function isUpcomingBooking(booking: BookedSlot, now: { date: string; minu
     (booking.booking_date === now.date && toMinutes(booking.booking_time) > now.minutes);
 }
 
+/** Hours from the shop's clock until a booking starts; negative once it has started. */
+export function hoursUntilBooking(booking: BookedSlot, now: { date: string; minutes: number }): number {
+  const days = Math.round((Date.parse(`${booking.booking_date}T00:00:00Z`) - Date.parse(`${now.date}T00:00:00Z`)) / 86400000);
+  return (days * 1440 + toMinutes(booking.booking_time) - now.minutes) / 60;
+}
+
+/** Customers cancel or move an appointment with at least 48 hours' notice. */
+export const CHANGE_NOTICE_HOURS = 48;
+export const canChangeBooking = (booking: BookedSlot, now: { date: string; minutes: number }): boolean =>
+  hoursUntilBooking(booking, now) >= CHANGE_NOTICE_HOURS;
+
 const fromKey = (key: string) => new Date(`${key}T00:00:00Z`);
 const toKey = (date: Date) => date.toISOString().slice(0, 10);
 
@@ -126,11 +137,16 @@ export function priceSelection(
   catalog: { services: CatalogService[]; addons: CatalogAddon[] },
   selection: Selection,
   addonDiscountPercent = 0,
+  freeCut = false,
 ): PricedSelection | null {
   const items: PricedSelection["items"] = [];
   const lines: string[] = [];
   const ids: string[] = [];
   let included: string[] = [];
+  // A loyalty free cut: the cut's own services cost nothing and are always part of it; packs are not offered.
+  if (freeCut && selection.packId) return null;
+  const freeIds = freeCut ? freeCutServiceIds(catalog.services) : [];
+  if (freeCut && freeIds.length === 0) return null;
   if (selection.packId) {
     const pack = catalog.services.find((s) => s.id === selection.packId && s.service_type === "pack");
     if (!pack || pack.coming_soon) return null;
@@ -139,11 +155,12 @@ export function priceSelection(
     lines.push(`${pack.name} (${pack.price}€)`);
     ids.push(pack.id);
   }
-  for (const id of new Set(selection.serviceIds)) {
+  for (const id of new Set([...freeIds, ...selection.serviceIds])) {
     const service = catalog.services.find((s) => s.id === id && s.service_type === "service");
     if (!service || service.coming_soon || included.includes(id)) return null;
-    items.push({ label: service.name, price: service.price });
-    lines.push(`${service.name} (${service.price}€)`);
+    const free = freeIds.includes(id);
+    items.push({ label: service.name, price: free ? 0 : service.price });
+    lines.push(free ? `${service.name} (GRATIS - Corte gratis)` : `${service.name} (${service.price}€)`);
     ids.push(id);
   }
   if (items.length === 0) return null;
@@ -160,6 +177,13 @@ export function priceSelection(
     ids.push(id);
   }
   return { items, lines, serviceIds: ids, subtotal: round2(items.reduce((sum, item) => sum + item.price, 0)) };
+}
+
+/** The services a free cut covers: the fade and the thinning or texturising that go with it. */
+export function freeCutServiceIds(services: CatalogService[]): string[] {
+  return services
+    .filter((s) => s.service_type === "service" && !s.coming_soon && /DEGRADADO|VACIAR|TEXTURIZADO/.test(s.name))
+    .map((s) => s.id);
 }
 
 export function couponDiscount(subtotal: number, coupon: { type: string; value: number } | null): number {

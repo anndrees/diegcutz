@@ -83,3 +83,30 @@ describe("booking rules for the phone app", () => {
     expect(couponDiscount(8, null)).toBe(0);
   });
 });
+
+import { canChangeBooking, freeCutServiceIds, priceSelection as priceFor } from "../src/lib/booking-rules";
+
+describe("changing an appointment", () => {
+  const now = { date: "2026-12-19", minutes: 10 * 60 };
+  test("allows a change with 48 hours' notice and refuses it one minute later", () => {
+    expect(canChangeBooking({ booking_date: "2026-12-21", booking_time: "10:00:00" }, now)).toBe(true);
+    expect(canChangeBooking({ booking_date: "2026-12-21", booking_time: "09:59:00" }, now)).toBe(false);
+  });
+});
+
+describe("a loyalty free cut", () => {
+  const service = (id: string, name: string, price: number) => ({ id, name, price, description: null, service_type: "service", coming_soon: false, included_service_ids: null, extras: [] });
+  const catalog = {
+    services: [service("a", "DEGRADADO", 8), service("b", "VACIAR O TEXTURIZADO", 2), service("c", "CEJAS", 3), { ...service("p", "PACK", 12), service_type: "pack" }],
+    addons: [],
+  };
+  test("covers the fade and the texturising at 0€, always included, and charges the rest", () => {
+    expect(freeCutServiceIds(catalog.services)).toEqual(["a", "b"]);
+    const priced = priceFor(catalog, { packId: null, serviceIds: ["c"], addonIds: [] }, 0, true);
+    expect(priced?.subtotal).toBe(3);
+    expect(priced?.lines).toEqual(["DEGRADADO (GRATIS - Corte gratis)", "VACIAR O TEXTURIZADO (GRATIS - Corte gratis)", "CEJAS (3€)"]);
+  });
+  test("does not combine with a pack", () => {
+    expect(priceFor(catalog, { packId: "p", serviceIds: [], addonIds: [] }, 0, true)).toBeNull();
+  });
+});

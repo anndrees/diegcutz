@@ -285,9 +285,11 @@ export default function AccessScreen() {
             ) : null}
             <Pill label={mode === "entrar" ? "Iniciar sesión" : "Crear cuenta"} busy={busy} style={{ marginTop: 4 }} onPress={() => void submit()} />
             {mode === "entrar" ? (
-              <Tx size={14} color={c.mutedForeground} style={{ textAlign: "center", marginTop: 8 }}>
-                ¿Has olvidado tu contraseña? De momento se recupera desde diegcutz.es.
-              </Tx>
+              <Pressable accessibilityRole="link" className="active:opacity-60" style={{ minHeight: 44, alignItems: "center", justifyContent: "center" }} onPress={() => router.push("/recuperar")}>
+                <Tx font="bodyMedium" size={14} color={c.primary}>
+                  ¿Has olvidado tu contraseña?
+                </Tx>
+              </Pressable>
             ) : null}
           </View>
         </ScrollView>

@@ -35,6 +35,58 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
   return value;
 }
 
+export interface AdminCancelBookingInput {
+  id: string;
+}
+export interface AdminCancelBookingOutput {
+  cancelled: true | "__unknown__";
+}
+/** For the shop's admins: cancels any appointment and frees its slot. */
+export function adminCancelBooking(input: AdminCancelBookingInput): Promise<AdminCancelBookingOutput> {
+  const { id, ...rest } = input;
+  return api.delete<AdminCancelBookingOutput>(`/api/public/admin/bookings/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"cancelled":{"enum":[true]}}}) as AdminCancelBookingOutput);
+}
+
+export interface AdminRescheduleBookingInput {
+  id: string;
+  date: string;
+  time: string;
+}
+export interface AdminRescheduleBookingOutput {
+  date: string;
+  time: string;
+}
+/** For the shop's admins: moves any appointment to another day and hour, with no notice period. */
+export function adminRescheduleBooking(input: AdminRescheduleBookingInput): Promise<AdminRescheduleBookingOutput> {
+  const { id, ...rest } = input;
+  return api.patch<AdminRescheduleBookingOutput>(`/api/public/admin/bookings/${encodeURIComponent(String(id))}`, rest);
+}
+
+export interface AdminScanLoyaltyInput {
+  token: string;
+}
+export interface AdminScanLoyaltyOutput {
+  fullName: string;
+  username: string;
+  totalVisits: number;
+}
+/** For the shop's admins: adds a stamp to the customer whose loyalty card was scanned. */
+export function adminScanLoyalty(input: AdminScanLoyaltyInput): Promise<AdminScanLoyaltyOutput> {
+  return api.post<AdminScanLoyaltyOutput>(`/api/public/admin/loyalty-scan`, input);
+}
+
+export interface CancelBookingInput {
+  id: string;
+}
+export interface CancelBookingOutput {
+  cancelled: true | "__unknown__";
+}
+/** Cancels the signed-in customer's appointment, with 48 hours' notice; the slot is free again. */
+export function cancelBooking(input: CancelBookingInput): Promise<CancelBookingOutput> {
+  const { id, ...rest } = input;
+  return api.delete<CancelBookingOutput>(`/api/public/bookings/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"cancelled":{"enum":[true]}}}) as CancelBookingOutput);
+}
+
 export interface CheckUsernameInput {
   username: string;
 }
@@ -58,6 +110,7 @@ export interface CreateBookingInput {
    * @maxItems 20
    */
   addonIds?: string[];
+  freeCut?: boolean;
   couponCode?: string;
   playlistUrl?: string;
 }
@@ -79,6 +132,99 @@ export interface DeleteMyAccountOutput {
 /** Deletes the signed-in customer's account with its bookings, ratings and loyalty. */
 export function deleteMyAccount(): Promise<DeleteMyAccountOutput> {
   return api.delete<DeleteMyAccountOutput>(`/api/public/account`).then((data) => _knownEnums(data, {"props":{"deleted":{"enum":[true]}}}) as DeleteMyAccountOutput);
+}
+
+export interface FinishPasswordChangeOutput {
+  done: true | "__unknown__";
+}
+/** Marks the temporary password the shop gave as replaced, after the customer set their own. */
+export function finishPasswordChange(): Promise<FinishPasswordChangeOutput> {
+  return api.post<FinishPasswordChangeOutput>(`/api/public/profile`).then((data) => _knownEnums(data, {"props":{"done":{"enum":[true]}}}) as FinishPasswordChangeOutput);
+}
+
+export interface GetAdminChatInput {
+  id: string;
+}
+export interface GetAdminChatOutput {
+  fullName: string;
+  username: string;
+  messages: {
+    id: string;
+    text: string;
+    from: "customer" | "shop" | "__unknown__";
+    sentAt: string;
+  }[];
+}
+/** For the shop's admins: one customer conversation, oldest message first; reading it marks it read. */
+export function getAdminChat(input: GetAdminChatInput): Promise<GetAdminChatOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetAdminChatOutput>(`/api/public/admin/chats/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"messages":{"items":{"props":{"from":{"enum":["customer","shop"]}}}}}}) as GetAdminChatOutput);
+}
+
+export interface GetAdminClientInput {
+  id: string;
+}
+export interface GetAdminClientOutput {
+  id: string;
+  fullName: string;
+  username: string;
+  contactMethod: string;
+  contact: string;
+  memberSince: string | null;
+  banned: boolean;
+  stamps: number;
+  totalVisits: number;
+  freeCuts: number;
+  membershipName: string | null;
+  upcoming: {
+    id: string;
+    date: string;
+    time: string;
+    services: string[];
+    total: number;
+  }[];
+  past: {
+    id: string;
+    date: string;
+    time: string;
+    services: string[];
+    total: number;
+  }[];
+}
+/** For the shop's admins: one customer's details, loyalty, membership and appointments. */
+export function getAdminClient(input: GetAdminClientInput): Promise<GetAdminClientOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetAdminClientOutput>(`/api/public/admin/clients/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface GetAdminDayInput {
+  date?: string;
+}
+export interface GetAdminDayOutput {
+  date: string;
+  today: string;
+  closure: {
+    active: boolean;
+    reason: string;
+  };
+  unreadChats: number;
+  count: number;
+  revenue: number;
+  bookings: {
+    id: string;
+    time: string;
+    clientName: string;
+    clientContact: string;
+    userId: string | null;
+    services: string[];
+    total: number;
+    cancelled: boolean;
+    playlistUrl: string | null;
+  }[];
+}
+/** For the shop's admins: one day's appointments with who booked them, and the day's figures. */
+export function getAdminDay(input: GetAdminDayInput = {}): Promise<GetAdminDayOutput> {
+  return api.get<GetAdminDayOutput>(`/api/public/admin/day` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
 export interface GetAppLinksOutput {
@@ -141,6 +287,23 @@ export function getBookingCatalog(): Promise<GetBookingCatalogOutput> {
   return api.get<GetBookingCatalogOutput>(`/api/public/booking-catalog`);
 }
 
+export interface GetChatInput {
+  peek?: boolean;
+}
+export interface GetChatOutput {
+  messages: {
+    id: string;
+    text: string;
+    from: "customer" | "shop" | "__unknown__";
+    sentAt: string;
+  }[];
+  unread: number;
+}
+/** The signed-in customer's conversation with the shop, oldest message first; reading it marks it read. */
+export function getChat(input: GetChatInput = {}): Promise<GetChatOutput> {
+  return api.get<GetChatOutput>(`/api/public/chat` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"messages":{"items":{"props":{"from":{"enum":["customer","shop"]}}}}}}) as GetChatOutput);
+}
+
 export interface GetHomeOutput {
   igEnabled: boolean;
   stories: {
@@ -182,6 +345,19 @@ export function getHome(): Promise<GetHomeOutput> {
   return api.get<GetHomeOutput>(`/api/public/home`);
 }
 
+export interface GetLoyaltyOutput {
+  enabled: boolean;
+  stamps: number;
+  totalVisits: number;
+  freeCuts: number;
+  qrToken: string | null;
+  freeCutServices: string[];
+}
+/** The signed-in customer's loyalty card: stamps, free cuts and the code the shop scans. */
+export function getLoyalty(): Promise<GetLoyaltyOutput> {
+  return api.get<GetLoyaltyOutput>(`/api/public/loyalty`);
+}
+
 export interface GetMeOutput {
   fullName: string;
   username: string;
@@ -190,10 +366,30 @@ export interface GetMeOutput {
     name: string;
     extrasDiscountPercent: number;
   } | null;
+  mustChangePassword?: boolean;
+  isAdmin?: boolean;
 }
 /** The signed-in customer: name, booking restriction and membership discount. */
 export function getMe(): Promise<GetMeOutput> {
   return api.get<GetMeOutput>(`/api/public/me`);
+}
+
+export interface GetProfileOutput {
+  fullName: string;
+  username: string;
+  contactMethod: string;
+  contactValue: string;
+  achievements: {
+    id: string;
+    name: string;
+    description: string;
+    icon: string;
+    awardedAt: string | null;
+  }[];
+}
+/** The signed-in customer's own details and every achievement, earned or not. */
+export function getProfile(): Promise<GetProfileOutput> {
+  return api.get<GetProfileOutput>(`/api/public/profile`);
 }
 
 export interface JoinGiveawayInput {
@@ -205,6 +401,41 @@ export interface JoinGiveawayOutput {
 /** Enters the signed-in person in a giveaway that is running now. */
 export function joinGiveaway(input: JoinGiveawayInput): Promise<JoinGiveawayOutput> {
   return api.post<JoinGiveawayOutput>(`/api/public/giveaways`, input).then((data) => _knownEnums(data, {"props":{"joined":{"enum":[true]}}}) as JoinGiveawayOutput);
+}
+
+export interface ListAdminChatsOutput {
+  chats: {
+    id: string;
+    fullName: string;
+    username: string;
+    lastMessage: string;
+    lastAt: string;
+    unread: boolean;
+    archived: boolean;
+  }[];
+}
+/** For the shop's admins: customer conversations, the latest first. */
+export function listAdminChats(): Promise<ListAdminChatsOutput> {
+  return api.get<ListAdminChatsOutput>(`/api/public/admin/chats`);
+}
+
+export interface ListAdminClientsInput {
+  search?: string;
+}
+export interface ListAdminClientsOutput {
+  total: number;
+  clients: {
+    id: string;
+    fullName: string;
+    username: string;
+    contact: string;
+    banned: boolean;
+    restricted: boolean;
+  }[];
+}
+/** For the shop's admins: customers by name or username, newest first. */
+export function listAdminClients(input: ListAdminClientsInput = {}): Promise<ListAdminClientsOutput> {
+  return api.get<ListAdminClientsOutput>(`/api/public/admin/clients` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
 export interface ListGiveawaysOutput {
@@ -250,9 +481,24 @@ export interface ListMyBookingsOutput {
     time: string;
     services: string[];
     total: number;
+    canChange: boolean;
+    serviceIds: string[];
+    rating: number | null;
+    ratingComment: string | null;
+  }[];
+  past: {
+    id: string;
+    date: string;
+    time: string;
+    services: string[];
+    total: number;
+    canChange: boolean;
+    serviceIds: string[];
+    rating: number | null;
+    ratingComment: string | null;
   }[];
 }
-/** The signed-in customer's appointments from today on, soonest first. */
+/** The signed-in customer's appointments: the ones to come, soonest first, and the past ones, newest first. */
 export function listMyBookings(): Promise<ListMyBookingsOutput> {
   return api.get<ListMyBookingsOutput>(`/api/public/bookings`);
 }
@@ -267,6 +513,7 @@ export interface QuoteBookingInput {
    * @maxItems 20
    */
   addonIds?: string[];
+  freeCut?: boolean;
   couponCode?: string;
 }
 export interface QuoteBookingOutput {
@@ -289,6 +536,91 @@ export function quoteBooking(input: QuoteBookingInput = {}): Promise<QuoteBookin
   return api.post<QuoteBookingOutput>(`/api/public/booking-quote`, input);
 }
 
+export interface RateBookingInput {
+  bookingId: string;
+  rating: number;
+  comment?: string;
+}
+export interface RateBookingOutput {
+  rating: number;
+}
+/** Rates one of the signed-in customer's past appointments, once. */
+export function rateBooking(input: RateBookingInput): Promise<RateBookingOutput> {
+  return api.post<RateBookingOutput>(`/api/public/ratings`, input);
+}
+
+export interface ReplyAdminChatInput {
+  id: string;
+  message: string;
+}
+export interface ReplyAdminChatOutput {
+  id: string;
+  text: string;
+  from: "customer" | "shop" | "__unknown__";
+  sentAt: string;
+}
+/** For the shop's admins: answers a customer in their conversation and tells them. */
+export function replyAdminChat(input: ReplyAdminChatInput): Promise<ReplyAdminChatOutput> {
+  const { id, ...rest } = input;
+  return api.post<ReplyAdminChatOutput>(`/api/public/admin/chats/${encodeURIComponent(String(id))}`, rest).then((data) => _knownEnums(data, {"props":{"from":{"enum":["customer","shop"]}}}) as ReplyAdminChatOutput);
+}
+
+export interface RequestPasswordResetInput {
+  identifier: string;
+}
+export interface RequestPasswordResetOutput {
+  requested: true | "__unknown__";
+}
+/** Asks the shop for a new password for a username or phone. The answer never says whether the account exists. */
+export function requestPasswordReset(input: RequestPasswordResetInput): Promise<RequestPasswordResetOutput> {
+  return api.post<RequestPasswordResetOutput>(`/api/public/password-reset`, input).then((data) => _knownEnums(data, {"props":{"requested":{"enum":[true]}}}) as RequestPasswordResetOutput);
+}
+
+export interface RescheduleBookingInput {
+  id: string;
+  date: string;
+  time: string;
+}
+export interface RescheduleBookingOutput {
+  id: string;
+  date: string;
+  time: string;
+  services: string[];
+  total: number;
+}
+/** Moves the signed-in customer's appointment to another free slot, with 48 hours' notice. */
+export function rescheduleBooking(input: RescheduleBookingInput): Promise<RescheduleBookingOutput> {
+  const { id, ...rest } = input;
+  return api.patch<RescheduleBookingOutput>(`/api/public/bookings/${encodeURIComponent(String(id))}`, rest);
+}
+
+export interface SendChatMessageInput {
+  message: string;
+}
+export interface SendChatMessageOutput {
+  id: string;
+  text: string;
+  from: "customer" | "shop" | "__unknown__";
+  sentAt: string;
+}
+/** Sends the shop a message from the signed-in customer. */
+export function sendChatMessage(input: SendChatMessageInput): Promise<SendChatMessageOutput> {
+  return api.post<SendChatMessageOutput>(`/api/public/chat`, input).then((data) => _knownEnums(data, {"props":{"from":{"enum":["customer","shop"]}}}) as SendChatMessageOutput);
+}
+
+export interface SetAdminClosureInput {
+  active: boolean;
+  reason?: string;
+}
+export interface SetAdminClosureOutput {
+  active: boolean;
+  reason: string;
+}
+/** For the shop's admins: opens or closes booking for everyone, with the reason customers read. */
+export function setAdminClosure(input: SetAdminClosureInput): Promise<SetAdminClosureOutput> {
+  return api.put<SetAdminClosureOutput>(`/api/public/admin/closure`, input);
+}
+
 export interface SignInWithUsernameInput {
   username: string;
   password: string;
@@ -300,4 +632,17 @@ export interface SignInWithUsernameOutput {
 /** Signs a customer in with their username and password and returns the session. */
 export function signInWithUsername(input: SignInWithUsernameInput): Promise<SignInWithUsernameOutput> {
   return api.post<SignInWithUsernameOutput>(`/api/public/sign-in`, input);
+}
+
+export interface UpdateProfileInput {
+  fullName?: string;
+  username?: string;
+}
+export interface UpdateProfileOutput {
+  fullName: string;
+  username: string;
+}
+/** Changes the signed-in customer's name or username. */
+export function updateProfile(input: UpdateProfileInput = {}): Promise<UpdateProfileOutput> {
+  return api.patch<UpdateProfileOutput>(`/api/public/profile`, input);
 }

@@ -56,6 +56,9 @@ export function useAccount() {
   return { ready: state.ready, signedIn: !!state.session, me: state.me };
 }
 
+/** Reads the signed-in person again, after they change their name, username or password. */
+export const refreshMe = () => loadMe(snapshot.session);
+
 export const USERNAME_PATTERN = /^[a-z0-9_.]+$/;
 export const cleanUsername = (value: string) => value.toLowerCase().trim().replace(/[^a-z0-9_.]/g, "");
 
@@ -110,4 +113,14 @@ export async function register(input: Registration): Promise<"signed-in" | "conf
 
 export async function signOut(): Promise<void> {
   await supabase.auth.signOut();
+}
+
+/** Sets a new password. `current` is checked first, except for the temporary password the shop handed over. */
+export async function changePassword(next: string, current?: string): Promise<void> {
+  if (current !== undefined) {
+    if (!snapshot.me) throw new Error("not signed in");
+    await signInWithUsername({ username: snapshot.me.username, password: current });
+  }
+  const { error } = await supabase.auth.updateUser({ password: next });
+  if (error) throw error;
 }

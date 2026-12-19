@@ -17,13 +17,20 @@ type Catalog = GetBookingCatalogOutput;
 /** What the selection costs before any coupon, from the catalog's own prices. The server prices the booking itself. */
 export function selectionLines(catalog: Catalog | null, draft: Draft) {
   if (!catalog) return [];
-  const pack = catalog.packs.find((p) => p.id === draft.packId);
+  const pack = draft.freeCut ? undefined : catalog.packs.find((p) => p.id === draft.packId);
+  const free = draft.freeCut ? freeCutIds(catalog) : [];
   return [
     ...(pack ? [{ label: pack.name, price: pack.price }] : []),
-    ...catalog.services.filter((s) => draft.serviceIds.includes(s.id)).map((s) => ({ label: s.name, price: s.price })),
+    ...catalog.services
+      .filter((s) => free.includes(s.id) || draft.serviceIds.includes(s.id))
+      .map((s) => ({ label: s.name, price: free.includes(s.id) ? 0 : s.price })),
     ...catalog.addons.filter((a) => draft.addonIds.includes(a.id)).map((a) => ({ label: a.name, price: a.price })),
   ];
 }
+
+/** The services a loyalty free cut covers, as the server decides them: the fade and the thinning or texturising. */
+export const freeCutIds = (catalog: Catalog) =>
+  catalog.services.filter((s) => !s.comingSoon && /DEGRADADO|VACIAR|TEXTURIZADO/.test(s.name)).map((s) => s.id);
 
 export function StepHeading({ kicker, title, accent, icon }: { kicker: string; title: string; accent: string; icon: ReactNode }) {
   const c = useThemeColors();
@@ -122,7 +129,8 @@ function Option({ name, detail, price, selected, disabled, onPress }: { name: st
 
 export function ServicesStep({ catalog, draft }: { catalog: Catalog; draft: Draft }) {
   const c = useThemeColors();
-  const pack = catalog.packs.find((p) => p.id === draft.packId) ?? null;
+  const pack = draft.freeCut ? null : (catalog.packs.find((p) => p.id === draft.packId) ?? null);
+  const free = draft.freeCut ? freeCutIds(catalog) : [];
   const nameOf = (id: string) => catalog.services.find((s) => s.id === id)?.name;
   const playlist = draft.playlistUrl.trim();
   return (
@@ -143,7 +151,17 @@ export function ServicesStep({ catalog, draft }: { catalog: Catalog; draft: Draf
         </Pressable>
       </View>
 
-      {catalog.packs.length > 0 ? (
+      {draft.freeCut ? (
+        <View style={{ gap: 10, padding: 16, borderWidth: 1, borderColor: alpha(c.primary, 0.5), backgroundColor: alpha(c.primary, 0.08) }}>
+          <Tx font="bodyBold" size={15} color={c.primary}>
+            Corte gratis de fidelización
+          </Tx>
+          <Tx size={13.6}>El corte va incluido a 0 €. Puedes añadir otros servicios, que se cobran aparte.</Tx>
+          <Pill tone="soft" height={44} label="Reservar sin corte gratis" onPress={() => setDraft({ freeCut: false })} />
+        </View>
+      ) : null}
+
+      {!draft.freeCut && catalog.packs.length > 0 ? (
         <View style={{ gap: 12 }}>
           <GroupHeading icon={<Sparkles size={24} color={c.primary} />} title="Packs" detail="Un pack ya incluye sus servicios" />
           {catalog.packs.map((p) => (
@@ -165,17 +183,21 @@ export function ServicesStep({ catalog, draft }: { catalog: Catalog; draft: Draf
       ) : null}
 
       <View style={{ gap: 12 }}>
-        <GroupHeading icon={<Sparkles size={24} color={c.primary} />} title="Servicios Adicionales" detail="Puedes seleccionar varios servicios" />
+        <GroupHeading
+          icon={<Sparkles size={24} color={c.primary} />}
+          title={draft.freeCut ? "Servicios" : "Servicios Adicionales"}
+          detail={draft.freeCut ? "Tu corte gratis ya está incluido" : "Puedes seleccionar varios servicios"}
+        />
         {catalog.services.map((s) => {
           const included = !!pack?.includedServiceIds.includes(s.id);
           return (
             <Option
               key={s.id}
               name={s.name}
-              detail={s.comingSoon ? "Próximamente" : included ? "Incluido en el pack" : s.description}
-              price={s.price}
-              selected={draft.serviceIds.includes(s.id)}
-              disabled={s.comingSoon || included}
+              detail={free.includes(s.id) ? "GRATIS · Incluido" : s.comingSoon ? "Próximamente" : included ? "Incluido en el pack" : s.description}
+              price={free.includes(s.id) ? 0 : s.price}
+              selected={free.includes(s.id) || draft.serviceIds.includes(s.id)}
+              disabled={s.comingSoon || included || free.includes(s.id)}
               onPress={() => setDraft({ serviceIds: toggle(draft.serviceIds, s.id) })}
             />
           );
@@ -294,6 +316,7 @@ export function ConfirmStep({ draft, lines, quote, signedIn, code, onCode, check
         <Dashed color={alpha(c.foreground, 0.3)} />
       </View>
 
+      {draft.freeCut ? null : (
       <View style={{ gap: 12.8, paddingVertical: 8 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
           <Ticket size={16} color={c.primary} />
@@ -335,6 +358,7 @@ export function ConfirmStep({ draft, lines, quote, signedIn, code, onCode, check
           </Tx>
         ) : null}
       </View>
+      )}
 
       {!signedIn ? (
         <Pill label="Iniciar sesión / Registrarse" height={52} onPress={onSignIn} />

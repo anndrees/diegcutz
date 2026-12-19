@@ -11,6 +11,8 @@ export type Draft = {
   time: string | null;
   couponCode: string;
   playlistUrl: string;
+  /** Spends a loyalty free cut: its services are included at 0 €, with no pack and no coupon. */
+  freeCut: boolean;
   confirmed: CreateBookingOutput | null;
 };
 
@@ -22,6 +24,7 @@ const empty: Draft = {
   time: null,
   couponCode: "",
   playlistUrl: "",
+  freeCut: false,
   confirmed: null,
 };
 
@@ -39,6 +42,11 @@ export function setDraft(next: Partial<Draft>) {
 export function reconcileDraftAvailability(days: { date: string; slots: { time: string; free: boolean }[] }[]) {
   const chosen = days.find((day) => day.date === draft.date)?.slots.find((slot) => slot.time === draft.time);
   if (draft.time && !chosen?.free) setDraft({ time: null });
+}
+
+/** Starts a booking over, such as a free cut from the loyalty card. */
+export function resetDraft(next: Partial<Draft> = {}) {
+  setDraft({ ...empty, ...next });
 }
 
 /** After a confirmed booking: keeps only what the success screen shows. */

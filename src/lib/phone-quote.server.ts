@@ -11,19 +11,21 @@ type CouponResult = { valid: boolean; error?: string; coupon_id?: string; code?:
 export async function quoteSelection(
   supabase: SupabaseClient<Database>,
   userId: string,
-  input: { packId?: string | null | undefined; serviceIds: string[]; addonIds: string[]; couponCode?: string | undefined },
+  input: { packId?: string | null | undefined; serviceIds: string[]; addonIds: string[]; couponCode?: string | undefined; freeCut?: boolean | undefined },
 ) {
   const [catalog, membership] = await Promise.all([loadCatalog(supabase), loadAddonDiscount(supabase, userId)]);
   const priced = priceSelection(
     catalog,
     { packId: input.packId ?? null, serviceIds: input.serviceIds, addonIds: input.addonIds },
     membership?.percent ?? 0,
+    input.freeCut === true,
   );
   if (!priced) return null;
 
   let coupon: { valid: boolean; code: string; message: string; id: string | null } | null = null;
   let discount = 0;
-  if (input.couponCode) {
+  // A free cut takes no coupon, as on the website.
+  if (input.couponCode && !input.freeCut) {
     const { data, error } = await supabase.rpc("validate_coupon", {
       p_code: input.couponCode,
       p_user_id: userId,
