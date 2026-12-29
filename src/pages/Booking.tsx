@@ -28,6 +28,7 @@ import { StyleAdvisor } from "@/components/booking/StyleAdvisor";
 import { BookingConfirmation } from "@/components/booking/BookingConfirmation";
 import { CustomerPage } from "@/components/customer/CustomerPage";
 import { isClosureError } from "@/hooks/useTemporaryClosure";
+import { HANDOVER_REFUSAL, LAST_BOOKING_DATE, isHandoverError } from "@/lib/grade-one-transition";
 import { RejectedBookingScreen } from "@/components/closure/RejectedBookingScreen";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
@@ -544,7 +545,9 @@ const Booking = () => {
     const limit = new Date();
     limit.setMonth(limit.getMonth() + 2);
     limit.setHours(23, 59, 59, 999);
-    return limit;
+    // Nothing is booked here from 4 January on: DIEGCUTZ moves to Grade One.
+    const last = new Date(`${LAST_BOOKING_DATE}T23:59:59.999`);
+    return limit > last ? last : limit;
   })();
 
   const isDayDisabled = (date: Date): boolean => {
@@ -944,6 +947,10 @@ const Booking = () => {
       if (isClosureError(error)) {
         const m = /Motivo: ([\s\S]*)$/.exec(error.message || "");
         setClosureRejection(m?.[1] ?? "");
+        return;
+      }
+      if (isHandoverError(error)) {
+        toast({ title: "Reservas cerradas", description: HANDOVER_REFUSAL, variant: "destructive" });
         return;
       }
       // The database guards the slot, so a duplicate means someone confirmed it first.

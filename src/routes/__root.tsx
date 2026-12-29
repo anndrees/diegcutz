@@ -29,6 +29,8 @@ import { KonamiCode } from "@/components/fx/KonamiCode";
 import { AdminAppearanceProvider } from "@/components/admin/AdminAppearance";
 import { TemporaryClosureProvider } from "@/hooks/useTemporaryClosure";
 import { ClosureModal } from "@/components/closure/ClosureModal";
+import { GradeOneFarewell, GradeOneNotice } from "@/components/gradeone/GradeOneNotice";
+import { useHandover } from "@/hooks/useHandover";
 import NotFound from "@/pages/NotFound";
 import appCss from "../styles.css?url";
 // The app-wide visual identity must load after the legacy global styles above.
@@ -127,6 +129,11 @@ function AppContent() {
     refreshProfile,
   } = useAuth();
 
+  const handedOver = useHandover();
+
+  // From 4 January the farewell replaces the whole site; the admin panel keeps its own sign-in.
+  if (handedOver && !location.pathname.startsWith("/admin")) return <GradeOneFarewell />;
+
   if (location.pathname === "/paradox-run" || location.pathname === "/tilt-fade") return <Outlet />;
 
   if (user && requiresPasswordChange) {
@@ -163,6 +170,7 @@ function AppContent() {
       <FloatingChat />
       <InstallPrompt />
       <ClosureModal />
+      {!handedOver && <GradeOneNotice />}
     </>
   );
 }

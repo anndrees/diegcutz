@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LAST_BOOKING_DATE } from "@/lib/grade-one-transition";
 import {
   Dialog,
   DialogContent,
@@ -237,7 +238,7 @@ export const CancelBookingDialog = ({
                   mode="single"
                   selected={selectedDate}
                   onSelect={handleDateSelect}
-                  disabled={(date) => date < new Date()}
+                  disabled={(date) => date < new Date() || date > new Date(`${LAST_BOOKING_DATE}T23:59:59.999`)}
                   className="rounded-md border"
                 />
               </div>

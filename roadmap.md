@@ -179,3 +179,9 @@
 - [ ] Entrar con Google en la app: App Store exige ofrecer también «Entrar con Apple», que no se puede montar con este Supabase.
 - [x] Resto de la administración en la app: servicios, packs y extras, horarios y días especiales, cupones, sorteos con ganador, planes y membresía por cliente, portada (retirar historias, cinta de frases), estadísticas y avisos a todos. Crear historias y editar ventajas de planes sigue en la web.
 - [x] Foto de perfil, cambio de teléfono o correo (también corregido en la web: ahora cambia el acceso a la vez), encuesta y detalle de la membresía en el perfil de la app.
+
+## Traspaso a Grade One 2.0
+- [x] Aviso en cada visita, aviso permanente desde el 4 de enero y límite de reservas el 3 de enero.
+- [ ] Poner el enlace de reservas de Grade One en el botón (espera a que Andrés lo pase).
+- [ ] Publicar la web con el aviso (espera el visto bueno de Andrés tras verlo en la vista previa).
+- La app del teléfono queda aparcada: no se sube a las tiendas.

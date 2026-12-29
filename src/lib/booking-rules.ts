@@ -1,3 +1,4 @@
+import { LAST_BOOKING_DATE } from "./grade-one-transition";
 // Booking rules shared by the phone app's operations: one-hour slots from the weekly hours, the two-month
 // window, the same-day cutoff and the price of a selection. Pure, so the same rules can be tested.
 
@@ -55,11 +56,12 @@ export function addDays(key: string, days: number): string {
   return toKey(date);
 }
 
-/** Bookings are accepted up to two months ahead. */
+/** Bookings are accepted up to two months ahead, and never past the last day before the move to Grade One. */
 export function lastBookableDate(today: string): string {
   const date = fromKey(today);
   date.setUTCMonth(date.getUTCMonth() + 2);
-  return toKey(date);
+  const limit = toKey(date);
+  return limit > LAST_BOOKING_DATE ? LAST_BOOKING_DATE : limit;
 }
 
 /** Every one-hour slot of a day, as minutes from midnight; a slot must fit whole inside its range. */

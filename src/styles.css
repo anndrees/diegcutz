@@ -25,6 +25,7 @@
 @import "./components/mobile/mobile-app.css";
 @import "./components/stories/stories.css";
 @import "./components/closure/closure.css";
+@import "./components/gradeone/gradeone.css";
 @import "./components/admin/admin-booking-calendar.css";
 @import "./styles/legacy-components.css";
 @import "./styles/tailwind-utilities.css";
