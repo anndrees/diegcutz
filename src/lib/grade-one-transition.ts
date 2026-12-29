@@ -2,6 +2,8 @@
 export const LAST_BOOKING_DATE = "2027-01-03";
 /** 4 January 2027 at 00:00 in the shop's time zone (Europe/Madrid, UTC+1 in winter). */
 export const HANDOVER_AT = Date.parse("2027-01-03T23:00:00Z");
+/** Grade One's Instagram, opened from the animated logo. */
+export const GRADE_ONE_INSTAGRAM_URL = "https://www.instagram.com/grade0ne2.0/";
 /** Grade One's booking page; while empty the button stays disabled. */
 export const GRADE_ONE_BOOKING_URL: string = "";
 

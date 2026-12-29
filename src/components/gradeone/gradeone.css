@@ -12,13 +12,16 @@ body > .go-screen[role="dialog"] { inset: 0; left: 0; top: 0; transform: none; w
 .go-screen--page { position: relative; inset: auto; z-index: auto; min-height: 100dvh; height: auto; }
 .go-layout { width: 100%; max-width: 1120px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 72px; }
 .go-layout__logo { display: flex; justify-content: center; }
+.go-logo-link { display: block; width: 100%; max-width: 440px; border-radius: 8px; transition: transform .25s ease; }
+.go-logo-link:hover { transform: scale(1.03); }
+.go-logo-link:focus-visible { outline: 3px solid #d80373; outline-offset: 6px; }
 .go-logo { width: 100%; max-width: 440px; height: auto; display: block; overflow: visible; }
-.go-logo__stroke { fill: none; stroke: #000; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: go-draw 1.15s cubic-bezier(.65, 0, .25, 1) both; }
-.go-logo__fill { fill: #000; opacity: 0; animation: go-fill .8s ease-out both; }
+.go-logo__stroke { fill: none; stroke: #000; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: go-draw 12s cubic-bezier(.65, 0, .25, 1) infinite both; }
+.go-logo__fill { fill: #000; opacity: 0; animation: go-fill 12s ease-in-out infinite both; }
 .go-logo--waiting .go-logo__stroke, .go-logo--waiting .go-logo__fill { animation-play-state: paused; }
 .go-logo__pink .go-logo__stroke { stroke: #d80373; }
 .go-logo__pink .go-logo__fill { fill: #d80373; }
-.go-logo__tag .go-logo__stroke { stroke-width: 1.2; animation-duration: .7s; }
+.go-logo__tag .go-logo__stroke { stroke-width: 1.2; }
 .go-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; font: 800 11px var(--dc-display); letter-spacing: .08em; color: #6b6b6b; }
 .go-kicker svg { width: 14px; height: 14px; color: #d80373; }
 .go-title { margin: 0; font: 900 64px/.98 var(--dc-display); letter-spacing: -.025em; color: #141414; text-wrap: balance; }
@@ -33,13 +36,14 @@ body > .go-screen[role="dialog"] { inset: 0; left: 0; top: 0; transform: none; w
 .go-button svg { width: 18px; height: 18px; }
 .go-button:disabled { background: #e7e7e7; color: #8a8a8a; cursor: not-allowed; }
 .go-soon { font: 800 11px var(--dc-display); letter-spacing: .08em; text-transform: uppercase; color: #d80373; }
-@keyframes go-draw { to { stroke-dashoffset: 0; } }
-@keyframes go-fill { to { opacity: 1; } }
+/* One 12 s loop: each contour is drawn, the lettering fills, holds, empties, and the contours are undrawn in the same order. */
+@keyframes go-draw { 0% { stroke-dashoffset: 1; } 10%, 75% { stroke-dashoffset: 0; } 85%, 100% { stroke-dashoffset: 1; } }
+@keyframes go-fill { 0% { opacity: 0; } 7%, 47% { opacity: 1; } 54%, 100% { opacity: 0; } }
 @keyframes go-reveal { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 899px) {
   .go-screen { padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
   .go-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .go-logo { max-width: 230px; }
+  .go-logo-link { max-width: 230px; }
   .go-title { font-size: 40px; }
   .go-copy { margin-top: 20px; font-size: 15px; }
   .go-actions { margin-top: 24px; }

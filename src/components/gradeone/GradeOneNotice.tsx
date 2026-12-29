@@ -1,14 +1,18 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowRight, Check } from "lucide-react";
 import { useLocation } from "@/lib/router-compat";
-import { GRADE_ONE_BOOKING_URL } from "@/lib/grade-one-transition";
+import { GRADE_ONE_BOOKING_URL, GRADE_ONE_INSTAGRAM_URL } from "@/lib/grade-one-transition";
 import { GradeOneLogo } from "./GradeOneLogo";
 
 function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="go-layout">
-      <div className="go-layout__logo"><GradeOneLogo /></div>
+      <div className="go-layout__logo">
+        <a className="go-logo-link" href={GRADE_ONE_INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram de Grade One 2.0 (se abre en otra pestaña)">
+          <GradeOneLogo />
+        </a>
+      </div>
       <div className="go-layout__text">
         <p className="go-kicker">DIEGCUTZ <ArrowRight aria-hidden="true" /> GRADE ONE 2.0</p>
         {children}
@@ -20,13 +24,15 @@ function Layout({ children }: { children: ReactNode }) {
 /** Until 3 January: shown on every visit, closed with one button so customers can keep booking. */
 export function GradeOneNotice() {
   const [open, setOpen] = useState(true);
+  const understood = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
   if (!open || pathname.startsWith("/admin") || pathname === "/tv") return null;
   return (
     <DialogPrimitive.Root open onOpenChange={next => { if (!next) setOpen(false); }}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="go-backdrop" />
-        <DialogPrimitive.Content className="go-screen" aria-describedby="go-notice-text" onInteractOutside={event => event.preventDefault()}>
+        <DialogPrimitive.Content className="go-screen" aria-describedby="go-notice-text" onInteractOutside={event => event.preventDefault()}
+          onOpenAutoFocus={event => { event.preventDefault(); understood.current?.focus(); }}>
           <Layout>
             <DialogPrimitive.Title asChild><h2 className="go-title">Gracias por cada corte.</h2></DialogPrimitive.Title>
             <div id="go-notice-text" className="go-copy">
@@ -38,7 +44,7 @@ export function GradeOneNotice() {
             <p className="go-sign">— El equipo de DIEGCUTZ</p>
             <div className="go-actions">
               <DialogPrimitive.Close asChild>
-                <button type="button" className="go-button"><Check aria-hidden="true" /> Entendido</button>
+                <button ref={understood} type="button" className="go-button"><Check aria-hidden="true" /> Entendido</button>
               </DialogPrimitive.Close>
             </div>
           </Layout>
