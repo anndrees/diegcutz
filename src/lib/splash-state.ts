@@ -1,11 +1,14 @@
-/** Whether the entry splash has finished leaving; whatever must animate after it waits for this. */
-let done = false;
+/** Where the entry splash stands; whatever must animate after it waits only while it is really playing. */
+type SplashPhase = "idle" | "playing" | "done";
+let phase: SplashPhase = "idle";
 const listeners = new Set<() => void>();
-
-export function markSplashDone(): void {
-  if (done) return;
-  done = true;
+const set = (next: SplashPhase) => {
+  if (phase === next || phase === "done") return;
+  phase = next;
   listeners.forEach(listener => listener());
-}
+};
+
+export const markSplashPlaying = (): void => set("playing");
+export const markSplashDone = (): void => set("done");
 export const subscribeSplash = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
-export const splashDone = () => done;
+export const splashPhase = (): SplashPhase => phase;

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { markSplashDone } from "@/lib/splash-state";
+import { markSplashDone, markSplashPlaying } from "@/lib/splash-state";
 import logoLight from "@/assets/logo-dc-light.png";
 
 const TEXT = "DIEGCUTZ";
@@ -16,6 +16,7 @@ export const SplashScreen = () => {
 
   useEffect(() => {
     if (!visible) return;
+    markSplashPlaying();
     const total = reduced ? 1000 : 2300;
     const start = performance.now();
     let raf = 0;
@@ -28,6 +29,9 @@ export const SplashScreen = () => {
     const t = setTimeout(() => setVisible(false), total);
     return () => { clearTimeout(t); cancelAnimationFrame(raf); };
   }, [visible, reduced]);
+
+  // If the splash is torn down without leaving, nothing may keep waiting for it.
+  useEffect(() => markSplashDone, []);
 
   return (
     <AnimatePresence onExitComplete={markSplashDone}>
