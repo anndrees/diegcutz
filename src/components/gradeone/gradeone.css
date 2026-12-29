@@ -18,7 +18,6 @@ body > .go-screen[role="dialog"] { inset: 0; left: 0; top: 0; transform: none; w
 .go-logo { width: 100%; max-width: 440px; height: auto; display: block; overflow: visible; }
 .go-logo__stroke { fill: none; stroke: #000; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: go-draw 12s cubic-bezier(.65, 0, .25, 1) infinite both; }
 .go-logo__fill { fill: #000; opacity: 0; animation: go-fill 12s ease-in-out infinite both; }
-.go-logo--waiting .go-logo__stroke, .go-logo--waiting .go-logo__fill { animation-play-state: paused; }
 .go-logo__pink .go-logo__stroke { stroke: #d80373; }
 .go-logo__pink .go-logo__fill { fill: #d80373; }
 .go-logo__tag .go-logo__stroke { stroke-width: 1.2; }
@@ -55,5 +54,4 @@ body > .go-screen[role="dialog"] { inset: 0; left: 0; top: 0; transform: none; w
   .go-screen { animation: none; }
   .go-logo__stroke { animation: none; stroke-dashoffset: 0; opacity: 0; }
   .go-logo__fill { animation: none; opacity: 1; }
-  .go-logo--waiting .go-logo__fill { opacity: 0; }
 }

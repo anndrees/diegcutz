@@ -2,7 +2,6 @@ import { useEffect, type ReactNode } from "react";
 import type { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
 import {
-  ClientOnly,
   HeadContent,
   Outlet,
   Scripts,
@@ -22,7 +21,6 @@ import { FloatingChat } from "@/components/chat/FloatingChat";
 import { InstallPrompt } from "@/components/pwa/InstallPrompt";
 import { RouteTransition } from "@/components/fx/RouteTransition";
 import { PersistentMobileHeader } from "@/components/mobile/PersistentMobileHeader";
-import { SplashScreen } from "@/components/fx/SplashScreen";
 import { ScrollToTop } from "@/components/fx/ScrollToTop";
 import { MobileTabBar } from "@/components/mobile/MobileTabBar";
 import { KonamiCode } from "@/components/fx/KonamiCode";
@@ -185,7 +183,6 @@ function RootComponent() {
             <Toaster />
             <Sonner />
             <ScrollToTop />
-            <ClientOnly><SplashScreen /></ClientOnly>
             <KonamiCode />
             <TemporaryClosureProvider>
               <AdminAppearanceProvider>

@@ -1,5 +1,3 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { markSplashDone, splashPhase, subscribeSplash } from "@/lib/splash-state";
 import { GRADE_ONE_CONTOURS, GRADE_ONE_VIEWBOX } from "./logo-paths";
 
 const INK = GRADE_ONE_CONTOURS.filter(c => c.tone === "ink");
@@ -16,23 +14,8 @@ const GROUPS = [
 
 /** The Grade One 2.0 logo, drawn stroke by stroke and then filled. Made for a white background only. */
 export function GradeOneLogo({ className = "" }: { className?: string }) {
-  // The drawing waits for the site's entry animation only when that animation is actually playing.
-  const phase = useSyncExternalStore(subscribeSplash, splashPhase, () => "idle" as const);
-  // The entry animation mounts a moment after the page; give it that moment before deciding it is not coming.
-  const [graceOver, setGraceOver] = useState(false);
-  useEffect(() => {
-    const timer = setTimeout(() => setGraceOver(true), 350);
-    return () => clearTimeout(timer);
-  }, []);
-  useEffect(() => {
-    if (phase !== "playing") return;
-    // Never leave the logo blank if the entry animation fails to report its end.
-    const timer = setTimeout(markSplashDone, 6000);
-    return () => clearTimeout(timer);
-  }, [phase]);
-  const ready = phase === "done" || (phase === "idle" && graceOver);
   return (
-    <svg className={`go-logo ${ready ? "" : "go-logo--waiting"} ${className}`} viewBox={GRADE_ONE_VIEWBOX} role="img" aria-label="Grade One 2.0 — Inspired for men">
+    <svg className={`go-logo ${className}`} viewBox={GRADE_ONE_VIEWBOX} role="img" aria-label="Grade One 2.0 — Inspired for men">
       {GROUPS.map(group => (
         <g key={group.tone} className={`go-logo__${group.tone}`}>
           {group.list.map((c, i) => (
