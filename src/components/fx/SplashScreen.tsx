@@ -30,9 +30,6 @@ export const SplashScreen = () => {
     return () => { clearTimeout(t); cancelAnimationFrame(raf); };
   }, [visible, reduced]);
 
-  // If the splash is torn down without leaving, nothing may keep waiting for it.
-  useEffect(() => markSplashDone, []);
-
   return (
     <AnimatePresence onExitComplete={markSplashDone}>
       {visible && (
