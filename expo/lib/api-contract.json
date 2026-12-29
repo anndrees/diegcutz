@@ -4990,7 +4990,7 @@
     "src/lib/booking-email.server.ts": "sha256:f230c5fc472cc5068cb14d6f8d8d4f8a58eae5a1467e3f3b54a9d044deab239a",
     "src/lib/booking-rules.ts": "sha256:ed46f52da38cd0125b940b4e62fcf33e1a0535b1ccbbe8a2fc9a720200f61a91",
     "src/lib/contact-change.server.ts": "sha256:be8105fe140d75728f13abcc9c01376d402e762be0a8f1560dc4a124e566d84b",
-    "src/lib/grade-one-transition.ts": "sha256:c375022ae32a58c0b13044352a89e6e96662cce98f9ef1fdd8d7319fd31009cb",
+    "src/lib/grade-one-transition.ts": "sha256:34101f22ed6bc9d96806840eb755f0cbf83653583f91b34ba66002b58d9512e1",
     "src/lib/loyalty-scan.server.ts": "sha256:a17aed117b28aa0067c6a3faabd4cd1aa40cc4c54d9eafa946ea9305386cad36",
     "src/lib/membership-rules.ts": "sha256:46e4c8bab3d61bf50d44c577a6cb9a2080b01a7d5641b2b7d4d676a196b50558",
     "src/lib/opening-week.ts": "sha256:40911880d416f5af9628abe54be6e21121109fa875f70021c821bae3a811bbbe",
