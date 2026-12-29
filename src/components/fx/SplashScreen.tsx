@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { markSplashDone } from "@/lib/splash-state";
 import logoLight from "@/assets/logo-dc-light.png";
 
 const TEXT = "DIEGCUTZ";
@@ -29,7 +30,7 @@ export const SplashScreen = () => {
   }, [visible, reduced]);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={markSplashDone}>
       {visible && (
         <motion.div key="splash" aria-hidden className="splash-x" exit={{ opacity: 1 }} transition={{ duration: 0.7 }}>
           <motion.div

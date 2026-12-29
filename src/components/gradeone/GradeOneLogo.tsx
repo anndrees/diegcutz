@@ -1,3 +1,5 @@
+import { useEffect, useSyncExternalStore } from "react";
+import { markSplashDone, splashDone, subscribeSplash } from "@/lib/splash-state";
 import { GRADE_ONE_CONTOURS, GRADE_ONE_VIEWBOX } from "./logo-paths";
 
 const INK = GRADE_ONE_CONTOURS.filter(c => c.tone === "ink");
@@ -14,8 +16,16 @@ const GROUPS = [
 
 /** The Grade One 2.0 logo, drawn stroke by stroke and then filled. Made for a white background only. */
 export function GradeOneLogo({ className = "" }: { className?: string }) {
+  // The drawing starts only once the site's entry animation has finished.
+  const ready = useSyncExternalStore(subscribeSplash, splashDone, () => false);
+  useEffect(() => {
+    if (ready) return;
+    // Never leave the logo blank if the entry animation fails to report its end.
+    const timer = setTimeout(markSplashDone, 6000);
+    return () => clearTimeout(timer);
+  }, [ready]);
   return (
-    <svg className={`go-logo ${className}`} viewBox={GRADE_ONE_VIEWBOX} role="img" aria-label="Grade One 2.0 — Inspired for men">
+    <svg className={`go-logo ${ready ? "" : "go-logo--waiting"} ${className}`} viewBox={GRADE_ONE_VIEWBOX} role="img" aria-label="Grade One 2.0 — Inspired for men">
       {GROUPS.map(group => (
         <g key={group.tone} className={`go-logo__${group.tone}`}>
           {group.list.map((c, i) => (
