@@ -59,13 +59,23 @@ export function GradeOneFarewell() {
   return (
     <main className="go-screen go-screen--page">
       <Layout>
-        <h1 className="go-title">Gracias por tanto.</h1>
+        <h1 className="go-title">Se apaga la luz del estudio. Lo vivido se queda.</h1>
         <div className="go-copy">
-          <p>Aquí empezó todo. En un estudio pequeño, con una silla, una máquina y muchas ganas. Lo que vino después lo pusisteis vosotros.</p>
-          <p>Gracias a quien vino una vez y a quien no faltó ningún mes. A quien nos recomendó a un amigo, a quien esperó su turno con paciencia y a quien nos confió su imagen antes de un día importante. Cada corte, cada charla y cada risa en el sillón forman parte de esta historia.</p>
-          <p>DIEGCUTZ no se acaba: crece. Desde el <strong>4 de enero</strong> formamos parte de la familia <strong>Grade One 2.0</strong>, en Monóvar, y os llevamos a todos con nosotros. El mismo trato y las mismas manos, en una casa nueva.</p>
-          <p>Esta web se queda aquí como recuerdo de todo lo que construimos juntos.</p>
-          <p>Gracias de corazón. Nos vemos en el sillón.</p>
+          <p className="go-lead">Esto es para ti.</p>
+          <p>
+            Para ti, que reservaste la primera vez sin conocernos y te fiaste.<br />
+            Para ti, que volviste, y volviste, y seguiste volviendo.<br />
+            Para ti, que hablaste de nosotros a los tuyos.<br />
+            Para ti, que viniste una sola vez: también formas parte de esto.
+          </p>
+          <p>Hay sitios que son más que un sitio, y este lo fue gracias a ti. DIEGCUTZ empezó siendo un sueño pequeño, con una silla, una máquina y muchas ganas de hacerlo bien. Todo lo demás lo pusiste tú: la confianza, la paciencia, las conversaciones y las ganas de volver.</p>
+          <p>Nunca fue solo cortar el pelo. Fue el rato que pasábamos juntos, lo que nos contabas, lo que nos reíamos y esa mirada al espejo al terminar. Cada vez que te levantabas del sillón contento, todo el esfuerzo tenía sentido. Eso es lo que nos llevamos, y no cabe en ninguna web, pero queríamos dejarlo escrito para que no se pierda.</p>
+          <p>Hemos crecido contigo. Hemos aprendido contigo. Y en el camino nos hemos encontrado con algo que no esperábamos: una familia.</p>
+          <p>No sabemos decir adiós, así que no lo vamos a decir. Desde el <strong>4 de enero</strong> formamos parte de la familia <strong>Grade One 2.0</strong>, en Monóvar, y no damos este paso solos: os llevamos a todos con nosotros. Cambia la puerta. Las manos, el trato y el cariño son los mismos, y te esperamos allí igual que siempre.</p>
+          <p>Esta página se queda encendida, tal cual, como recuerdo de todo lo que construimos juntos. Vuelve a ella cuando quieras.</p>
+          <p>Gracias por hacernos un hueco en tu vida. Gracias por cada corte, por cada charla y por cada vez que elegiste venir. Gracias, de corazón, por tanto.</p>
+          <p><strong>Lo mejor de DIEGCUTZ siempre fuiste tú.</strong></p>
+          <p>Nos vemos en el sillón.</p>
         </div>
         <p className="go-sign">— El equipo de DIEGCUTZ</p>
         <div className="go-actions">

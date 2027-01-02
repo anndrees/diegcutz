@@ -9,7 +9,15 @@
 }
 /* The app's mobile dialog rules cap size and add borders; the notice must stay full-screen. */
 body > .go-screen[role="dialog"] { inset: 0; left: 0; top: 0; transform: none; width: 100% !important; max-width: none !important; height: 100dvh; max-height: none !important; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
-.go-screen--page { position: relative; inset: auto; z-index: auto; min-height: 100dvh; height: auto; }
+.go-screen--page { position: relative; inset: auto; z-index: auto; min-height: 100dvh; height: auto; overflow: visible; }
+/* The farewell is long: the page scrolls, the logo stays in view beside it and the title is a step smaller. */
+.go-screen--page .go-title { font-size: 52px; }
+.go-lead { font: italic 24px/1.2 var(--dc-serif); color: #141414; }
+.go-screen--page .go-actions { position: sticky; bottom: 0; padding: 14px 0 20px; background: linear-gradient(to top, #fff 78%, transparent); }
+@media (min-width: 900px) {
+  .go-screen--page .go-layout { align-items: start; }
+  .go-screen--page .go-layout__logo { position: sticky; top: 28px; height: calc(100dvh - 56px); align-items: center; }
+}
 .go-layout { width: 100%; max-width: 1120px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 72px; }
 .go-layout__logo { display: flex; justify-content: center; }
 .go-logo-link { display: block; width: 100%; max-width: 440px; border-radius: 8px; transition: transform .25s ease; }
@@ -47,6 +55,8 @@ body > .go-screen[role="dialog"] { inset: 0; left: 0; top: 0; transform: none; w
   .go-copy { margin-top: 20px; font-size: 15px; }
   .go-actions { margin-top: 24px; }
   [role="dialog"] .go-actions { position: sticky; bottom: -28px; margin-inline: -24px; padding: 14px 24px 28px; background: linear-gradient(to top, #fff 78%, transparent); }
+  .go-screen--page .go-title { font-size: 34px; }
+  .go-screen--page .go-actions { position: sticky; bottom: 0; margin-inline: -24px; padding: 14px 24px max(20px, env(safe-area-inset-bottom)); background: linear-gradient(to top, #fff 78%, transparent); }
   .go-button { width: 100%; }
   .go-soon { width: 100%; text-align: center; }
 }
