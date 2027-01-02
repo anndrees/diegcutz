@@ -24,11 +24,14 @@ body > .go-screen[role="dialog"] { inset: 0; left: 0; top: 0; transform: none; w
 .go-logo-link:hover { transform: scale(1.03); }
 .go-logo-link:focus-visible { outline: 3px solid #d80373; outline-offset: 6px; }
 .go-logo { width: 100%; max-width: 440px; height: auto; display: block; overflow: visible; }
-.go-logo__stroke { fill: none; stroke: #000; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: go-draw 12s cubic-bezier(.65, 0, .25, 1) infinite both; }
-.go-logo__fill { fill: #000; opacity: 0; animation: go-fill 12s ease-in-out infinite both; }
-.go-logo__pink .go-logo__stroke { stroke: #d80373; }
-.go-logo__pink .go-logo__fill { fill: #d80373; }
-.go-logo__tag .go-logo__stroke { stroke-width: 1.2; }
+/* Driven from logo-morph.ts: everything starts hidden so nothing flashes before the loop begins. */
+.go-logo [data-part="lines"], .go-logo [data-part="source-fill"], .go-logo [data-part="fly"] { opacity: 0; }
+.go-logo__line, .go-logo__fly { fill: none; stroke: #000; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.go-logo__line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.go-logo__fly--pink { stroke: #d80373; }
+.go-logo__fly--tag { stroke-width: 1.2; }
+.go-logo__fill { fill: #000; opacity: 0; }
+.go-logo__fill--pink { fill: #d80373; }
 .go-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; font: 800 11px var(--dc-display); letter-spacing: .08em; color: #6b6b6b; }
 .go-kicker svg { width: 14px; height: 14px; color: #d80373; }
 .go-title { margin: 0; font: 900 64px/.98 var(--dc-display); letter-spacing: -.025em; color: #141414; text-wrap: balance; }
@@ -43,9 +46,6 @@ body > .go-screen[role="dialog"] { inset: 0; left: 0; top: 0; transform: none; w
 .go-button svg { width: 18px; height: 18px; }
 .go-button:disabled { background: #e7e7e7; color: #8a8a8a; cursor: not-allowed; }
 .go-soon { font: 800 11px var(--dc-display); letter-spacing: .08em; text-transform: uppercase; color: #d80373; }
-/* One 12 s loop: each contour is drawn, the lettering fills, holds, empties, and the contours are undrawn in the same order. */
-@keyframes go-draw { 0% { stroke-dashoffset: 1; } 10%, 75% { stroke-dashoffset: 0; } 85%, 100% { stroke-dashoffset: 1; } }
-@keyframes go-fill { 0% { opacity: 0; } 7%, 47% { opacity: 1; } 54%, 100% { opacity: 0; } }
 @keyframes go-reveal { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 899px) {
   .go-screen { padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
@@ -62,6 +62,5 @@ body > .go-screen[role="dialog"] { inset: 0; left: 0; top: 0; transform: none; w
 }
 @media (prefers-reduced-motion: reduce) {
   .go-screen { animation: none; }
-  .go-logo__stroke { animation: none; stroke-dashoffset: 0; opacity: 0; }
-  .go-logo__fill { animation: none; opacity: 1; }
+  .go-logo__fill { opacity: 1; }
 }
